@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AvtoTest Mini App</title>
-    <!-- Telegram Mini App SDK -->
+    <title>AvtoTest Pro — Biletlar</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
@@ -14,13 +13,14 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         body {
-            background-color: var(--tg-theme-bg-color, #121212);
-            color: var(--tg-theme-text-color, #ffffff);
+            background-color: #111827;
+            color: #e2e8f0;
             padding: 16px;
+            min-height: 100vh;
         }
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .header h1 {
             font-size: 22px;
@@ -28,26 +28,27 @@
         }
         .header p {
             font-size: 13px;
-            color: var(--tg-theme-hint-color, #aaaaaa);
+            color: #94a3b8;
             margin-top: 4px;
         }
-        /* Asosiy menyu kartalari */
+        /* Asosiy menyu */
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
         .menu-card {
-            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
-            border: 1px solid #333;
+            background-color: #1e293b;
+            border: 1px solid #334155;
             border-radius: 14px;
-            padding: 20px 12px;
+            padding: 22px 12px;
             text-align: center;
             cursor: pointer;
-            transition: transform 0.15s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
         .menu-card:active {
             transform: scale(0.96);
+            border-color: #d4af37;
         }
         .menu-card .icon {
             font-size: 32px;
@@ -57,32 +58,104 @@
             font-size: 15px;
             font-weight: 600;
         }
-        /* Test oynasi */
-        #quiz-screen, #result-screen {
+        /* Biletlar ro'yxati */
+        #tickets-screen, #ticket-detail-screen, #quiz-screen, #result-screen {
             display: none;
         }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #38bdf8;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+        }
+        .ticket-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 76px;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .ticket-card:active {
+            transform: scale(0.96);
+            border-color: #38bdf8;
+        }
+        .ticket-title {
+            padding: 14px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        .ticket-badge {
+            background-color: #0ea5e9;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            padding: 4px 0;
+            letter-spacing: 0.3px;
+        }
+        /* Bilet ichidagi kutish oynasi */
+        .empty-box {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .empty-box .emoji {
+            font-size: 46px;
+            margin-bottom: 14px;
+        }
+        .empty-box h2 {
+            font-size: 20px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        .empty-box p {
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        /* Oddiy test oynasi (Imtihon tugmasi uchun) */
         .progress-bar {
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: var(--tg-theme-hint-color, #aaa);
+            color: #94a3b8;
             margin-bottom: 12px;
         }
         .question-card {
-            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
+            background-color: #1e293b;
             border-radius: 14px;
             padding: 18px;
             margin-bottom: 16px;
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1.4;
-            border: 1px solid #333;
+            border: 1px solid #334155;
         }
         .option-btn {
             display: block;
             width: 100%;
-            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
-            color: var(--tg-theme-text-color, #ffffff);
-            border: 1px solid #444;
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #475569;
             border-radius: 12px;
             padding: 14px;
             margin-bottom: 10px;
@@ -91,14 +164,12 @@
             cursor: pointer;
         }
         .option-btn.correct {
-            background-color: #1b5e20;
-            border-color: #4caf50;
-            color: #ffffff;
+            background-color: #14532d;
+            border-color: #22c55e;
         }
         .option-btn.wrong {
-            background-color: #b71c1c;
-            border-color: #f44336;
-            color: #ffffff;
+            background-color: #7f1d1d;
+            border-color: #ef4444;
         }
         .action-btn {
             width: 100%;
@@ -107,31 +178,10 @@
             border-radius: 12px;
             background-color: #d4af37;
             color: #000000;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .back-btn {
-            background: none;
-            border: none;
-            color: #d4af37;
             font-size: 15px;
-            margin-bottom: 12px;
+            font-weight: 700;
             cursor: pointer;
-        }
-        .result-box {
-            text-align: center;
-            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
-            padding: 30px 20px;
-            border-radius: 16px;
-            border: 1px solid #333;
-        }
-        .result-score {
-            font-size: 42px;
-            font-weight: bold;
-            color: #d4af37;
-            margin: 12px 0;
+            margin-top: 12px;
         }
     </style>
 </head>
@@ -145,28 +195,45 @@
     <!-- 1. Asosiy menyu -->
     <div id="menu-screen">
         <div class="menu-grid">
+            <div class="menu-card" onclick="openTickets()">
+                <div class="icon">📚</div>
+                <div class="title">Biletlar (65)</div>
+            </div>
             <div class="menu-card" onclick="startQuiz()">
                 <div class="icon">📝</div>
                 <div class="title">Imtihon</div>
-            </div>
-            <div class="menu-card" onclick="startQuiz()">
-                <div class="icon">📚</div>
-                <div class="title">Biletlar</div>
             </div>
             <div class="menu-card" onclick="alert('Tez orada mavzular qo‘shiladi!')">
                 <div class="icon">🚦</div>
                 <div class="title">Mavzular</div>
             </div>
-            <div class="menu-card" onclick="alert('Statistika bo‘limi tayyorlanmoqda!')">
+            <div class="menu-card" onclick="alert('Natijalar bo‘limi tez orada tayyor bo‘ladi!')">
                 <div class="icon">📊</div>
                 <div class="title">Natijalar</div>
             </div>
         </div>
     </div>
 
-    <!-- 2. Test ishlash oynasi -->
+    <!-- 2. 65 ta bilet ro'yxati -->
+    <div id="tickets-screen">
+        <button class="back-btn" onclick="goHome()">← Bosh menyu</button>
+        <div class="tickets-grid" id="tickets-container"></div>
+    </div>
+
+    <!-- 3. Bilet ichi (savol qo'shilmoqda) -->
+    <div id="ticket-detail-screen">
+        <button class="back-btn" onclick="openTickets()">← Biletlarga qaytish</button>
+        <div class="empty-box">
+            <div class="emoji">⏳</div>
+            <h2 id="selected-ticket-title">1 - bilet</h2>
+            <p>Endi savol qo'shilmoqda, sabr qilinglar!</p>
+            <button class="action-btn" onclick="openTickets()" style="margin-top: 24px;">Orqaga qaytish</button>
+        </div>
+    </div>
+
+    <!-- 4. Namuna Imtihon oynasi -->
     <div id="quiz-screen">
-        <button class="back-btn" onclick="goHome()">← Menyuga qaytish</button>
+        <button class="back-btn" onclick="goHome()">← Bosh menyu</button>
         <div class="progress-bar">
             <span id="q-counter">Savol 1/3</span>
             <span id="q-score">To‘g‘ri: 0</span>
@@ -176,11 +243,11 @@
         <button class="action-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
     </div>
 
-    <!-- 3. Natija oynasi -->
+    <!-- 5. Natija oynasi -->
     <div id="result-screen">
-        <div class="result-box">
+        <div class="empty-box">
             <h2>Test yakunlandi!</h2>
-            <div class="result-score" id="final-score">0 / 0</div>
+            <div style="font-size: 38px; font-weight: bold; color: #d4af37; margin: 14px 0;" id="final-score">0 / 0</div>
             <p id="result-msg"></p>
             <button class="action-btn" onclick="startQuiz()" style="margin-top: 20px;">Qaytadan ishlash</button>
             <button class="option-btn" onclick="goHome()" style="text-align:center; margin-top:10px;">Bosh menyu</button>
@@ -190,8 +257,48 @@
     <script>
         const tg = window.Telegram.WebApp;
         tg.ready();
-        tg.expand(); // Ekranni to'liq ochadi
+        tg.expand();
 
+        // 65 ta biletni yaratish (51-65 gacha "Yangi" belgisi bilan)
+        function renderTickets() {
+            const container = document.getElementById('tickets-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= 65; i++) {
+                const card = document.createElement('div');
+                card.className = 'ticket-card';
+                card.onclick = () => openTicketDetail(i);
+
+                const badgeHtml = i >= 51 ? '<div class="ticket-badge">Yangi</div>' : '';
+                card.innerHTML = `
+                    <div class="ticket-title">${i} - bilet</div>
+                    ${badgeHtml}
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function hideAll() {
+            ['menu-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
+                .forEach(id => document.getElementById(id).style.display = 'none');
+        }
+
+        function goHome() {
+            hideAll();
+            document.getElementById('menu-screen').style.display = 'block';
+        }
+
+        function openTickets() {
+            hideAll();
+            document.getElementById('tickets-screen').style.display = 'block';
+        }
+
+        function openTicketDetail(number) {
+            hideAll();
+            document.getElementById('selected-ticket-title').innerText = `${number} - bilet`;
+            document.getElementById('ticket-detail-screen').style.display = 'block';
+        }
+
+        // Namuna savollar (Imtihon tugmasi uchun)
         const questions = [
             {
                 q: "Svetoforning qaysi chirog'i yonganda harakatlanish qat'iyan taqiqlanadi?",
@@ -217,16 +324,9 @@
         function startQuiz() {
             currentIndex = 0;
             score = 0;
-            document.getElementById('menu-screen').style.display = 'none';
-            document.getElementById('result-screen').style.display = 'none';
+            hideAll();
             document.getElementById('quiz-screen').style.display = 'block';
             showQuestion();
-        }
-
-        function goHome() {
-            document.getElementById('quiz-screen').style.display = 'none';
-            document.getElementById('result-screen').style.display = 'none';
-            document.getElementById('menu-screen').style.display = 'block';
         }
 
         function showQuestion() {
@@ -252,7 +352,6 @@
         function selectOption(btn, selectedIndex) {
             if (answered) return;
             answered = true;
-
             const q = questions[currentIndex];
             const buttons = document.querySelectorAll('#options-container .option-btn');
 
@@ -265,7 +364,6 @@
                 buttons[q.correct].classList.add('correct');
                 if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
             }
-
             document.getElementById('q-score').innerText = `To‘g‘ri: ${score}`;
             document.getElementById('next-btn').style.display = 'block';
         }
@@ -275,13 +373,15 @@
             if (currentIndex < questions.length) {
                 showQuestion();
             } else {
-                document.getElementById('quiz-screen').style.display = 'none';
+                hideAll();
                 document.getElementById('result-screen').style.display = 'block';
                 document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
                 document.getElementById('result-msg').innerText =
-                    score >= questions.length * 0.8 ? "Ajoyib natija! Imtihonga tayyorsiz." : "Yana bir oz mashq qiling.";
+                    score >= questions.length * 0.8 ? "Ajoyib natija!" : "Yana bir oz mashq qiling.";
             }
         }
+
+        renderTickets();
     </script>
 </body>
 </html>
