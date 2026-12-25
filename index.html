@@ -745,4 +745,313 @@
             },
             {
                 uz_lat: { q: "Yōlning qatnov qismida harakatlaniş qaysi tomondan bōladi?", options: ["Çap tomondan", "Ōng tomondan", "Ōrtadan", "Farqi yōq"] },
-                uz_cyr: { q: "Йўлнинг қатнов қисмида ҳаракатланиш қайси томо
+                uz_cyr: { q: "Йўлнинг қатнов қисмида ҳаракатланиш қайси томондан бўлади?", options: ["Чап томондан", "Ўнг томондан", "Ўртадан", "Фарқи йўқ"] },
+                kaa:    { q: "Joldıń júriw bóleginde háreketleniw qaysı tárepten boladı?", options: ["Shep tárepten", "Oń tárepten", "Ortadan", "Parqı joq"] },
+                correct: 1
+            },
+            {
+                uz_lat: { q: "Qizil çiroq yonganda ōngga buriliş mumkinmi?", options: ["Faqat qōşimça yaşil strelka bōlsa", "Har doim", "Heç qaçon", "Faqat taksiga"] },
+                uz_cyr: { q: "Қизил чироқ ёнганда ўнгга бурилиш мумкинми?", options: ["Фақат қўшимча яшил стрелка бўлса", "Ҳар доим", "Ҳеч қачон", "Фақат таксига"] },
+                kaa:    { q: "Qızıl shıraq janǵanda ońǵa burılıw múmkin be?", options: ["Tek qosımsha jasıl strelka bolsa", "Hár dayım", "Hesh qashan", "Tek taksige"] },
+                correct: 0
+            },
+            {
+                uz_lat: { q: "Birinçi tibbiy yordam qutiçasi avtomobilda bōlişi şartmi?", options: ["Şart emas", "Ha, şart", "Faqat uzoq yōlda", "Faqat yuk maşinasida"] },
+                uz_cyr: { q: "Биринчи тиббий ёрдам қутичаси автомобилда бўлиши шартми?", options: ["Шарт эмас", "Ҳа, шарт", "Фақат узоқ йўлда", "Фақат юк машинасида"] },
+                kaa:    { q: "Birinshi medicinalıq járdem qutıshası avtomobilde bolıwı shárt pe?", options: ["Shárt emes", "Awa, shárt", "Tek uzaq jolda", "Tek júk mashinasında"] },
+                correct: 1
+            }
+        ];
+
+        let currentLang = localStorage.getItem('avtotest_lang') || 'uz_lat';
+        let currentTicketNum = 1;
+        let currentIndex = 0;
+        let userAnswers = [];
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz_lat[key];
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            const el = document.getElementById('timer-display');
+            el.innerText = `⏱ ${mins}:${secs}`;
+            if (timeLeft <= 180) {
+                el.classList.add('warning');
+            } else {
+                el.classList.remove('warning');
+            }
+        }
+
+        function startTimer() {
+            stopTimer();
+            timeLeft = EXAM_TIME_SECONDS;
+            endReason = "done";
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    endReason = "time";
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function applyLangUI() {
+            document.getElementById('lang-select').value = currentLang;
+            document.getElementById('ui-subtitle').innerText = t('subtitle');
+            document.getElementById('ui-real-exam').innerText = t('realExam');
+            document.getElementById('ui-real-exam-desc').innerText = t('realExamDesc');
+            document.getElementById('ui-exam').innerText = t('exam');
+            document.getElementById('ui-exam-desc').innerText = t('examDesc');
+            document.getElementById('ui-tickets').innerText = t('tickets');
+            document.getElementById('ui-topics').innerText = t('topics');
+            document.getElementById('ui-results').innerText = t('results');
+            document.getElementById('ui-back-menu-1').innerText = t('backMenu');
+            document.getElementById('ui-back-menu-2').innerText = t('backMenu');
+            document.getElementById('ui-back-tickets').innerText = t('backTickets');
+            document.getElementById('selected-ticket-title').innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
+            document.getElementById('ui-empty-msg').innerText = t('emptyMsg');
+            document.getElementById('ui-go-back-btn').innerText = t('goBack');
+            document.getElementById('ui-retry-btn').innerText = t('retry');
+            document.getElementById('ui-menu-btn').innerText = t('menuBtn');
+            document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
+
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
+
+            renderTickets();
+            if (document.getElementById('quiz-screen').style.display === 'block') {
+                showQuestion();
+            }
+            if (document.getElementById('result-screen').style.display === 'block') {
+                updateResultTexts();
+            }
+        }
+
+        function changeLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('avtotest_lang', lang);
+            applyLangUI();
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('avtotest_theme', theme);
+            document.getElementById('theme-icon').innerText = theme === 'light' ? '🌙' : '☀️';
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        function renderTickets() {
+            const container = document.getElementById('tickets-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= 65; i++) {
+                const card = document.createElement('div');
+                card.className = 'ticket-card';
+                card.onclick = () => openTicketDetail(i);
+                const badgeHtml = i >= 51 ? `<div class="ticket-badge">${t('newBadge')}</div>` : '';
+                card.innerHTML = `<div class="ticket-title">${i} - ${t('ticketSuffix')}</div>${badgeHtml}`;
+                container.appendChild(card);
+            }
+        }
+
+        function hideAll() {
+            ['menu-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
+                .forEach(id => document.getElementById(id).style.display = 'none');
+        }
+
+        function goHome() {
+            stopTimer();
+            hideAll();
+            document.getElementById('menu-screen').style.display = 'block';
+        }
+
+        function openTickets() {
+            stopTimer();
+            hideAll();
+            document.getElementById('tickets-screen').style.display = 'block';
+        }
+
+        function openTicketDetail(number) {
+            stopTimer();
+            currentTicketNum = number;
+            hideAll();
+            document.getElementById('selected-ticket-title').innerText = `${number} - ${t('ticketSuffix')}`;
+            document.getElementById('ticket-detail-screen').style.display = 'block';
+        }
+
+        function startQuiz(realMode = false) {
+            isRealExam = realMode;
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            hideAll();
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
+
+            document.getElementById('quiz-screen').style.display = 'block';
+            startTimer();
+            renderNav();
+            showQuestion();
+        }
+
+        function renderNav() {
+            const nav = document.getElementById('question-nav');
+            nav.innerHTML = '';
+            questionsData.forEach((_, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'q-num';
+                btn.innerText = i + 1;
+                if (i === currentIndex) btn.classList.add('active');
+                if (userAnswers[i] !== null) {
+                    btn.classList.add(userAnswers[i].isCorrect ? 'correct' : 'wrong');
+                }
+                btn.onclick = () => {
+                    currentIndex = i;
+                    renderNav();
+                    showQuestion();
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        function updateStats() {
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
+            document.getElementById('q-counter').innerText = `${t('questionWord')} ${currentIndex + 1}/${questionsData.length}`;
+            document.getElementById('q-stats').innerText = `${t('correctWord')}: ${correctCount} | ${t('wrongWord')}: ${wrongCount}`;
+        }
+
+        function showQuestion() {
+            const item = questionsData[currentIndex];
+            const localized = item[currentLang] || item.uz_lat;
+            const ans = userAnswers[currentIndex];
+            updateStats();
+            document.getElementById('question-text').innerText = localized.q;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            localized.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="f-key">F${i + 1}</span><span>${opt}</span>`;
+
+                if (ans !== null) {
+                    if (i === item.correct) btn.classList.add('correct');
+                    else if (i === ans.selected && !ans.isCorrect) btn.classList.add('wrong');
+                }
+
+                btn.onclick = () => selectOption(i);
+                container.appendChild(btn);
+            });
+
+            const nextBtn = document.getElementById('next-btn');
+            if (ans !== null) {
+                nextBtn.style.display = 'block';
+                const allDone = userAnswers.every(a => a !== null);
+                nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
+            } else {
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        function selectOption(selectedIndex) {
+            if (userAnswers[currentIndex] !== null) return;
+            const item = questionsData[currentIndex];
+            const isCorrect = selectedIndex === item.correct;
+            userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
+
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
+            }
+
+            renderNav();
+            showQuestion();
+
+            // Real Imtihonda 2 ta xatoga ruxsat beriladi, 3-xatoda darhol yakunlanadi
+            if (isRealExam) {
+                const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
+                if (wrongCount >= 3) {
+                    setTimeout(() => {
+                        endReason = "fail3";
+                        finishQuiz();
+                    }, 450);
+                }
+            }
+        }
+
+        function updateResultTexts() {
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const titleEl = document.getElementById('ui-result-title');
+            const msgEl = document.getElementById('result-msg');
+            if (endReason === "fail3") {
+                titleEl.innerText = t('fail3Title');
+                msgEl.innerText = t('fail3Msg');
+            } else if (endReason === "time") {
+                titleEl.innerText = t('timeUpTitle');
+                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+            } else {
+                titleEl.innerText = t('resultTitle');
+                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+            }
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            hideAll();
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = `${correctCount} / ${questionsData.length}`;
+            updateResultTexts();
+        }
+
+        function nextQuestion() {
+            const allDone = userAnswers.every(a => a !== null);
+            if (allDone) {
+                endReason = "done";
+                finishQuiz();
+                return;
+            }
+            if (currentIndex < questionsData.length - 1) {
+                currentIndex++;
+            } else {
+                const firstEmpty = userAnswers.findIndex(a => a === null);
+                if (firstEmpty !== -1) currentIndex = firstEmpty;
+            }
+            renderNav();
+            showQuestion();
+        }
+
+        // Klaviaturadan F1, F2, F3, F4 va Enter bilan boshqarish
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-screen').style.display !== 'block') return;
+            if (['F1', 'F2', 'F3', 'F4'].includes(e.key)) {
+                e.preventDefault();
+                const idx = parseInt(e.key.replace('F', ''), 10) - 1;
+                selectOption(idx);
+            } else if (e.key === 'Enter' && userAnswers[currentIndex] !== null) {
+                nextQuestion();
+            }
+        });
+
+        applyTheme(localStorage.getItem('avtotest_theme') || 'dark');
+        applyLangUI();
+    </script>
+</body>
+</html>
