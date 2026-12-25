@@ -23,8 +23,6 @@
             --fkey-bg: #0b192c;
             --fkey-border: #38bdf8;
             --fkey-text: #38bdf8;
-            --active-border: #38bdf8;
-            --active-glow: rgba(56, 189, 248, 0.35);
             --correct-bg: #15803d;
             --correct-border: #22c55e;
             --wrong-bg: #b91c1c;
@@ -48,8 +46,6 @@
             --fkey-bg: #e8f0fa;
             --fkey-border: #0f294a;
             --fkey-text: #0f294a;
-            --active-border: #0f294a;
-            --active-glow: rgba(15, 41, 74, 0.25);
             --correct-bg: #16a34a;
             --correct-border: #15803d;
             --wrong-bg: #dc2626;
@@ -271,12 +267,26 @@
             color: #ffffff;
             border: 2px solid var(--question-border);
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             margin-bottom: 16px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
             line-height: 1.5;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        }
+        .question-img-wrap {
+            margin-bottom: 14px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .question-img {
+            max-width: 100%;
+            max-height: 280px;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
         }
 
         /* Javob variantlari (F1, F2, F3, F4) */
@@ -399,9 +409,9 @@
             </div>
             <div class="header-controls">
                 <select class="lang-select" id="lang-select" onchange="changeLang(this.value)">
-                    <option value="uz_lat">O‘z (Yangi)</option>
-                    <option value="uz_cyr">Ўз (Кирилл)</option>
-                    <option value="kaa">QR (Qaraqalpaq)</option>
+                    <option value="uz_lat">O‘zbek (Lotin)</option>
+                    <option value="uz_cyr">Ўзбек (Кирилл)</option>
+                    <option value="ru">Русский</option>
                 </select>
                 <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">
                     <span id="theme-icon">☀️</span>
@@ -419,8 +429,8 @@
                 </div>
                 <div class="menu-card" onclick="startQuiz(false)">
                     <div class="icon">📝</div>
-                    <div class="title" id="ui-exam">Imtihon / Maşq (20)</div>
-                    <div class="desc" id="ui-exam-desc">25 minut • çeklovsiz</div>
+                    <div class="title" id="ui-exam">Imtihon / Mashq (20)</div>
+                    <div class="desc" id="ui-exam-desc">25 minut • cheklovsiz</div>
                 </div>
                 <div class="menu-card" onclick="openTickets()">
                     <div class="icon">📚</div>
@@ -443,29 +453,34 @@
             <div class="tickets-grid" id="tickets-container"></div>
         </div>
 
-        <!-- 3. Bilet ichi -->
+        <!-- 3. Bilet bo'sh bo'lsa -->
         <div id="ticket-detail-screen">
             <button class="back-btn" id="ui-back-tickets" onclick="openTickets()" style="margin-bottom:14px;">← Biletlarga qaytish</button>
             <div class="empty-box">
                 <div class="emoji">⏳</div>
                 <h2 id="selected-ticket-title">1 - bilet</h2>
-                <p id="ui-empty-msg">Endi savol qo‘shilmoqda, sabr qilinglar!</p>
+                <p id="ui-empty-msg">Savollar yuklanmoqda yoki bu biletda hozircha savol yo‘q.</p>
                 <button class="action-btn" id="ui-go-back-btn" onclick="openTickets()" style="margin-top: 24px;">Orqaga qaytish</button>
             </div>
         </div>
 
-        <!-- 4. Imtihon oynasi -->
+        <!-- 4. Imtihon / Bilet oynasi -->
         <div id="quiz-screen">
             <div class="quiz-top-bar">
                 <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
-                <div class="mode-badge" id="mode-badge">Maşq</div>
+                <div class="mode-badge" id="mode-badge">Mashq</div>
                 <div class="timer-badge" id="timer-display">⏱ 25:00</div>
             </div>
             <div class="progress-bar">
                 <span id="q-counter">Savol 1/20</span>
                 <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
             </div>
-            <div class="question-card" id="question-text">Savol matni...</div>
+            <div class="question-card">
+                <div class="question-img-wrap" id="question-img-wrap" style="display:none;">
+                    <img id="question-img" class="question-img" src="" alt="Savol rasmi">
+                </div>
+                <div id="question-text">Savol matni...</div>
+            </div>
             <div id="options-container"></div>
             <div class="nav-buttons">
                 <button class="option-btn" id="prev-btn" onclick="prevQuestion()" style="justify-content:center; margin:0; flex:1;">← Oldingi</button>
@@ -480,7 +495,7 @@
                 <h2 id="ui-result-title">Imtihon yakunlandi!</h2>
                 <div style="font-size: 38px; font-weight: bold; margin: 14px 0;" id="final-score">0 / 20</div>
                 <p id="result-msg"></p>
-                <button class="action-btn" id="ui-retry-btn" onclick="startQuiz(isRealExam)" style="margin-top: 20px;">Qaytadan ishlash</button>
+                <button class="action-btn" id="ui-retry-btn" onclick="retryCurrent()" style="margin-top: 20px;">Qaytadan ishlash</button>
                 <button class="option-btn" id="ui-menu-btn" onclick="goHome()" style="justify-content:center; margin-top:10px;">Bosh menyu</button>
             </div>
         </div>
@@ -491,7 +506,6 @@
         tg.ready();
         tg.expand();
 
-        // Telefonda Telegram header / status bar ustiga chiqib ketmasligi uchun safe-area sozlash
         function updateSafeArea() {
             const topInset = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
             const fallbackTop = window.innerWidth <= 640 ? 64 : 16;
@@ -508,44 +522,49 @@
         const EXAM_TIME_SECONDS = 25 * 60;
         let timeLeft = EXAM_TIME_SECONDS;
         let timerInterval = null;
-        let endReason = "done"; // "done" | "time" | "fail3"
+        let endReason = "done";
         let isRealExam = false;
+        let currentMode = "exam"; // "exam" | "ticket"
+
+        let allQuestions = [];   // questions.json dan barcha savollar
+        let ticketsData = {};    // ticket_id bo'yicha guruhlangan savollar
+        let questionsData = [];  // joriy test savollari
 
         const I18N = {
             uz_lat: {
                 subtitle: "YHQ imtihoniga tayyorlov",
                 realExam: "Real Imtihon (20)",
                 realExamDesc: "25 minut • 3-xato = imtihon yakunlanadi",
-                exam: "Imtihon / Maşq (20)",
-                examDesc: "25 minut • çeklovsiz",
+                exam: "Imtihon / Mashq (20)",
+                examDesc: "25 minut • cheklovsiz",
                 modeReal: "Real Imtihon",
-                modePractice: "Maşq",
+                modePractice: "Mashq",
                 tickets: "Biletlar (65)",
                 topics: "Mavzular",
                 results: "Natijalar",
-                backMenu: "← Bōş menyu",
-                backTickets: "← Biletlarga qaytiş",
+                backMenu: "← Bosh menyu",
+                backTickets: "← Biletlarga qaytish",
                 ticketSuffix: "bilet",
                 newBadge: "Yangi",
-                emptyMsg: "Endi savol qōşilmoqda, sabr qilinglar!",
-                goBack: "Orqaga qaytiş",
+                emptyMsg: "Savollar yuklanmoqda yoki bu biletda hozircha savol yo‘q.",
+                goBack: "Orqaga qaytish",
                 questionWord: "Savol",
-                correctWord: "Tōḡri",
+                correctWord: "To‘g‘ri",
                 wrongWord: "Xato",
                 prevQ: "← Oldingi",
                 nextQ: "Keyingi →",
-                seeResult: "Natijani kōriş",
+                seeResult: "Natijani ko‘rish",
                 resultTitle: "Imtihon yakunlandi!",
                 timeUpTitle: "Vaqt tugadi!",
                 fail3Title: "Test yakunlandi!",
-                fail3Msg: "Siz 3 ta xato qildingiz. Afsus, siz imtihondan ōta olmadingiz!",
-                passMsg: "Tabriklaymiz! Imtihondan ōtdingiz!",
-                failMsg: "Afsus, kamida 18 ta tōḡri javob kerak. Yana maşq qiling!",
-                retry: "Qaytadan işlaş",
-                menuBtn: "Bōş menyu",
-                topicsSoon: "Tez orada mavzular qōşiladi!",
-                resultsSoon: "Natijalar bōlimi tez orada tayyor bōladi!",
-                fkeyHint: "PC'da javob belgilaş uçun F1–F4 tugmalarini bosişingiz mumkin."
+                fail3Msg: "Siz 3 ta xato qildingiz. Afsus, siz imtihondan o‘ta olmadingiz!",
+                passMsg: "Tabriklaymiz! Imtihondan o‘tdingiz!",
+                failMsg: "Afsus, kamida 18 ta to‘g‘ri javob kerak. Yana mashq qiling!",
+                retry: "Qaytadan ishlash",
+                menuBtn: "Bosh menyu",
+                topicsSoon: "Tez orada mavzular qo‘shiladi!",
+                resultsSoon: "Natijalar bo‘limi tez orada tayyor bo‘ladi!",
+                fkeyHint: "PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin."
             },
             uz_cyr: {
                 subtitle: "ЙҲҚ имтиҳонига тайёрлов",
@@ -562,7 +581,7 @@
                 backTickets: "← Билетларга қайтиш",
                 ticketSuffix: "билет",
                 newBadge: "Янги",
-                emptyMsg: "Энди савол қўшилмоқда, сабр қилинглар!",
+                emptyMsg: "Саволлар юкланмоқда ёки бу билетда ҳозирча савол йўқ.",
                 goBack: "Орқага қайтиш",
                 questionWord: "Савол",
                 correctWord: "Тўғри",
@@ -582,165 +601,42 @@
                 resultsSoon: "Натижалар бўлими тез орада тайёр бўлади!",
                 fkeyHint: "PC'да жавоб белгилаш учун F1–F4 тугмаларини босишингиз мумкин."
             },
-            kaa: {
-                subtitle: "JHK imtixanına tayarlıq",
-                realExam: "Real Imtixan (20)",
-                realExamDesc: "25 minut • 3-qáte = imtixan juwmaqlanadı",
-                exam: "Imtixan / Shınıǵıw (20)",
-                examDesc: "25 minut • sheklewsiz",
-                modeReal: "Real Imtixan",
-                modePractice: "Shınıǵıw",
-                tickets: "Biletler (65)",
-                topics: "Temalar",
-                results: "Nátiyjeler",
-                backMenu: "← Bas menyu",
-                backTickets: "← Biletlerge qaytıw",
-                ticketSuffix: "bilet",
-                newBadge: "Jańa",
-                emptyMsg: "Endi soraw qosılmaqta, sabır etiń!",
-                goBack: "Artqa qaytıw",
-                questionWord: "Soraw",
-                correctWord: "Durıs",
-                wrongWord: "Qáte",
-                prevQ: "← Aldınǵı",
-                nextQ: "Keyingi →",
-                seeResult: "Nátiyjeni kóriw",
-                resultTitle: "Imtixan juwmaqlandı!",
-                timeUpTitle: "Waqıt tamamlandı!",
-                fail3Title: "Test juwmaqlandı!",
-                fail3Msg: "Siz 3 qáte jiberdińiz. Ókinishli, siz imtixannan óte almadıńız!",
-                passMsg: "Qutlıqlaymız! Imtixannan óttińiz!",
-                failMsg: "Ókinishli, keminde 18 durıs juwap kerek. Jáne shınıǵıń!",
-                retry: "Qaytadan islew",
-                menuBtn: "Bas menyu",
-                topicsSoon: "Jaqında temalar qosıladı!",
-                resultsSoon: "Nátiyjeler bólimi jaqında tayar boladı!",
-                fkeyHint: "PC'da juwap belgilew ushın F1–F4 túymelerin basıwıńız múmkin."
+            ru: {
+                subtitle: "Подготовка к экзамену ПДД",
+                realExam: "Реальный экзамен (20)",
+                realExamDesc: "25 минут • 3 ошибки = экзамен завершён",
+                exam: "Экзамен / Тренировка (20)",
+                examDesc: "25 минут • без ограничений",
+                modeReal: "Реальный экзамен",
+                modePractice: "Тренировка",
+                tickets: "Билеты (65)",
+                topics: "Темы",
+                results: "Результаты",
+                backMenu: "← Главное меню",
+                backTickets: "← К билетам",
+                ticketSuffix: "билет",
+                newBadge: "Новый",
+                emptyMsg: "Вопросы загружаются или в этом билете пока нет вопросов.",
+                goBack: "Назад",
+                questionWord: "Вопрос",
+                correctWord: "Верно",
+                wrongWord: "Ошибки",
+                prevQ: "← Назад",
+                nextQ: "Далее →",
+                seeResult: "Посмотреть результат",
+                resultTitle: "Экзамен завершён!",
+                timeUpTitle: "Время вышло!",
+                fail3Title: "Тест завершён!",
+                fail3Msg: "Вы допустили 3 ошибки. К сожалению, экзамен не сдан!",
+                passMsg: "Поздравляем! Вы сдали экзамен!",
+                failMsg: "Нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
+                retry: "Пройти заново",
+                menuBtn: "Главное меню",
+                topicsSoon: "Темы скоро будут добавлены!",
+                resultsSoon: "Раздел результатов скоро будет готов!",
+                fkeyHint: "На ПК можно выбирать ответы клавишами F1–F4."
             }
         };
-
-        const questionsData = [
-            {
-                uz_lat: { q: "Svetoforning qaysi çiroḡi yonganda harakatlaniş qat'iyan taqiqlanadi?", options: ["Yaşil", "Qizil", "Sariq miltillovçi", "Yaşil miltillovçi"] },
-                uz_cyr: { q: "Светофорнинг қайси чироғи ёнганда ҳаракатланиш қатъиян тақиқланади?", options: ["Яшил", "Қизил", "Сариқ милтилловчи", "Яшил милтилловчи"] },
-                kaa:    { q: "Svetofordıń qaysı shıraǵı janǵanda háreketleniw qatań tıyım salınadı?", options: ["Jasıl", "Qızıl", "Sarı jıltıldawshı", "Jasıl jıltıldawshı"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Aholi punktlarida yengil avtomobillar uçun maksimal tezlik qança?", options: ["50 km/soat", "60 km/soat", "70 km/soat", "80 km/soat"] },
-                uz_cyr: { q: "Аҳоли пунктларида енгил автомобиллар учун максимал тезлик қанча?", options: ["50 км/соат", "60 км/соат", "70 км/соат", "80 км/соат"] },
-                kaa:    { q: "Xalıq punktlerinde jeńil avtomobiller ushın maksimal tezlik qansha?", options: ["50 km/saat", "60 km/saat", "70 km/saat", "80 km/saat"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Piyodalar ōtiş joyida haydovçi qanday yōl tutişi kerak?", options: ["Signal çaliş", "Tezlikni oşiriş", "Piyodalarga yōl beriş", "Tōxtamasdan ōtiş"] },
-                uz_cyr: { q: "Пиёдалар ўтиш жойида ҳайдовчи қандай йўл тутиши керак?", options: ["Сигнал чалиш", "Тезликни ошириш", "Пиёдаларга йўл бериш", "Тўхтамасдан ўтиш"] },
-                kaa:    { q: "Piyadalar ótiw ornında aydawshı qanday jol tutıwı kerek?", options: ["Signal shalıw", "Tezlikti arttırıw", "Piyadalarǵa jol beriw", "Toqtamay ótiw"] },
-                correct: 2
-            },
-            {
-                uz_lat: { q: "Xavfsizlik kamarini kimlar taqişi şart?", options: ["Faqat haydovçi", "Old ōrindiqdagilar", "Barça ōrindiqdagilar (konstruksiyada bōlsa)", "Heç kim"] },
-                uz_cyr: { q: "Хавфсизлик камарини кимлар тақиши шарт?", options: ["Фақат ҳайдовчи", "Олд ўриндиқдагилар", "Барча ўриндиқдагилар (конструкцияда бўлса)", "Ҳеч ким"] },
-                kaa:    { q: "Qáwipsizlik belbewin kimler taǵıwı shárt?", options: ["Tek aydawshı", "Aldınǵı orındıqtaǵılar", "Barlıq orındıqtaǵılar (konstrukciyada bolsa)", "Hesh kim"] },
-                correct: 2
-            },
-            {
-                uz_lat: { q: "Tungi vaqtda aholi punktlarida qaysi çiroqlardan foydalaniş kerak?", options: ["Faqat uzoqni yorituvçi", "Yaqinni yorituvçi", "Faqat avariya", "Çiroqsiz"] },
-                uz_cyr: { q: "Тунги вақтда аҳоли пунктларида қайси чироқлардан фойдаланиш керак?", options: ["Фақат узоқни ёритувчи", "Яқинни ёритувчи", "Фақат авария", "Чироқсиз"] },
-                kaa:    { q: "Túngi waqıtta xalıq punktlerinde qaysı shıraqlardan paydalanıw kerek?", options: ["Tek uzaqtı jaqtılandırıwshı", "Jaqındı jaqtılandırıwshı", "Tek avariya", "Shıraqsız"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Svetoforning sariq miltillovçi çiroḡi nimani bildiradi?", options: ["Taqiqlaydi", "Çorraha tartibga solinmagan", "Tezroq ōting", "Ta'mirlaş"] },
-                uz_cyr: { q: "Светофорнинг сариқ милтилловчи чироғи нимани билдиради?", options: ["Тақиқлайди", "Чорраҳа тартибга солинмаган", "Тезроқ ўтинг", "Таъмирлаш"] },
-                kaa:    { q: "Svetofordıń sarı jıltıldawshı shıraǵı nemeni bildiredi?", options: ["Tıyım saladı", "Jol kóshesi tártipke salınbaǵan", "Tezirek ótiń", "Ońlaw"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Avtomobilda qanday holatda harakatlaniş taqiqlanadi?", options: ["Tormoz tizimi işlamasa", "Radio işlamasa", "Konditsioner buzilsa", "Oyna kir bōlsa"] },
-                uz_cyr: { q: "Автомобилда қандай ҳолатда ҳаракатланиш тақиқланади?", options: ["Тормоз тизими ишламаса", "Радио ишламаса", "Кондиционер бузилса", "Ойна кир бўлса"] },
-                kaa:    { q: "Avtomobilde qanday jaǵdayda háreketleniw tıyım salınadı?", options: ["Tormoz sisteması islemese", "Radio islemese", "Kondicioner buzılsa", "Áynegi kir bolsa"] },
-                correct: 0
-            },
-            {
-                uz_lat: { q: "Ōngga burilişda qaysi çiroq yoqiladi?", options: ["Çap buriliş", "Ōng buriliş", "Avariya", "Heç qaysi"] },
-                uz_cyr: { q: "Ўнгга бурилишда қайси чироқ ёқилади?", options: ["Чап бурилиш", "Ўнг бурилиш", "Авария", "Ҳеч қайси"] },
-                kaa:    { q: "Ońǵa burılıwda qaysı shıraq jaǵıladı?", options: ["Shep burılıw", "Oń burılıw", "Avariya", "Hesh qaysı"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Teng huquqli çorrahada kimga yōl beriladi?", options: ["Çapdan kelayotganga", "Ōngdan kelayotganga", "Katta maşinaga", "Qora maşinaga"] },
-                uz_cyr: { q: "Тенг ҳуқуқли чорраҳада кимга йўл берилади?", options: ["Чапдан келаётганга", "Ўнгдан келаётганга", "Катта машинага", "Қора машинага"] },
-                kaa:    { q: "Teń huqıqlı kóshe kesilisinde kimge jol beriledi?", options: ["Shepten kiyatırǵanǵa", "Ońnan kiyatırǵanǵa", "Úlken mashinaǵa", "Qara mashinaǵa"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Mast holda transport boşqarişga ruxsat etiladimi?", options: ["Ha", "Qat'iyan taqiqlanadi", "Faqat kunduzi", "Faqat mahallada"] },
-                uz_cyr: { q: "Маст ҳолда транспорт бошқаришга рухсат этиладими?", options: ["Ҳа", "Қатъиян тақиқланади", "Фақат кундузи", "Фақат маҳаллада"] },
-                kaa:    { q: "Mas halda transport basqarıwǵa ruxsat etile me?", options: ["Awa", "Qatań tıyım salınadı", "Tek kúndiz", "Tek máhállede"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Bolalar guruhini taşiyidigan transport qanday belgilanadi?", options: ["Yaşil belgi", "Bolalar taşiş belgisi", "Kōk çiroq", "Belgi şart emas"] },
-                uz_cyr: { q: "Болалар гуруҳини ташийдиган транспорт қандай белгиланади?", options: ["Яшил белги", "Болалар ташиш белгиси", "Кўк чироқ", "Белги шарт эмас"] },
-                kaa:    { q: "Balalar toparın tasityuǵın transport qalay belgilenedi?", options: ["Jasıl belgi", "Balalar tasıw belgisi", "Kók shıraq", "Belgi shárt emes"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Qaysi joyda orqaga yuriş taqiqlanadi?", options: ["Hovlida", "Çorrahada", "Tōxtaş joyida", "Tōḡri yōlda"] },
-                uz_cyr: { q: "Қайси жойда орқага юриш тақиқланади?", options: ["Ҳовлида", "Чорраҳада", "Тўхташ жойида", "Тўғри йўлда"] },
-                kaa:    { q: "Qaysı orında artqa júriw tıyım salınadı?", options: ["Háwlide", "Kóshe kesilisinde", "Toqtaw ornında", "Tuwrı jolda"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Temiryōl kesişmasida tōxtab turişga ruxsat bormi?", options: ["Ha", "Yōq, taqiqlanadi", "Faqat keçasi", "5 daqiqa"] },
-                uz_cyr: { q: "Темирйўл кесишмасида тўхтаб туришга рухсат борми?", options: ["Ҳа", "Йўқ, тақиқланади", "Фақат кечаси", "5 дақиқа"] },
-                kaa:    { q: "Temirjol kesilisinde toqtap turıwǵa ruxsat bar ma?", options: ["Awa", "Yaq, tıyım salınadı", "Tek túnde", "5 minut"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Piyodalar yōlkasida (trotuar) avtomobil tōxtaşi mumkinmi?", options: ["Ruxsat belgi bōlmasa taqiqlanadi", "Har doim mumkin", "Faqat yomḡirda", "Signal bilan"] },
-                uz_cyr: { q: "Пиёдалар йўлкасида (тротуар) автомобиль тўхташи мумкинми?", options: ["Рухсат белги бўлмаса тақиқланади", "Ҳар доим мумкин", "Фақат ёмғирда", "Сигнал билан"] },
-                kaa:    { q: "Piyadalar jolkasında (trotuar) avtomobil toqtawı múmkin be?", options: ["Ruxsat belgi bolmasa tıyım salınadı", "Hár dayım múmkin", "Tek jawında", "Signal menen"] },
-                correct: 0
-            },
-            {
-                uz_lat: { q: "Haydovçi telefon orqali qanday gaplaşişi mumkin?", options: ["Qōlda uşlab", "Hands-free (quloqçin/garnitura) orqali", "Ruxsat yōq", "Faqat çorrahada"] },
-                uz_cyr: { q: "Ҳайдовчи телефон орқали қандай гаплашиши мумкин?", options: ["Қўлда ушлаб", "Hands-free (қулоқчин/гарнитура) орқали", "Рухсат йўқ", "Фақат чорраҳада"] },
-                kaa:    { q: "Aydawshı telefon arqalı qalay sóylesiwi múmkin?", options: ["Qolda uslap", "Hands-free (qulaqshın/garnitura) arqalı", "Ruxsat joq", "Tek kóshe kesilisinde"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Maktab oldida ruxsat etilgan maksimal tezlik odatda qança?", options: ["30 km/soat", "60 km/soat", "70 km/soat", "90 km/soat"] },
-                uz_cyr: { q: "Мактаб олдида рухсат этилган максимал тезлик одатда қанча?", options: ["30 км/соат", "60 км/соат", "70 км/соат", "90 км/соат"] },
-                kaa:    { q: "Mektep aldında ruxsat etilgen maksimal tezlik ádette qansha?", options: ["30 km/saat", "60 km/saat", "70 km/saat", "90 km/saat"] },
-                correct: 0
-            },
-            {
-                uz_lat: { q: "Avariya tōxtaş belgisi aholi punktida neça metrga qōyiladi?", options: ["Kamida 5 m", "Kamida 15 m", "Kamida 30 m", "Kamida 50 m"] },
-                uz_cyr: { q: "Авария тўхташ белгиси аҳоли пунктида неча метрга қўйилади?", options: ["Камида 5 м", "Камида 15 м", "Камида 30 м", "Камида 50 м"] },
-                kaa:    { q: "Avariya toqtaw belgisi xalıq punktinde neshe metrge qoyıladı?", options: ["Keminde 5 m", "Keminde 15 m", "Keminde 30 m", "Keminde 50 m"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Yōlning qatnov qismida harakatlaniş qaysi tomondan bōladi?", options: ["Çap tomondan", "Ōng tomondan", "Ōrtadan", "Farqi yōq"] },
-                uz_cyr: { q: "Йўлнинг қатнов қисмида ҳаракатланиш қайси томондан бўлади?", options: ["Чап томондан", "Ўнг томондан", "Ўртадан", "Фарқи йўқ"] },
-                kaa:    { q: "Joldıń júriw bóleginde háreketleniw qaysı tárepten boladı?", options: ["Shep tárepten", "Oń tárepten", "Ortadan", "Parqı joq"] },
-                correct: 1
-            },
-            {
-                uz_lat: { q: "Qizil çiroq yonganda ōngga buriliş mumkinmi?", options: ["Faqat qōşimça yaşil strelka bōlsa", "Har doim", "Heç qaçon", "Faqat taksiga"] },
-                uz_cyr: { q: "Қизил чироқ ёнганда ўнгга бурилиш мумкинми?", options: ["Фақат қўшимча яшил стрелка бўлса", "Ҳар доим", "Ҳеч қачон", "Фақат таксига"] },
-                kaa:    { q: "Qızıl shıraq janǵanda ońǵa burılıw múmkin be?", options: ["Tek qosımsha jasıl strelka bolsa", "Hár dayım", "Hesh qashan", "Tek taksige"] },
-                correct: 0
-            },
-            {
-                uz_lat: { q: "Birinçi tibbiy yordam qutiçasi avtomobilda bōlişi şartmi?", options: ["Şart emas", "Ha, şart", "Faqat uzoq yōlda", "Faqat yuk maşinasida"] },
-                uz_cyr: { q: "Биринчи тиббий ёрдам қутичаси автомобилда бўлиши шартми?", options: ["Шарт эмас", "Ҳа, шарт", "Фақат узоқ йўлда", "Фақат юк машинасида"] },
-                kaa:    { q: "Birinshi medicinalıq járdem qutıshası avtomobilde bolıwı shárt pe?", options: ["Shárt emes", "Awa, shárt", "Tek uzaq jolda", "Tek júk mashinasında"] },
-                correct: 1
-            }
-        ];
 
         let currentLang = localStorage.getItem('avtotest_lang') || 'uz_lat';
         let currentTicketNum = 1;
@@ -749,6 +645,65 @@
 
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz_lat[key];
+        }
+
+        // questions.json faylini yuklash va ticket_id bo'yicha guruhlash
+        async function loadQuestions() {
+            try {
+                const res = await fetch(`questions.json?v=${Date.now()}`);
+                if (!res.ok) throw new Error("questions.json yuklanmadi");
+                const data = await res.json();
+                allQuestions = Array.isArray(data) ? data : [];
+                ticketsData = {};
+                for (const item of allQuestions) {
+                    const tid = String(item.ticket_id);
+                    if (!ticketsData[tid]) ticketsData[tid] = [];
+                    ticketsData[tid].push(item);
+                }
+            } catch (err) {
+                console.error("Xatolik:", err);
+                allQuestions = [];
+                ticketsData = {};
+            }
+        }
+
+        function getLocalizedQuestion(item) {
+            const imgUrl = item.image
+                ? `https://raw.githubusercontent.com/shoyim/avtotest/main/${item.image.replace(/^\/+/, '')}`
+                : '';
+
+            if (currentLang === 'uz_cyr') {
+                return {
+                    q: item.question_cyrillic || item.question,
+                    options: [
+                        item.answer_1_cyrillic || item.answer_1,
+                        item.answer_2_cyrillic || item.answer_2,
+                        item.answer_3_cyrillic || item.answer_3,
+                        item.answer_4_cyrillic || item.answer_4
+                    ].filter(Boolean),
+                    correct: (item.correct_answer_number || 1) - 1,
+                    image: imgUrl
+                };
+            }
+            if (currentLang === 'ru') {
+                return {
+                    q: item.question_russian || item.question,
+                    options: [
+                        item.answer_1_russian || item.answer_1,
+                        item.answer_2_russian || item.answer_2,
+                        item.answer_3_russian || item.answer_3,
+                        item.answer_4_russian || item.answer_4
+                    ].filter(Boolean),
+                    correct: (item.correct_answer_number || 1) - 1,
+                    image: imgUrl
+                };
+            }
+            return {
+                q: item.question,
+                options: [item.answer_1, item.answer_2, item.answer_3, item.answer_4].filter(Boolean),
+                correct: (item.correct_answer_number || 1) - 1,
+                image: imgUrl
+            };
         }
 
         function stopTimer() {
@@ -763,11 +718,7 @@
             const secs = String(timeLeft % 60).padStart(2, '0');
             const el = document.getElementById('timer-display');
             el.innerText = `⏱ ${mins}:${secs}`;
-            if (timeLeft <= 180) {
-                el.classList.add('warning');
-            } else {
-                el.classList.remove('warning');
-            }
+            el.classList.toggle('warning', timeLeft <= 180);
         }
 
         function startTimer() {
@@ -807,8 +758,13 @@
             document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
 
             const modeBadge = document.getElementById('mode-badge');
-            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
-            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
+            if (currentMode === 'ticket') {
+                modeBadge.innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
+                modeBadge.className = 'mode-badge';
+            } else {
+                modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+                modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
+            }
 
             renderTickets();
             if (document.getElementById('quiz-screen').style.display === 'block') {
@@ -869,15 +825,46 @@
         function openTicketDetail(number) {
             stopTimer();
             currentTicketNum = number;
-            hideAll();
-            document.getElementById('selected-ticket-title').innerText = `${number} - ${t('ticketSuffix')}`;
-            document.getElementById('ticket-detail-screen').style.display = 'block';
+            const list = ticketsData[String(number)] || [];
+
+            if (list.length > 0) {
+                isRealExam = false;
+                currentMode = "ticket";
+                questionsData = list;
+                currentIndex = 0;
+                userAnswers = new Array(questionsData.length).fill(null);
+
+                hideAll();
+                const modeBadge = document.getElementById('mode-badge');
+                modeBadge.innerText = `${number} - ${t('ticketSuffix')}`;
+                modeBadge.className = 'mode-badge';
+
+                document.getElementById('quiz-screen').style.display = 'block';
+                startTimer();
+                showQuestion();
+            } else {
+                hideAll();
+                document.getElementById('selected-ticket-title').innerText = `${number} - ${t('ticketSuffix')}`;
+                document.getElementById('ticket-detail-screen').style.display = 'block';
+            }
         }
 
         function startQuiz(realMode = false) {
+            if (allQuestions.length === 0) {
+                alert(t('emptyMsg'));
+                return;
+            }
+            const shuffled = [...allQuestions];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            questionsData = shuffled.slice(0, 20);
             isRealExam = realMode;
+            currentMode = "exam";
             currentIndex = 0;
             userAnswers = new Array(questionsData.length).fill(null);
+
             hideAll();
             const modeBadge = document.getElementById('mode-badge');
             modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
@@ -886,6 +873,14 @@
             document.getElementById('quiz-screen').style.display = 'block';
             startTimer();
             showQuestion();
+        }
+
+        function retryCurrent() {
+            if (currentMode === 'ticket') {
+                openTicketDetail(currentTicketNum);
+            } else {
+                startQuiz(isRealExam);
+            }
         }
 
         function updateStats() {
@@ -897,9 +892,20 @@
 
         function showQuestion() {
             const item = questionsData[currentIndex];
-            const localized = item[currentLang] || item.uz_lat;
+            const localized = getLocalizedQuestion(item);
             const ans = userAnswers[currentIndex];
             updateStats();
+
+            const imgWrap = document.getElementById('question-img-wrap');
+            const imgEl = document.getElementById('question-img');
+            if (localized.image) {
+                imgEl.src = localized.image;
+                imgWrap.style.display = 'block';
+                imgEl.onerror = () => { imgWrap.style.display = 'none'; };
+            } else {
+                imgWrap.style.display = 'none';
+            }
+
             document.getElementById('question-text').innerText = localized.q;
 
             const container = document.getElementById('options-container');
@@ -911,7 +917,7 @@
                 btn.innerHTML = `<span class="f-key">F${i + 1}</span><span>${opt}</span>`;
 
                 if (ans !== null) {
-                    if (i === item.correct) btn.classList.add('correct');
+                    if (i === localized.correct) btn.classList.add('correct');
                     else if (i === ans.selected && !ans.isCorrect) btn.classList.add('wrong');
                 }
 
@@ -931,7 +937,8 @@
         function selectOption(selectedIndex) {
             if (userAnswers[currentIndex] !== null) return;
             const item = questionsData[currentIndex];
-            const isCorrect = selectedIndex === item.correct;
+            const correctIdx = (item.correct_answer_number || 1) - 1;
+            const isCorrect = selectedIndex === correctIdx;
             userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
 
             if (tg.HapticFeedback) {
@@ -940,7 +947,6 @@
 
             showQuestion();
 
-            // Real Imtihonda 2 ta xatoga ruxsat beriladi, 3-xatoda darhol yakunlanadi
             if (isRealExam) {
                 const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
                 if (wrongCount >= 3) {
@@ -1000,7 +1006,6 @@
             showQuestion();
         }
 
-        // Klaviaturadan F1-F4, chap/o'ng strelkalar va Enter bilan boshqarish
         document.addEventListener('keydown', (e) => {
             if (document.getElementById('quiz-screen').style.display !== 'block') return;
             if (['F1', 'F2', 'F3', 'F4'].includes(e.key)) {
@@ -1018,6 +1023,7 @@
 
         applyTheme(localStorage.getItem('avtotest_theme') || 'dark');
         applyLangUI();
+        loadQuestions();
     </script>
 </body>
 </html>
