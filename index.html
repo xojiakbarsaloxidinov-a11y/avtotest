@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AvtoTest Pro — Biletlar</title>
+    <title>AvtoTest Pro</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
@@ -58,7 +58,7 @@
             font-size: 15px;
             font-weight: 600;
         }
-        /* Biletlar ro'yxati */
+        /* Ekranlar */
         #tickets-screen, #ticket-detail-screen, #quiz-screen, #result-screen {
             display: none;
         }
@@ -74,6 +74,7 @@
             align-items: center;
             gap: 6px;
         }
+        /* 65 ta bilet ro'yxati */
         .tickets-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -89,7 +90,6 @@
             flex-direction: column;
             justify-content: space-between;
             min-height: 76px;
-            transition: transform 0.12s ease, border-color 0.12s ease;
         }
         .ticket-card:active {
             transform: scale(0.96);
@@ -108,14 +108,50 @@
             font-weight: 700;
             text-align: center;
             padding: 4px 0;
-            letter-spacing: 0.3px;
         }
-        /* Bilet ichidagi kutish oynasi */
+        /* 1 dan 20 gacha raqamlar paneli */
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .q-num {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .q-num.active {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+        .q-num.correct {
+            background-color: #15803d;
+            border-color: #22c55e;
+            color: #ffffff;
+        }
+        .q-num.wrong {
+            background-color: #b91c1c;
+            border-color: #ef4444;
+            color: #ffffff;
+        }
+        /* Bo'sh oyna */
         .empty-box {
             background-color: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 40px 20px;
+            padding: 36px 20px;
             text-align: center;
             margin-top: 10px;
         }
@@ -133,21 +169,21 @@
             color: #cbd5e1;
             line-height: 1.5;
         }
-        /* Oddiy test oynasi (Imtihon tugmasi uchun) */
+        /* Test oynasi */
         .progress-bar {
             display: flex;
             justify-content: space-between;
             font-size: 13px;
             color: #94a3b8;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .question-card {
             background-color: #1e293b;
             border-radius: 14px;
             padding: 18px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-size: 16px;
-            line-height: 1.4;
+            line-height: 1.45;
             border: 1px solid #334155;
         }
         .option-btn {
@@ -181,7 +217,7 @@
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -201,7 +237,7 @@
             </div>
             <div class="menu-card" onclick="startQuiz()">
                 <div class="icon">📝</div>
-                <div class="title">Imtihon</div>
+                <div class="title">Imtihon (20)</div>
             </div>
             <div class="menu-card" onclick="alert('Tez orada mavzular qo‘shiladi!')">
                 <div class="icon">🚦</div>
@@ -220,7 +256,7 @@
         <div class="tickets-grid" id="tickets-container"></div>
     </div>
 
-    <!-- 3. Bilet ichi (savol qo'shilmoqda) -->
+    <!-- 3. Bilet ichi -->
     <div id="ticket-detail-screen">
         <button class="back-btn" onclick="openTickets()">← Biletlarga qaytish</button>
         <div class="empty-box">
@@ -231,12 +267,14 @@
         </div>
     </div>
 
-    <!-- 4. Namuna Imtihon oynasi -->
+    <!-- 4. Imtihon oynasi (20 ta savol) -->
     <div id="quiz-screen">
         <button class="back-btn" onclick="goHome()">← Bosh menyu</button>
+        <!-- 1 dan 20 gacha raqamlar -->
+        <div class="question-nav" id="question-nav"></div>
         <div class="progress-bar">
-            <span id="q-counter">Savol 1/3</span>
-            <span id="q-score">To‘g‘ri: 0</span>
+            <span id="q-counter">Savol 1/20</span>
+            <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
         </div>
         <div class="question-card" id="question-text">Savol matni...</div>
         <div id="options-container"></div>
@@ -246,8 +284,8 @@
     <!-- 5. Natija oynasi -->
     <div id="result-screen">
         <div class="empty-box">
-            <h2>Test yakunlandi!</h2>
-            <div style="font-size: 38px; font-weight: bold; color: #d4af37; margin: 14px 0;" id="final-score">0 / 0</div>
+            <h2>Imtihon yakunlandi!</h2>
+            <div style="font-size: 38px; font-weight: bold; color: #d4af37; margin: 14px 0;" id="final-score">0 / 20</div>
             <p id="result-msg"></p>
             <button class="action-btn" onclick="startQuiz()" style="margin-top: 20px;">Qaytadan ishlash</button>
             <button class="option-btn" onclick="goHome()" style="text-align:center; margin-top:10px;">Bosh menyu</button>
@@ -259,7 +297,7 @@
         tg.ready();
         tg.expand();
 
-        // 65 ta biletni yaratish (51-65 gacha "Yangi" belgisi bilan)
+        // 65 ta biletni yaratish
         function renderTickets() {
             const container = document.getElementById('tickets-container');
             container.innerHTML = '';
@@ -267,12 +305,8 @@
                 const card = document.createElement('div');
                 card.className = 'ticket-card';
                 card.onclick = () => openTicketDetail(i);
-
                 const badgeHtml = i >= 51 ? '<div class="ticket-badge">Yangi</div>' : '';
-                card.innerHTML = `
-                    <div class="ticket-title">${i} - bilet</div>
-                    ${badgeHtml}
-                `;
+                card.innerHTML = `<div class="ticket-title">${i} - bilet</div>${badgeHtml}`;
                 container.appendChild(card);
             }
         }
@@ -298,44 +332,74 @@
             document.getElementById('ticket-detail-screen').style.display = 'block';
         }
 
-        // Namuna savollar (Imtihon tugmasi uchun)
+        // 20 ta imtihon savoli (sinov uchun)
         const questions = [
-            {
-                q: "Svetoforning qaysi chirog'i yonganda harakatlanish qat'iyan taqiqlanadi?",
-                options: ["Yashil", "Qizil", "Sariq miltillovchi", "Yashil miltillovchi"],
-                correct: 1
-            },
-            {
-                q: "Aholi punktlarida yengil avtomobillar uchun ruxsat etilgan maksimal tezlik qancha?",
-                options: ["50 km/soat", "60 km/soat", "70 km/soat", "80 km/soat"],
-                correct: 1
-            },
-            {
-                q: "Piyodalar o'tish joyida haydovchi qanday yo'l tutishi kerak?",
-                options: ["Signal chalib o'tib ketishi", "Tezlikni oshirishi", "Piyodalarga yo'l berishi", "To'xtamasdan sekin o'tishi"],
-                correct: 2
-            }
+            { q: "Svetoforning qaysi chirog'i yonganda harakatlanish qat'iyan taqiqlanadi?", options: ["Yashil", "Qizil", "Sariq miltillovchi", "Yashil miltillovchi"], correct: 1 },
+            { q: "Aholi punktlarida yengil avtomobillar uchun maksimal tezlik qancha?", options: ["50 km/soat", "60 km/soat", "70 km/soat", "80 km/soat"], correct: 1 },
+            { q: "Piyodalar o'tish joyida haydovchi qanday yo'l tutishi kerak?", options: ["Signal chalish", "Tezlikni oshirish", "Piyodalarga yo'l berish", "To'xtamasdan o'tish"], correct: 2 },
+            { q: "Xavfsizlik kamarini kimlar taqishi shart?", options: ["Faqat haydovchi", "Old o'rindiqdagilar", "Barcha o'rindiqdagilar (konstruksiyada bo'lsa)", "Hech kim"], correct: 2 },
+            { q: "Tungi vaqtda aholi punktlarida qaysi chiroqlardan foydalanish kerak?", options: ["Faqat uzoqni yorituvchi", "Yaqinni yorituvchi", "Faqat avariya", "Chiroqsiz"], correct: 1 },
+            { q: "Svetoforning sariq miltillovchi chirog'i nimani bildiradi?", options: ["Taqiqlaydi", "Chorraha tartibga solinmagan", "Tezroq o'ting", "Ta'mirlash"], correct: 1 },
+            { q: "Avtomobilda qanday holatda harakatlanish taqiqlanadi?", options: ["Tormoz tizimi ishlamasa", "Radio ishlamasa", "Konditsioner buzilsa", "Oyna kir bo'lsa"], correct: 0 },
+            { q: "O'ngga burilishda qaysi chiroq yoqiladi?", options: ["Chap burilish", "O'ng burilish", "Avariya", "Hech qaysi"], correct: 1 },
+            { q: "Teng huquqli chorrahada kimga yo'l beriladi?", options: ["Chapdan kelayotganga", "O'ngdan kelayotganga", "Katta mashinaga", "Qora mashinaga"], correct: 1 },
+            { q: "Mast holda transport boshqarishga ruxsat etiladimi?", options: ["Ha", "Qat'iyan taqiqlanadi", "Faqat kunduzi", "Faqat mahallada"], correct: 1 },
+            { q: "Bolalar guruhini tashiydigan transport qanday belgilanadi?", options: ["Yashil belgi", "Bolalar tashish belgisi", "Ko'k chiroq", "Belgi shart emas"], correct: 1 },
+            { q: "Qaysi joyda orqaga yurish taqiqlanadi?", options: ["Hovlida", "Chorrahada", "To'xtash joyida", "To'g'ri yo'lda"], correct: 1 },
+            { q: "Temiryo'l kesishmasida to'xtab turishga ruxsat bormi?", options: ["Ha", "Yo'q, taqiqlanadi", "Faqat kechasi", "5 daqiqa"], correct: 1 },
+            { q: "Piyodalar yo'lkasida (trotuar) avtomobil to'xtashi mumkinmi?", options: ["Ruxsat belgi bo'lmasa taqiqlanadi", "Har doim mumkin", "Faqat yomg'irda", "Signal bilan"], correct: 0 },
+            { q: "Haydovchi telefon orqali qanday gaplashishi mumkin?", options: ["Qo'lda ushlab", "Hands-free (quloqchin/garnitura) orqali", "Ruxsat yo'q", "Faqat chorrahada"], correct: 1 },
+            { q: "Maktab oldida ruxsat etilgan maksimal tezlik odatda qancha?", options: ["30 km/soat", "60 km/soat", "70 km/soat", "90 km/soat"], correct: 0 },
+            { q: "Avariya to'xtash belgisi aholi punktida necha metrga qo'yiladi?", options: ["Kamida 5 m", "Kamida 15 m", "Kamida 30 m", "Kamida 50 m"], correct: 1 },
+            { q: "Yo'lning qatnov qismida harakatlanish qaysi tomondan bo'ladi?", options: ["Chap tomondan", "O'ng tomondan", "O'rtadan", "Farqi yo'q"], correct: 1 },
+            { q: "Qizil chiroq yonganda o'ngga burilish mumkinmi?", options: ["Faqat qo'shimcha yashil strelka bo'lsa", "Har doim", "Hech qachon", "Faqat taksiga"], correct: 0 },
+            { q: "Birinchi tibbiy yordam qutichasi avtomobilda bo'lishi shartmi?", options: ["Shart emas", "Ha, shart", "Faqat uzoq yo'lda", "Faqat yuk mashinasida"], correct: 1 }
         ];
 
         let currentIndex = 0;
-        let score = 0;
-        let answered = false;
+        let userAnswers = []; // null = javob berilmagan, { selected, isCorrect }
 
         function startQuiz() {
             currentIndex = 0;
-            score = 0;
+            userAnswers = new Array(questions.length).fill(null);
             hideAll();
             document.getElementById('quiz-screen').style.display = 'block';
+            renderNav();
             showQuestion();
         }
 
-        function showQuestion() {
-            answered = false;
-            const q = questions[currentIndex];
+        function renderNav() {
+            const nav = document.getElementById('question-nav');
+            nav.innerHTML = '';
+            questions.forEach((_, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'q-num';
+                btn.innerText = i + 1;
+                if (i === currentIndex) btn.classList.add('active');
+                if (userAnswers[i] !== null) {
+                    btn.classList.add(userAnswers[i].isCorrect ? 'correct' : 'wrong');
+                }
+                btn.onclick = () => {
+                    currentIndex = i;
+                    renderNav();
+                    showQuestion();
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        function updateStats() {
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
             document.getElementById('q-counter').innerText = `Savol ${currentIndex + 1}/${questions.length}`;
-            document.getElementById('q-score').innerText = `To‘g‘ri: ${score}`;
+            document.getElementById('q-stats').innerText = `To‘g‘ri: ${correctCount} | Xato: ${wrongCount}`;
+        }
+
+        function showQuestion() {
+            const q = questions[currentIndex];
+            const ans = userAnswers[currentIndex];
+            updateStats();
             document.getElementById('question-text').innerText = q.q;
-            document.getElementById('next-btn').style.display = 'none';
 
             const container = document.getElementById('options-container');
             container.innerHTML = '';
@@ -344,41 +408,60 @@
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
                 btn.innerText = opt;
-                btn.onclick = () => selectOption(btn, i);
+
+                if (ans !== null) {
+                    if (i === q.correct) btn.classList.add('correct');
+                    else if (i === ans.selected && !ans.isCorrect) btn.classList.add('wrong');
+                }
+
+                btn.onclick = () => selectOption(i);
                 container.appendChild(btn);
             });
+
+            const nextBtn = document.getElementById('next-btn');
+            if (ans !== null) {
+                nextBtn.style.display = 'block';
+                const allDone = userAnswers.every(a => a !== null);
+                nextBtn.innerText = allDone ? 'Natijani ko‘rish' : 'Keyingi savol →';
+            } else {
+                nextBtn.style.display = 'none';
+            }
         }
 
-        function selectOption(btn, selectedIndex) {
-            if (answered) return;
-            answered = true;
+        function selectOption(selectedIndex) {
+            if (userAnswers[currentIndex] !== null) return; // Javob berilgan bo'lsa qayta o'zgarmaydi
             const q = questions[currentIndex];
-            const buttons = document.querySelectorAll('#options-container .option-btn');
+            const isCorrect = selectedIndex === q.correct;
+            userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
 
-            if (selectedIndex === q.correct) {
-                btn.classList.add('correct');
-                score++;
-                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            } else {
-                btn.classList.add('wrong');
-                buttons[q.correct].classList.add('correct');
-                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
             }
-            document.getElementById('q-score').innerText = `To‘g‘ri: ${score}`;
-            document.getElementById('next-btn').style.display = 'block';
+
+            renderNav();
+            showQuestion();
         }
 
         function nextQuestion() {
-            currentIndex++;
-            if (currentIndex < questions.length) {
-                showQuestion();
-            } else {
+            const allDone = userAnswers.every(a => a !== null);
+            if (allDone) {
+                const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
                 hideAll();
                 document.getElementById('result-screen').style.display = 'block';
-                document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+                document.getElementById('final-score').innerText = `${correctCount} / ${questions.length}`;
                 document.getElementById('result-msg').innerText =
-                    score >= questions.length * 0.8 ? "Ajoyib natija!" : "Yana bir oz mashq qiling.";
+                    correctCount >= 18 ? "Tabriklaymiz! Imtihondan o'tdingiz!" : "Afsus, kamida 18 ta to'g'ri javob kerak. Yana mashq qiling!";
+                return;
             }
+            // Javob berilmagan keyingi savolga o'tish
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+            } else {
+                const firstEmpty = userAnswers.findIndex(a => a === null);
+                if (firstEmpty !== -1) currentIndex = firstEmpty;
+            }
+            renderNav();
+            showQuestion();
         }
 
         renderTickets();
