@@ -175,7 +175,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             gap: 10px;
         }
         .back-btn {
@@ -255,43 +255,6 @@
             padding: 4px 0;
         }
 
-        /* Ixcham 1 dan 20 gacha raqamlar paneli */
-        .question-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-        .q-num {
-            width: 34px;
-            height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--card);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-        }
-        .q-num.active {
-            border-color: var(--active-border);
-            box-shadow: 0 0 0 2px var(--active-glow);
-            transform: translateY(-1px);
-        }
-        .q-num.correct {
-            background-color: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: #ffffff;
-        }
-        .q-num.wrong {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #ffffff;
-        }
-
         /* Statistika qatori */
         .progress-bar {
             display: flex;
@@ -336,6 +299,10 @@
         .option-btn:hover {
             background-color: var(--card-hover);
         }
+        .option-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
         .f-key {
             flex-shrink: 0;
             min-width: 38px;
@@ -371,11 +338,18 @@
             color: #ffffff;
         }
 
+        /* Oldingi / Keyingi tugmalar qatori */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
         .hint-text {
             font-size: 12px;
             color: var(--text-muted);
             text-align: center;
-            margin-top: 6px;
+            margin-top: 10px;
         }
 
         /* Bo'sh / natija oynasi */
@@ -487,14 +461,16 @@
                 <div class="mode-badge" id="mode-badge">Maşq</div>
                 <div class="timer-badge" id="timer-display">⏱ 25:00</div>
             </div>
-            <div class="question-nav" id="question-nav"></div>
             <div class="progress-bar">
                 <span id="q-counter">Savol 1/20</span>
                 <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
             </div>
             <div class="question-card" id="question-text">Savol matni...</div>
             <div id="options-container"></div>
-            <button class="action-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
+            <div class="nav-buttons">
+                <button class="option-btn" id="prev-btn" onclick="prevQuestion()" style="justify-content:center; margin:0; flex:1;">← Oldingi</button>
+                <button class="action-btn" id="next-btn" onclick="nextQuestion()" style="margin:0; flex:1;">Keyingi →</button>
+            </div>
             <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin.</div>
         </div>
 
@@ -556,7 +532,8 @@
                 questionWord: "Savol",
                 correctWord: "Tōḡri",
                 wrongWord: "Xato",
-                nextQ: "Keyingi savol →",
+                prevQ: "← Oldingi",
+                nextQ: "Keyingi →",
                 seeResult: "Natijani kōriş",
                 resultTitle: "Imtihon yakunlandi!",
                 timeUpTitle: "Vaqt tugadi!",
@@ -590,7 +567,8 @@
                 questionWord: "Савол",
                 correctWord: "Тўғри",
                 wrongWord: "Хато",
-                nextQ: "Кейинги савол →",
+                prevQ: "← Олдинги",
+                nextQ: "Кейинги →",
                 seeResult: "Натижани кўриш",
                 resultTitle: "Имтиҳон якунланди!",
                 timeUpTitle: "Вақт тугади!",
@@ -624,7 +602,8 @@
                 questionWord: "Soraw",
                 correctWord: "Durıs",
                 wrongWord: "Qáte",
-                nextQ: "Keyingi soraw →",
+                prevQ: "← Aldınǵı",
+                nextQ: "Keyingi →",
                 seeResult: "Nátiyjeni kóriw",
                 resultTitle: "Imtixan juwmaqlandı!",
                 timeUpTitle: "Waqıt tamamlandı!",
@@ -906,28 +885,7 @@
 
             document.getElementById('quiz-screen').style.display = 'block';
             startTimer();
-            renderNav();
             showQuestion();
-        }
-
-        function renderNav() {
-            const nav = document.getElementById('question-nav');
-            nav.innerHTML = '';
-            questionsData.forEach((_, i) => {
-                const btn = document.createElement('div');
-                btn.className = 'q-num';
-                btn.innerText = i + 1;
-                if (i === currentIndex) btn.classList.add('active');
-                if (userAnswers[i] !== null) {
-                    btn.classList.add(userAnswers[i].isCorrect ? 'correct' : 'wrong');
-                }
-                btn.onclick = () => {
-                    currentIndex = i;
-                    renderNav();
-                    showQuestion();
-                };
-                nav.appendChild(btn);
-            });
         }
 
         function updateStats() {
@@ -961,14 +919,13 @@
                 container.appendChild(btn);
             });
 
+            const prevBtn = document.getElementById('prev-btn');
             const nextBtn = document.getElementById('next-btn');
-            if (ans !== null) {
-                nextBtn.style.display = 'block';
-                const allDone = userAnswers.every(a => a !== null);
-                nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
-            } else {
-                nextBtn.style.display = 'none';
-            }
+            prevBtn.innerText = t('prevQ');
+            prevBtn.disabled = currentIndex === 0;
+
+            const allDone = userAnswers.every(a => a !== null);
+            nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
         }
 
         function selectOption(selectedIndex) {
@@ -981,7 +938,6 @@
                 tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
             }
 
-            renderNav();
             showQuestion();
 
             // Real Imtihonda 2 ta xatoga ruxsat beriladi, 3-xatoda darhol yakunlanadi
@@ -1021,6 +977,13 @@
             updateResultTexts();
         }
 
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showQuestion();
+            }
+        }
+
         function nextQuestion() {
             const allDone = userAnswers.every(a => a !== null);
             if (allDone) {
@@ -1034,17 +997,20 @@
                 const firstEmpty = userAnswers.findIndex(a => a === null);
                 if (firstEmpty !== -1) currentIndex = firstEmpty;
             }
-            renderNav();
             showQuestion();
         }
 
-        // Klaviaturadan F1, F2, F3, F4 va Enter bilan boshqarish
+        // Klaviaturadan F1-F4, chap/o'ng strelkalar va Enter bilan boshqarish
         document.addEventListener('keydown', (e) => {
             if (document.getElementById('quiz-screen').style.display !== 'block') return;
             if (['F1', 'F2', 'F3', 'F4'].includes(e.key)) {
                 e.preventDefault();
                 const idx = parseInt(e.key.replace('F', ''), 10) - 1;
                 selectOption(idx);
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
             } else if (e.key === 'Enter' && userAnswers[currentIndex] !== null) {
                 nextQuestion();
             }
