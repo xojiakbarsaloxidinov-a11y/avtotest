@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoTest Mini App</title>
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--tg-theme-bg-color, #121212);
+            color: var(--tg-theme-text-color, #ffffff);
+            padding: 16px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 22px;
+            color: #d4af37;
+        }
+        .header p {
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #aaaaaa);
+            margin-top: 4px;
+        }
+        /* Asosiy menyu kartalari */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .menu-card {
+            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .menu-card:active {
+            transform: scale(0.96);
+        }
+        .menu-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .menu-card .title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        /* Test oynasi */
+        #quiz-screen, #result-screen {
+            display: none;
+        }
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #aaa);
+            margin-bottom: 12px;
+        }
+        .question-card {
+            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            font-size: 17px;
+            line-height: 1.4;
+            border: 1px solid #333;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
+            color: var(--tg-theme-text-color, #ffffff);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .option-btn.correct {
+            background-color: #1b5e20;
+            border-color: #4caf50;
+            color: #ffffff;
+        }
+        .option-btn.wrong {
+            background-color: #b71c1c;
+            border-color: #f44336;
+            color: #ffffff;
+        }
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background-color: #d4af37;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .result-box {
+            text-align: center;
+            background-color: var(--tg-theme-secondary-bg-color, #1e1e1e);
+            padding: 30px 20px;
+            border-radius: 16px;
+            border: 1px solid #333;
+        }
+        .result-score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #d4af37;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>AvtoTest Pro</h1>
+        <p>YHQ imtihoniga tayyorlov</p>
+    </div>
+
+    <!-- 1. Asosiy menyu -->
+    <div id="menu-screen">
+        <div class="menu-grid">
+            <div class="menu-card" onclick="startQuiz()">
+                <div class="icon">📝</div>
+                <div class="title">Imtihon</div>
+            </div>
+            <div class="menu-card" onclick="startQuiz()">
+                <div class="icon">📚</div>
+                <div class="title">Biletlar</div>
+            </div>
+            <div class="menu-card" onclick="alert('Tez orada mavzular qo‘shiladi!')">
+                <div class="icon">🚦</div>
+                <div class="title">Mavzular</div>
+            </div>
+            <div class="menu-card" onclick="alert('Statistika bo‘limi tayyorlanmoqda!')">
+                <div class="icon">📊</div>
+                <div class="title">Natijalar</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Test ishlash oynasi -->
+    <div id="quiz-screen">
+        <button class="back-btn" onclick="goHome()">← Menyuga qaytish</button>
+        <div class="progress-bar">
+            <span id="q-counter">Savol 1/3</span>
+            <span id="q-score">To‘g‘ri: 0</span>
+        </div>
+        <div class="question-card" id="question-text">Savol matni...</div>
+        <div id="options-container"></div>
+        <button class="action-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
+    </div>
+
+    <!-- 3. Natija oynasi -->
+    <div id="result-screen">
+        <div class="result-box">
+            <h2>Test yakunlandi!</h2>
+            <div class="result-score" id="final-score">0 / 0</div>
+            <p id="result-msg"></p>
+            <button class="action-btn" onclick="startQuiz()" style="margin-top: 20px;">Qaytadan ishlash</button>
+            <button class="option-btn" onclick="goHome()" style="text-align:center; margin-top:10px;">Bosh menyu</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Ekranni to'liq ochadi
+
+        const questions = [
+            {
+                q: "Svetoforning qaysi chirog'i yonganda harakatlanish qat'iyan taqiqlanadi?",
+                options: ["Yashil", "Qizil", "Sariq miltillovchi", "Yashil miltillovchi"],
+                correct: 1
+            },
+            {
+                q: "Aholi punktlarida yengil avtomobillar uchun ruxsat etilgan maksimal tezlik qancha?",
+                options: ["50 km/soat", "60 km/soat", "70 km/soat", "80 km/soat"],
+                correct: 1
+            },
+            {
+                q: "Piyodalar o'tish joyida haydovchi qanday yo'l tutishi kerak?",
+                options: ["Signal chalib o'tib ketishi", "Tezlikni oshirishi", "Piyodalarga yo'l berishi", "To'xtamasdan sekin o'tishi"],
+                correct: 2
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            showQuestion();
+        }
+
+        function goHome() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('menu-screen').style.display = 'block';
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[currentIndex];
+            document.getElementById('q-counter').innerText = `Savol ${currentIndex + 1}/${questions.length}`;
+            document.getElementById('q-score').innerText = `To‘g‘ri: ${score}`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('next-btn').style.display = 'none';
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(btn, i);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(btn, selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentIndex];
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+
+            if (selectedIndex === q.correct) {
+                btn.classList.add('correct');
+                score++;
+                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            } else {
+                btn.classList.add('wrong');
+                buttons[q.correct].classList.add('correct');
+                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+            }
+
+            document.getElementById('q-score').innerText = `To‘g‘ri: ${score}`;
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                showQuestion();
+            } else {
+                document.getElementById('quiz-screen').style.display = 'none';
+                document.getElementById('result-screen').style.display = 'block';
+                document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+                document.getElementById('result-msg').innerText =
+                    score >= questions.length * 0.8 ? "Ajoyib natija! Imtihonga tayyorsiz." : "Yana bir oz mashq qiling.";
+            }
+        }
+    </script>
+</body>
+</html>
