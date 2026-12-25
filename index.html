@@ -11,6 +11,8 @@
             --bg: #0b192c;
             --card: #132a4a;
             --card-hover: #1b3a63;
+            --question-bg: #17345b;
+            --question-border: #38bdf8;
             --text: #ffffff;
             --text-muted: #b0c4de;
             --border: #23456e;
@@ -18,8 +20,11 @@
             --accent-text: #0b192c;
             --badge-bg: #0284c7;
             --badge-text: #ffffff;
-            --active-border: #ffffff;
-            --active-glow: rgba(255, 255, 255, 0.35);
+            --fkey-bg: #0b192c;
+            --fkey-border: #38bdf8;
+            --fkey-text: #38bdf8;
+            --active-border: #38bdf8;
+            --active-glow: rgba(56, 189, 248, 0.35);
             --correct-bg: #15803d;
             --correct-border: #22c55e;
             --wrong-bg: #b91c1c;
@@ -28,9 +33,11 @@
 
         /* Tongi rejim (oq + to'q ko'k) */
         [data-theme="light"] {
-            --bg: #f4f7fb;
+            --bg: #f1f5f9;
             --card: #ffffff;
-            --card-hover: #e8f0fa;
+            --card-hover: #e2e8f0;
+            --question-bg: #0f294a;
+            --question-border: #0f294a;
             --text: #0f294a;
             --text-muted: #475569;
             --border: #cbd5e1;
@@ -38,8 +45,11 @@
             --accent-text: #ffffff;
             --badge-bg: #0f294a;
             --badge-text: #ffffff;
+            --fkey-bg: #e8f0fa;
+            --fkey-border: #0f294a;
+            --fkey-text: #0f294a;
             --active-border: #0f294a;
-            --active-glow: rgba(15, 41, 74, 0.28);
+            --active-glow: rgba(15, 41, 74, 0.25);
             --correct-bg: #16a34a;
             --correct-border: #15803d;
             --wrong-bg: #dc2626;
@@ -61,12 +71,18 @@
             min-height: 100vh;
         }
 
+        .app-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
         /* Yuqori panel */
         .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 18px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
@@ -84,14 +100,14 @@
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
         .lang-select {
             background-color: var(--card);
             color: var(--text);
             border: 1.5px solid var(--border);
             border-radius: 999px;
-            padding: 6px 10px;
+            padding: 6px 12px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -102,7 +118,7 @@
             color: var(--text);
             border: 1.5px solid var(--border);
             border-radius: 999px;
-            padding: 6px 11px;
+            padding: 6px 12px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -110,14 +126,11 @@
             align-items: center;
             gap: 4px;
         }
-        .theme-toggle:active {
-            transform: scale(0.95);
-        }
 
         /* Asosiy menyu */
         .menu-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
         .menu-card {
@@ -130,17 +143,26 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
         .menu-card:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
             background-color: var(--card-hover);
+        }
+        .menu-card.real-exam {
+            grid-column: 1 / -1;
+            border-color: var(--wrong-border);
         }
         .menu-card .icon {
             font-size: 32px;
             margin-bottom: 8px;
         }
         .menu-card .title {
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
             color: var(--text);
+        }
+        .menu-card .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
         }
 
         /* Ekranlar */
@@ -151,18 +173,33 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            gap: 10px;
         }
         .back-btn {
             background: none;
             border: none;
             color: var(--accent);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+        .mode-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .mode-badge.real {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #ffffff;
         }
         .timer-badge {
             background-color: var(--card);
@@ -183,7 +220,7 @@
         /* 65 ta bilet ro'yxati */
         .tickets-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
             gap: 10px;
         }
         .ticket-card {
@@ -216,15 +253,16 @@
             padding: 4px 0;
         }
 
-        /* 1 dan 20 gacha raqamlar paneli */
+        /* Ixcham 1 dan 20 gacha raqamlar paneli */
         .question-nav {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
+            display: flex;
+            flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .q-num {
-            aspect-ratio: 1 / 1;
+            width: 34px;
+            height: 34px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -239,7 +277,7 @@
         .q-num.active {
             border-color: var(--active-border);
             box-shadow: 0 0 0 2px var(--active-glow);
-            transform: scale(1.06);
+            transform: translateY(-1px);
         }
         .q-num.correct {
             background-color: var(--correct-bg);
@@ -250,6 +288,92 @@
             background-color: var(--wrong-bg);
             border-color: var(--wrong-border);
             color: #ffffff;
+        }
+
+        /* Statistika qatori */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Savol kartasi (javoblardan aniq ajralib turadi) */
+        .question-card {
+            background-color: var(--question-bg);
+            color: #ffffff;
+            border: 2px solid var(--question-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        }
+
+        /* Javob variantlari (F1, F2, F3, F4) */
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            background-color: var(--card);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .option-btn:hover {
+            background-color: var(--card-hover);
+        }
+        .f-key {
+            flex-shrink: 0;
+            min-width: 38px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--fkey-bg);
+            border: 1.5px solid var(--fkey-border);
+            color: var(--fkey-text);
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: #ffffff;
+        }
+        .option-btn.correct .f-key {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #ffffff;
+        }
+        .option-btn.wrong .f-key {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        .hint-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
         }
 
         /* Bo'sh / natija oynasi */
@@ -266,7 +390,7 @@
             margin-bottom: 14px;
         }
         .empty-box h2 {
-            font-size: 20px;
+            font-size: 21px;
             color: var(--text);
             margin-bottom: 10px;
         }
@@ -276,51 +400,6 @@
             line-height: 1.5;
         }
 
-        /* Test oynasi */
-        .progress-bar {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-        .question-card {
-            background-color: var(--card);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 14px;
-            font-size: 16px;
-            line-height: 1.45;
-            border: 1.5px solid var(--border);
-            color: var(--text);
-        }
-        .option-btn {
-            display: block;
-            width: 100%;
-            background-color: var(--card);
-            color: var(--text);
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 10px;
-            text-align: left;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .option-btn:active {
-            background-color: var(--card-hover);
-        }
-        .option-btn.correct {
-            background-color: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: #ffffff;
-        }
-        .option-btn.wrong {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #ffffff;
-        }
         .action-btn {
             width: 100%;
             padding: 14px;
@@ -336,87 +415,96 @@
     </style>
 </head>
 <body>
-
-    <div class="header">
-        <div class="header-title">
-            <h1>AvtoTest Pro</h1>
-            <p id="ui-subtitle">YHQ imtihoniga tayyorlov</p>
-        </div>
-        <div class="header-controls">
-            <select class="lang-select" id="lang-select" onchange="changeLang(this.value)">
-                <option value="uz_lat">O‘z (Yangi)</option>
-                <option value="uz_cyr">Ўз (Кирилл)</option>
-                <option value="kaa">QR (Qaraqalpaq)</option>
-            </select>
-            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">
-                <span id="theme-icon">☀️</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- 1. Asosiy menyu -->
-    <div id="menu-screen">
-        <div class="menu-grid">
-            <div class="menu-card" onclick="openTickets()">
-                <div class="icon">📚</div>
-                <div class="title" id="ui-tickets">Biletlar (65)</div>
+    <div class="app-container">
+        <div class="header">
+            <div class="header-title">
+                <h1>AvtoTest Pro</h1>
+                <p id="ui-subtitle">YHQ imtihoniga tayyorlov</p>
             </div>
-            <div class="menu-card" onclick="startQuiz()">
-                <div class="icon">📝</div>
-                <div class="title" id="ui-exam">Imtihon (20)</div>
-            </div>
-            <div class="menu-card" onclick="alert(t('topicsSoon'))">
-                <div class="icon">🚦</div>
-                <div class="title" id="ui-topics">Mavzular</div>
-            </div>
-            <div class="menu-card" onclick="alert(t('resultsSoon'))">
-                <div class="icon">📊</div>
-                <div class="title" id="ui-results">Natijalar</div>
+            <div class="header-controls">
+                <select class="lang-select" id="lang-select" onchange="changeLang(this.value)">
+                    <option value="uz_lat">O‘z (Yangi)</option>
+                    <option value="uz_cyr">Ўз (Кирилл)</option>
+                    <option value="kaa">QR (Qaraqalpaq)</option>
+                </select>
+                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">
+                    <span id="theme-icon">☀️</span>
+                </button>
             </div>
         </div>
-    </div>
 
-    <!-- 2. 65 ta bilet ro'yxati -->
-    <div id="tickets-screen">
-        <button class="back-btn" id="ui-back-menu-1" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
-        <div class="tickets-grid" id="tickets-container"></div>
-    </div>
-
-    <!-- 3. Bilet ichi -->
-    <div id="ticket-detail-screen">
-        <button class="back-btn" id="ui-back-tickets" onclick="openTickets()" style="margin-bottom:14px;">← Biletlarga qaytish</button>
-        <div class="empty-box">
-            <div class="emoji">⏳</div>
-            <h2 id="selected-ticket-title">1 - bilet</h2>
-            <p id="ui-empty-msg">Endi savol qo‘shilmoqda, sabr qilinglar!</p>
-            <button class="action-btn" id="ui-go-back-btn" onclick="openTickets()" style="margin-top: 24px;">Orqaga qaytish</button>
+        <!-- 1. Asosiy menyu -->
+        <div id="menu-screen">
+            <div class="menu-grid">
+                <div class="menu-card real-exam" onclick="startQuiz(true)">
+                    <div class="icon">🚨</div>
+                    <div class="title" id="ui-real-exam">Real Imtihon (20)</div>
+                    <div class="desc" id="ui-real-exam-desc">25 minut • 2 ta xato = imtihon yakunlanadi</div>
+                </div>
+                <div class="menu-card" onclick="startQuiz(false)">
+                    <div class="icon">📝</div>
+                    <div class="title" id="ui-exam">Imtihon / Mashq (20)</div>
+                    <div class="desc" id="ui-exam-desc">25 minut • cheklovsiz</div>
+                </div>
+                <div class="menu-card" onclick="openTickets()">
+                    <div class="icon">📚</div>
+                    <div class="title" id="ui-tickets">Biletlar (65)</div>
+                </div>
+                <div class="menu-card" onclick="alert(t('topicsSoon'))">
+                    <div class="icon">🚦</div>
+                    <div class="title" id="ui-topics">Mavzular</div>
+                </div>
+                <div class="menu-card" onclick="alert(t('resultsSoon'))" style="grid-column: 1 / -1;">
+                    <div class="icon">📊</div>
+                    <div class="title" id="ui-results">Natijalar</div>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <!-- 4. Imtihon oynasi (20 ta savol, 25 minut) -->
-    <div id="quiz-screen">
-        <div class="quiz-top-bar">
-            <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
-            <div class="timer-badge" id="timer-display">⏱ 25:00</div>
+        <!-- 2. 65 ta bilet ro'yxati -->
+        <div id="tickets-screen">
+            <button class="back-btn" id="ui-back-menu-1" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
+            <div class="tickets-grid" id="tickets-container"></div>
         </div>
-        <div class="question-nav" id="question-nav"></div>
-        <div class="progress-bar">
-            <span id="q-counter">Savol 1/20</span>
-            <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
-        </div>
-        <div class="question-card" id="question-text">Savol matni...</div>
-        <div id="options-container"></div>
-        <button class="action-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
-    </div>
 
-    <!-- 5. Natija oynasi -->
-    <div id="result-screen">
-        <div class="empty-box">
-            <h2 id="ui-result-title">Imtihon yakunlandi!</h2>
-            <div style="font-size: 38px; font-weight: bold; margin: 14px 0;" id="final-score">0 / 20</div>
-            <p id="result-msg"></p>
-            <button class="action-btn" id="ui-retry-btn" onclick="startQuiz()" style="margin-top: 20px;">Qaytadan ishlash</button>
-            <button class="option-btn" id="ui-menu-btn" onclick="goHome()" style="text-align:center; margin-top:10px;">Bosh menyu</button>
+        <!-- 3. Bilet ichi -->
+        <div id="ticket-detail-screen">
+            <button class="back-btn" id="ui-back-tickets" onclick="openTickets()" style="margin-bottom:14px;">← Biletlarga qaytish</button>
+            <div class="empty-box">
+                <div class="emoji">⏳</div>
+                <h2 id="selected-ticket-title">1 - bilet</h2>
+                <p id="ui-empty-msg">Endi savol qo‘shilmoqda, sabr qilinglar!</p>
+                <button class="action-btn" id="ui-go-back-btn" onclick="openTickets()" style="margin-top: 24px;">Orqaga qaytish</button>
+            </div>
+        </div>
+
+        <!-- 4. Imtihon oynasi -->
+        <div id="quiz-screen">
+            <div class="quiz-top-bar">
+                <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
+                <div class="mode-badge" id="mode-badge">Mashq</div>
+                <div class="timer-badge" id="timer-display">⏱ 25:00</div>
+            </div>
+            <div class="question-nav" id="question-nav"></div>
+            <div class="progress-bar">
+                <span id="q-counter">Savol 1/20</span>
+                <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
+            </div>
+            <div class="question-card" id="question-text">Savol matni...</div>
+            <div id="options-container"></div>
+            <button class="action-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
+            <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin.</div>
+        </div>
+
+        <!-- 5. Natija oynasi -->
+        <div id="result-screen">
+            <div class="empty-box">
+                <h2 id="ui-result-title">Imtihon yakunlandi!</h2>
+                <div style="font-size: 38px; font-weight: bold; margin: 14px 0;" id="final-score">0 / 20</div>
+                <p id="result-msg"></p>
+                <button class="action-btn" id="ui-retry-btn" onclick="startQuiz(isRealExam)" style="margin-top: 20px;">Qaytadan ishlash</button>
+                <button class="option-btn" id="ui-menu-btn" onclick="goHome()" style="justify-content:center; margin-top:10px;">Bosh menyu</button>
+            </div>
         </div>
     </div>
 
@@ -425,17 +513,22 @@
         tg.ready();
         tg.expand();
 
-        const EXAM_TIME_SECONDS = 25 * 60; // 25 daqiqa (1500 soniya)
+        const EXAM_TIME_SECONDS = 25 * 60;
         let timeLeft = EXAM_TIME_SECONDS;
         let timerInterval = null;
-        let timeExpired = false;
+        let endReason = "done"; // "done" | "time" | "fail2"
+        let isRealExam = false;
 
-        // Interfeys matnlari (3 ta til / alifbo)
         const I18N = {
             uz_lat: {
                 subtitle: "YHQ imtihoniga tayyorlov",
+                realExam: "Real Imtihon (20)",
+                realExamDesc: "25 minut • 2 ta xato = imtihon yakunlanadi",
+                exam: "Imtihon / Maşq (20)",
+                examDesc: "25 minut • çeklovsiz",
+                modeReal: "Real Imtihon",
+                modePractice: "Maşq",
                 tickets: "Biletlar (65)",
-                exam: "Imtihon (20)",
                 topics: "Mavzular",
                 results: "Natijalar",
                 backMenu: "← Bōş menyu",
@@ -451,17 +544,25 @@
                 seeResult: "Natijani kōriş",
                 resultTitle: "Imtihon yakunlandi!",
                 timeUpTitle: "Vaqt tugadi!",
+                fail2Title: "Test yakunlandi!",
+                fail2Msg: "Siz 2 ta xato qildingiz. Afsus, siz imtihondan ōta olmadingiz!",
                 passMsg: "Tabriklaymiz! Imtihondan ōtdingiz!",
                 failMsg: "Afsus, kamida 18 ta tōḡri javob kerak. Yana maşq qiling!",
                 retry: "Qaytadan işlaş",
                 menuBtn: "Bōş menyu",
                 topicsSoon: "Tez orada mavzular qōşiladi!",
-                resultsSoon: "Natijalar bōlimi tez orada tayyor bōladi!"
+                resultsSoon: "Natijalar bōlimi tez orada tayyor bōladi!",
+                fkeyHint: "PC'da javob belgilaş uçun F1–F4 tugmalarini bosişingiz mumkin."
             },
             uz_cyr: {
                 subtitle: "ЙҲҚ имтиҳонига тайёрлов",
+                realExam: "Реал Имтиҳон (20)",
+                realExamDesc: "25 минут • 2 та хато = имтиҳон якунланади",
+                exam: "Имтиҳон / Машқ (20)",
+                examDesc: "25 минут • чекловсиз",
+                modeReal: "Реал Имтиҳон",
+                modePractice: "Машқ",
                 tickets: "Билетлар (65)",
-                exam: "Имтиҳон (20)",
                 topics: "Мавзулар",
                 results: "Натижалар",
                 backMenu: "← Бош меню",
@@ -477,17 +578,25 @@
                 seeResult: "Натижани кўриш",
                 resultTitle: "Имтиҳон якунланди!",
                 timeUpTitle: "Вақт тугади!",
+                fail2Title: "Тест якунланди!",
+                fail2Msg: "Сиз 2 та хато қилдингиз. Афсус, сиз имтиҳондан ўта олмадингиз!",
                 passMsg: "Табриклаймиз! Имтиҳондан ўтдингиз!",
                 failMsg: "Афсус, камида 18 та тўғри жавоб керак. Яна машқ қилинг!",
                 retry: "Қайтадан ишлаш",
                 menuBtn: "Бош меню",
                 topicsSoon: "Тез орада мавзулар қўшилади!",
-                resultsSoon: "Натижалар бўлими тез орада тайёр бўлади!"
+                resultsSoon: "Натижалар бўлими тез орада тайёр бўлади!",
+                fkeyHint: "PC'да жавоб белгилаш учун F1–F4 тугмаларини босишингиз мумкин."
             },
             kaa: {
                 subtitle: "JHK imtixanına tayarlıq",
+                realExam: "Real Imtixan (20)",
+                realExamDesc: "25 minut • 2 qáte = imtixan juwmaqlanadı",
+                exam: "Imtixan / Shınıǵıw (20)",
+                examDesc: "25 minut • sheklewsiz",
+                modeReal: "Real Imtixan",
+                modePractice: "Shınıǵıw",
                 tickets: "Biletler (65)",
-                exam: "Imtixan (20)",
                 topics: "Temalar",
                 results: "Nátiyjeler",
                 backMenu: "← Bas menyu",
@@ -503,16 +612,18 @@
                 seeResult: "Nátiyjeni kóriw",
                 resultTitle: "Imtixan juwmaqlandı!",
                 timeUpTitle: "Waqıt tamamlandı!",
+                fail2Title: "Test juwmaqlandı!",
+                fail2Msg: "Siz 2 qáte jiberdińiz. Ókinishli, siz imtixannan óte almadıńız!",
                 passMsg: "Qutlıqlaymız! Imtixannan óttińiz!",
                 failMsg: "Ókinishli, keminde 18 durıs juwap kerek. Jáne shınıǵıń!",
                 retry: "Qaytadan islew",
                 menuBtn: "Bas menyu",
                 topicsSoon: "Jaqında temalar qosıladı!",
-                resultsSoon: "Nátiyjeler bólimi jaqında tayar boladı!"
+                resultsSoon: "Nátiyjeler bólimi jaqında tayar boladı!",
+                fkeyHint: "PC'da juwap belgilew ushın F1–F4 túymelerin basıwıńız múmkin."
             }
         };
 
-        // 20 ta imtihon savoli (3 ta tilda)
         const questionsData = [
             {
                 uz_lat: { q: "Svetoforning qaysi çiroḡi yonganda harakatlaniş qat'iyan taqiqlanadi?", options: ["Yaşil", "Qizil", "Sariq miltillovçi", "Yaşil miltillovçi"] },
@@ -667,14 +778,14 @@
         function startTimer() {
             stopTimer();
             timeLeft = EXAM_TIME_SECONDS;
-            timeExpired = false;
+            endReason = "done";
             updateTimerDisplay();
             timerInterval = setInterval(() => {
                 timeLeft--;
                 updateTimerDisplay();
                 if (timeLeft <= 0) {
                     stopTimer();
-                    timeExpired = true;
+                    endReason = "time";
                     finishQuiz();
                 }
             }, 1000);
@@ -683,8 +794,11 @@
         function applyLangUI() {
             document.getElementById('lang-select').value = currentLang;
             document.getElementById('ui-subtitle').innerText = t('subtitle');
-            document.getElementById('ui-tickets').innerText = t('tickets');
+            document.getElementById('ui-real-exam').innerText = t('realExam');
+            document.getElementById('ui-real-exam-desc').innerText = t('realExamDesc');
             document.getElementById('ui-exam').innerText = t('exam');
+            document.getElementById('ui-exam-desc').innerText = t('examDesc');
+            document.getElementById('ui-tickets').innerText = t('tickets');
             document.getElementById('ui-topics').innerText = t('topics');
             document.getElementById('ui-results').innerText = t('results');
             document.getElementById('ui-back-menu-1').innerText = t('backMenu');
@@ -693,17 +807,20 @@
             document.getElementById('selected-ticket-title').innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
             document.getElementById('ui-empty-msg').innerText = t('emptyMsg');
             document.getElementById('ui-go-back-btn').innerText = t('goBack');
-            document.getElementById('ui-result-title').innerText = timeExpired ? t('timeUpTitle') : t('resultTitle');
             document.getElementById('ui-retry-btn').innerText = t('retry');
             document.getElementById('ui-menu-btn').innerText = t('menuBtn');
+            document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
+
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
 
             renderTickets();
             if (document.getElementById('quiz-screen').style.display === 'block') {
                 showQuestion();
             }
             if (document.getElementById('result-screen').style.display === 'block') {
-                const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
-                document.getElementById('result-msg').innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+                updateResultTexts();
             }
         }
 
@@ -762,10 +879,15 @@
             document.getElementById('ticket-detail-screen').style.display = 'block';
         }
 
-        function startQuiz() {
+        function startQuiz(realMode = false) {
+            isRealExam = realMode;
             currentIndex = 0;
             userAnswers = new Array(questionsData.length).fill(null);
             hideAll();
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
+
             document.getElementById('quiz-screen').style.display = 'block';
             startTimer();
             renderNav();
@@ -812,7 +934,7 @@
             localized.options.forEach((opt, i) => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
-                btn.innerText = opt;
+                btn.innerHTML = `<span class="f-key">F${i + 1}</span><span>${opt}</span>`;
 
                 if (ans !== null) {
                     if (i === item.correct) btn.classList.add('correct');
@@ -845,21 +967,48 @@
 
             renderNav();
             showQuestion();
+
+            // Real Imtihonda 2 ta xato bo'lsa darhol yakunlanadi
+            if (isRealExam) {
+                const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
+                if (wrongCount >= 2) {
+                    setTimeout(() => {
+                        endReason = "fail2";
+                        finishQuiz();
+                    }, 450);
+                }
+            }
+        }
+
+        function updateResultTexts() {
+            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const titleEl = document.getElementById('ui-result-title');
+            const msgEl = document.getElementById('result-msg');
+            if (endReason === "fail2") {
+                titleEl.innerText = t('fail2Title');
+                msgEl.innerText = t('fail2Msg');
+            } else if (endReason === "time") {
+                titleEl.innerText = t('timeUpTitle');
+                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+            } else {
+                titleEl.innerText = t('resultTitle');
+                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+            }
         }
 
         function finishQuiz() {
             stopTimer();
             const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
             hideAll();
-            document.getElementById('ui-result-title').innerText = timeExpired ? t('timeUpTitle') : t('resultTitle');
             document.getElementById('result-screen').style.display = 'block';
             document.getElementById('final-score').innerText = `${correctCount} / ${questionsData.length}`;
-            document.getElementById('result-msg').innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+            updateResultTexts();
         }
 
         function nextQuestion() {
             const allDone = userAnswers.every(a => a !== null);
             if (allDone) {
+                endReason = "done";
                 finishQuiz();
                 return;
             }
@@ -872,6 +1021,18 @@
             renderNav();
             showQuestion();
         }
+
+        // Klaviaturadan F1, F2, F3, F4 va Enter bilan boshqarish
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-screen').style.display !== 'block') return;
+            if (['F1', 'F2', 'F3', 'F4'].includes(e.key)) {
+                e.preventDefault();
+                const idx = parseInt(e.key.replace('F', ''), 10) - 1;
+                selectOption(idx);
+            } else if (e.key === 'Enter' && userAnswers[currentIndex] !== null) {
+                nextQuestion();
+            }
+        });
 
         applyTheme(localStorage.getItem('avtotest_theme') || 'dark');
         applyLangUI();
