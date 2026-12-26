@@ -535,7 +535,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 24,
@@ -559,7 +562,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 25,
@@ -999,7 +1005,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 53,
@@ -1699,7 +1708,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 83,
@@ -2166,7 +2178,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 104,
@@ -2880,7 +2895,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 134,
@@ -3766,7 +3784,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 172,
@@ -3814,7 +3835,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 174,
@@ -6597,7 +6621,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 293,
@@ -7055,7 +7082,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 313,
@@ -9164,7 +9194,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 403,
@@ -9860,7 +9893,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 433,
@@ -10787,7 +10823,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 473,
@@ -11497,7 +11536,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 503,
@@ -12445,7 +12487,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 543,
@@ -12676,7 +12721,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 553,
@@ -13144,7 +13192,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 573,
@@ -14077,7 +14128,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 613,
@@ -14263,7 +14317,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "1"
+    "correct_answer_russian": "1",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 621,
@@ -15006,7 +15063,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 653,
@@ -24412,7 +24472,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 1061,
@@ -25537,7 +25600,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 1109,
