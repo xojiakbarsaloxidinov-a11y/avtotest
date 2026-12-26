@@ -61,12 +61,12 @@
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            padding: 16px;
-            padding-top: max(16px, calc(env(safe-area-inset-top, 0px) + 16px));
-            padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px));
-            min-height: 100vh;
+            body {
+    background-color: var(--bg);
+    background-image: var(--bg-gradient, none);
+    background-attachment: fixed;
+    ...
+}
         }
 
         .app-container {
