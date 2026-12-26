@@ -128,6 +128,16 @@
             cursor: pointer;
             outline: none;
         }
+
+        .lang-select option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        [data-theme="dark"] .lang-select option {
+            background-color: #052c52;
+            color: #f8fafc;
+        }
         .theme-toggle {
             background-color: var(--card);
             color: var(--text);
@@ -152,10 +162,11 @@
             background-color: var(--card);
             border: 1.5px solid var(--border);
             border-radius: 16px;
-            padding: 22px 14px;
+            padding: 20px 14px;
             text-align: center;
             cursor: pointer;
             box-shadow: var(--shadow);
+            position: relative;
         }
         .menu-card:active {
             transform: scale(0.97);
@@ -165,8 +176,11 @@
             grid-column: 1 / -1;
             border: 1.5px solid rgba(220, 38, 38, 0.45);
         }
+        .menu-card.full-width {
+            grid-column: 1 / -1;
+        }
         .menu-card .icon {
-            font-size: 32px;
+            font-size: 30px;
             margin-bottom: 8px;
         }
         .menu-card .title {
@@ -179,9 +193,23 @@
             color: var(--text-muted);
             margin-top: 4px;
         }
+        .count-pill {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background-color: rgba(220, 38, 38, 0.14);
+            color: #dc2626;
+        }
+        [data-theme="dark"] .count-pill {
+            background-color: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+        }
 
         /* Ekranlar */
-        #tickets-screen, #ticket-detail-screen, #quiz-screen, #result-screen {
+        #marathon-screen, #tickets-screen, #ticket-detail-screen, #quiz-screen, #result-screen {
             display: none;
         }
         .quiz-top-bar {
@@ -235,7 +263,7 @@
         /* 65 ta bilet ro'yxati */
         .tickets-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
             gap: 10px;
         }
         .ticket-card {
@@ -247,7 +275,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 74px;
+            min-height: 76px;
             box-shadow: var(--shadow);
         }
         .ticket-card:active {
@@ -255,9 +283,9 @@
             background-color: var(--card-hover);
         }
         .ticket-title {
-            padding: 14px 10px;
+            padding: 12px 8px 8px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
             text-align: center;
         }
@@ -267,8 +295,34 @@
             font-size: 11px;
             font-weight: 700;
             text-align: center;
-            padding: 4px 0;
+            padding: 4px 4px;
         }
+        .ticket-stats {
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            padding: 5px 4px;
+            background-color: var(--card-hover);
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .ticket-stats.perfect {
+            background-color: rgba(22, 163, 74, 0.14);
+            color: #16a34a;
+        }
+        .ticket-stats.has-wrong {
+            background-color: rgba(220, 38, 38, 0.10);
+            color: var(--text);
+        }
+        .ticket-stats .ok {
+            color: #16a34a;
+        }
+        .ticket-stats .bad {
+            color: #dc2626;
+        }
+        [data-theme="dark"] .ticket-stats .ok { color: #4ade80; }
+        [data-theme="dark"] .ticket-stats .bad { color: #f87171; }
+        [data-theme="dark"] .ticket-stats.perfect { color: #4ade80; }
 
         /* Statistika qatori */
         .progress-bar {
@@ -443,38 +497,63 @@
         <!-- 1. Asosiy menyu -->
         <div id="menu-screen">
             <div class="menu-grid">
-                <div class="menu-card real-exam" onclick="startQuiz(true)">
+                <div class="menu-card real-exam" onclick="startQuiz(true, 20)">
                     <div class="icon">🚨</div>
                     <div class="title" id="ui-real-exam">Real Imtihon (20)</div>
-                    <div class="desc" id="ui-real-exam-desc">25 minut • 3-xato = imtihon yakunlanadi</div>
+                    <div class="desc" id="ui-real-exam-desc">25 minut • kamida 18 ta to‘g‘ri javob kerak</div>
                 </div>
-                <div class="menu-card" onclick="startQuiz(false)">
-                    <div class="icon">📝</div>
-                    <div class="title" id="ui-exam">Imtihon / Mashq (20)</div>
-                    <div class="desc" id="ui-exam-desc">25 minut • cheklovsiz</div>
+                <div class="menu-card" onclick="openMarathon()">
+                    <div class="icon">🏃</div>
+                    <div class="title" id="ui-marathon">Marafon</div>
+                    <div class="desc" id="ui-marathon-desc">20 • 50 • 100 • 200 ta savol</div>
                 </div>
                 <div class="menu-card" onclick="openTickets()">
                     <div class="icon">📚</div>
                     <div class="title" id="ui-tickets">Biletlar (65)</div>
+                    <div class="desc" id="ui-tickets-desc">Natijalar saqlanadi</div>
                 </div>
-                <div class="menu-card" onclick="alert(t('topicsSoon'))">
-                    <div class="icon">🚦</div>
-                    <div class="title" id="ui-topics">Mavzular</div>
-                </div>
-                <div class="menu-card" onclick="alert(t('resultsSoon'))">
-                    <div class="icon">📊</div>
-                    <div class="title" id="ui-results">Natijalar</div>
+                <div class="menu-card full-width" onclick="startWrongQuestions()">
+                    <div class="icon">❌</div>
+                    <div class="title" id="ui-wrong-menu">Xato ishlagan savollarim</div>
+                    <div class="count-pill" id="ui-wrong-count">0 ta</div>
                 </div>
             </div>
         </div>
 
-        <!-- 2. 65 ta bilet ro'yxati -->
+        <!-- 2. Marafon (20 / 50 / 100 / 200) -->
+        <div id="marathon-screen">
+            <button class="back-btn" id="ui-back-menu-m" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
+            <div class="menu-grid">
+                <div class="menu-card" onclick="startQuiz(false, 20)">
+                    <div class="icon">📝</div>
+                    <div class="title">20 ta savol</div>
+                    <div class="desc">25 minut</div>
+                </div>
+                <div class="menu-card" onclick="startQuiz(false, 50)">
+                    <div class="icon">📘</div>
+                    <div class="title">50 ta savol</div>
+                    <div class="desc">60 minut</div>
+                </div>
+                <div class="menu-card" onclick="startQuiz(false, 100)">
+                    <div class="icon">🔥</div>
+                    <div class="title">100 ta savol</div>
+                    <div class="desc">120 minut</div>
+                </div>
+                <div class="menu-card" onclick="startQuiz(false, 200)">
+                    <div class="icon">🏆</div>
+                    <div class="title">200 ta savol</div>
+                    <div class="desc">240 minut</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 65 ta bilet ro'yxati -->
         <div id="tickets-screen">
             <button class="back-btn" id="ui-back-menu-1" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
             <div class="tickets-grid" id="tickets-container"></div>
         </div>
 
-        <!-- 3. Bilet bo'sh bo'lsa -->
+        <!-- 4. Bilet bo'sh bo'lsa -->
         <div id="ticket-detail-screen">
             <button class="back-btn" id="ui-back-tickets" onclick="openTickets()" style="margin-bottom:14px;">← Biletlarga qaytish</button>
             <div class="empty-box">
@@ -485,7 +564,7 @@
             </div>
         </div>
 
-        <!-- 4. Imtihon / Bilet oynasi -->
+        <!-- 5. Imtihon / Bilet oynasi -->
         <div id="quiz-screen">
             <div class="quiz-top-bar">
                 <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
@@ -510,7 +589,7 @@
             <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin.</div>
         </div>
 
-        <!-- 5. Natija oynasi -->
+        <!-- 6. Natija oynasi -->
         <div id="result-screen">
             <div class="empty-box">
                 <h2 id="ui-result-title">Imtihon yakunlandi!</h2>
@@ -529,8 +608,7 @@
 
         function updateSafeArea() {
             const topInset = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
-            const fallbackTop = window.innerWidth <= 640 ? 20 : 20;
-            const finalTop = topInset > 0 ? topInset + 12 : fallbackTop;
+            const finalTop = topInset > 0 ? topInset + 12 : 20;
             document.body.style.paddingTop = `${finalTop}px`;
         }
         updateSafeArea();
@@ -540,29 +618,64 @@
             tg.onEvent('viewportChanged', updateSafeArea);
         }
 
-        const EXAM_TIME_SECONDS = 25 * 60;
-        let timeLeft = EXAM_TIME_SECONDS;
+        let timeLeft = 25 * 60;
         let timerInterval = null;
         let endReason = "done";
         let isRealExam = false;
-        let currentMode = "exam"; // "exam" | "ticket"
+        let currentMode = "exam"; // "exam" | "ticket" | "wrong"
+        let currentExamLimit = 20;
 
         let allQuestions = [];
         let ticketsData = {};
         let questionsData = [];
 
+        // Saqlangan natijalar (localStorage)
+        const STORAGE_TICKETS = 'avtotest_ticket_stats';
+        const STORAGE_WRONG = 'avtotest_wrong_ids';
+
+        function getTicketStats() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_TICKETS)) || {}; }
+            catch { return {}; }
+        }
+        function saveTicketStats(ticketNum, correct, wrong, total) {
+            const stats = getTicketStats();
+            stats[String(ticketNum)] = { correct, wrong, total };
+            localStorage.setItem(STORAGE_TICKETS, JSON.stringify(stats));
+        }
+
+        function getWrongIds() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_WRONG)) || []; }
+            catch { return []; }
+        }
+        function addWrongId(id) {
+            const ids = getWrongIds();
+            if (!ids.includes(id)) {
+                ids.push(id);
+                localStorage.setItem(STORAGE_WRONG, JSON.stringify(ids));
+            }
+            updateWrongCountUI();
+        }
+        function removeWrongId(id) {
+            const ids = getWrongIds().filter(x => x !== id);
+            localStorage.setItem(STORAGE_WRONG, JSON.stringify(ids));
+            updateWrongCountUI();
+        }
+
         const I18N = {
             uz_lat: {
                 subtitle: "YHQ imtihoniga tayyorlov",
                 realExam: "Real Imtihon (20)",
-                realExamDesc: "25 minut • 3-xato = imtihon yakunlanadi",
-                exam: "Imtihon / Mashq (20)",
-                examDesc: "25 minut • cheklovsiz",
+                realExamDesc: "25 minut • kamida 18 ta to‘g‘ri javob kerak",
+                marathon: "Marafon",
+                marathonDesc: "20 • 50 • 100 • 200 ta savol",
                 modeReal: "Real Imtihon",
-                modePractice: "Mashq",
+                modePractice: "Marafon",
+                modeWrong: "Xatolar",
                 tickets: "Biletlar (65)",
-                topics: "Mavzular",
-                results: "Natijalar",
+                ticketsDesc: "Natijalar saqlanadi",
+                wrongMenu: "Xato ishlagan savollarim",
+                wrongCountSuffix: "ta",
+                noWrongMsg: "Sizda hozircha xato ishlagan savollar yo‘q!",
                 backMenu: "← Bosh menyu",
                 backTickets: "← Biletlarga qaytish",
                 ticketSuffix: "bilet",
@@ -578,26 +691,27 @@
                 resultTitle: "Imtihon yakunlandi!",
                 timeUpTitle: "Vaqt tugadi!",
                 fail3Title: "Test yakunlandi!",
-                fail3Msg: "Siz 3 ta xato qildingiz. Afsus, siz imtihondan o‘ta olmadingiz!",
-                passMsg: "Tabriklaymiz! Imtihondan o‘tdingiz!",
+                fail3Msg: "Imtihondan o‘tish uchun kamida 18 ta to‘g‘ri javob kerak edi. Yana urinib ko‘ring!",
+                passMsg: "Tabriklaymiz! Testdan muvaffaqiyatli o‘tdingiz!",
                 failMsg: "Afsus, kamida 18 ta to‘g‘ri javob kerak. Yana mashq qiling!",
                 retry: "Qaytadan ishlash",
                 menuBtn: "Bosh menyu",
-                topicsSoon: "Tez orada mavzular qo‘shiladi!",
-                resultsSoon: "Natijalar bo‘limi tez orada tayyor bo‘ladi!",
                 fkeyHint: "PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin."
             },
             uz_cyr: {
                 subtitle: "ЙҲҚ имтиҳонига тайёрлов",
                 realExam: "Реал Имтиҳон (20)",
-                realExamDesc: "25 минут • 3-хато = имтиҳон якунланади",
-                exam: "Имтиҳон / Машқ (20)",
-                examDesc: "25 минут • чекловсиз",
+                realExamDesc: "25 минут • камида 18 та тўғри жавоб керак",
+                marathon: "Марафон",
+                marathonDesc: "20 • 50 • 100 • 200 та савол",
                 modeReal: "Реал Имтиҳон",
-                modePractice: "Машқ",
+                modePractice: "Марафон",
+                modeWrong: "Хатолар",
                 tickets: "Билетлар (65)",
-                topics: "Мавзулар",
-                results: "Натижалар",
+                ticketsDesc: "Натижалар сақланади",
+                wrongMenu: "Хато ишлаган саволларим",
+                wrongCountSuffix: "та",
+                noWrongMsg: "Сизда ҳозирча хато ишлаган саволлар йўқ!",
                 backMenu: "← Бош меню",
                 backTickets: "← Билетларга қайтиш",
                 ticketSuffix: "билет",
@@ -613,26 +727,27 @@
                 resultTitle: "Имтиҳон якунланди!",
                 timeUpTitle: "Вақт тугади!",
                 fail3Title: "Тест якунланди!",
-                fail3Msg: "Сиз 3 та хато қилдингиз. Афсус, сиз имтиҳондан ўта олмадингиз!",
-                passMsg: "Табриклаймиз! Имтиҳондан ўтдингиз!",
+                fail3Msg: "Имтиҳондан ўтиш учун камида 18 та тўғри жавоб керак эди. Яна уриниб кўринг!",
+                passMsg: "Табриклаймиз! Тестдан муваффақиятли ўтдингиз!",
                 failMsg: "Афсус, камида 18 та тўғри жавоб керак. Яна машқ қилинг!",
                 retry: "Қайтадан ишлаш",
                 menuBtn: "Бош меню",
-                topicsSoon: "Тез орада мавзулар қўшилади!",
-                resultsSoon: "Натижалар бўлими тез орада тайёр бўлади!",
                 fkeyHint: "PC'да жавоб белгилаш учун F1–F4 тугмаларини босишингиз мумкин."
             },
             ru: {
                 subtitle: "Подготовка к экзамену ПДД",
                 realExam: "Реальный экзамен (20)",
-                realExamDesc: "25 минут • 3 ошибки = экзамен завершён",
-                exam: "Экзамен / Тренировка (20)",
-                examDesc: "25 минут • без ограничений",
+                realExamDesc: "25 минут • нужно минимум 18 правильных ответов",
+                marathon: "Марафон",
+                marathonDesc: "20 • 50 • 100 • 200 вопросов",
                 modeReal: "Реальный экзамен",
-                modePractice: "Тренировка",
+                modePractice: "Марафон",
+                modeWrong: "Ошибки",
                 tickets: "Билеты (65)",
-                topics: "Темы",
-                results: "Результаты",
+                ticketsDesc: "Результаты сохраняются",
+                wrongMenu: "Мои ошибочные вопросы",
+                wrongCountSuffix: "шт.",
+                noWrongMsg: "У вас пока нет ошибочных вопросов!",
                 backMenu: "← Главное меню",
                 backTickets: "← К билетам",
                 ticketSuffix: "билет",
@@ -648,13 +763,11 @@
                 resultTitle: "Экзамен завершён!",
                 timeUpTitle: "Время вышло!",
                 fail3Title: "Тест завершён!",
-                fail3Msg: "Вы допустили 3 ошибки. К сожалению, экзамен не сдан!",
-                passMsg: "Поздравляем! Вы сдали экзамен!",
+                fail3Msg: "Для сдачи экзамена нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
+                passMsg: "Поздравляем! Вы успешно сдали тест!",
                 failMsg: "Нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
                 retry: "Пройти заново",
                 menuBtn: "Главное меню",
-                topicsSoon: "Темы скоро будут добавлены!",
-                resultsSoon: "Раздел результатов скоро будет готов!",
                 fkeyHint: "На ПК можно выбирать ответы клавишами F1–F4."
             }
         };
@@ -666,6 +779,12 @@
 
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz_lat[key];
+        }
+
+        function updateWrongCountUI() {
+            const count = getWrongIds().length;
+            const el = document.getElementById('ui-wrong-count');
+            if (el) el.innerText = `${count} ${t('wrongCountSuffix')}`;
         }
 
         async function loadQuestions() {
@@ -680,6 +799,7 @@
                     if (!ticketsData[tid]) ticketsData[tid] = [];
                     ticketsData[tid].push(item);
                 }
+                updateWrongCountUI();
             } catch (err) {
                 console.error("Xatolik:", err);
                 allQuestions = [];
@@ -741,9 +861,9 @@
             el.classList.toggle('warning', timeLeft <= 180);
         }
 
-        function startTimer() {
+        function startTimer(totalSeconds = 25 * 60) {
             stopTimer();
-            timeLeft = EXAM_TIME_SECONDS;
+            timeLeft = totalSeconds;
             endReason = "done";
             updateTimerDisplay();
             timerInterval = setInterval(() => {
@@ -762,13 +882,14 @@
             document.getElementById('ui-subtitle').innerText = t('subtitle');
             document.getElementById('ui-real-exam').innerText = t('realExam');
             document.getElementById('ui-real-exam-desc').innerText = t('realExamDesc');
-            document.getElementById('ui-exam').innerText = t('exam');
-            document.getElementById('ui-exam-desc').innerText = t('examDesc');
+            document.getElementById('ui-marathon').innerText = t('marathon');
+            document.getElementById('ui-marathon-desc').innerText = t('marathonDesc');
             document.getElementById('ui-tickets').innerText = t('tickets');
-            document.getElementById('ui-topics').innerText = t('topics');
-            document.getElementById('ui-results').innerText = t('results');
+            document.getElementById('ui-tickets-desc').innerText = t('ticketsDesc');
+            document.getElementById('ui-wrong-menu').innerText = t('wrongMenu');
             document.getElementById('ui-back-menu-1').innerText = t('backMenu');
             document.getElementById('ui-back-menu-2').innerText = t('backMenu');
+            document.getElementById('ui-back-menu-m').innerText = t('backMenu');
             document.getElementById('ui-back-tickets').innerText = t('backTickets');
             document.getElementById('selected-ticket-title').innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
             document.getElementById('ui-empty-msg').innerText = t('emptyMsg');
@@ -776,13 +897,17 @@
             document.getElementById('ui-retry-btn').innerText = t('retry');
             document.getElementById('ui-menu-btn').innerText = t('menuBtn');
             document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
+            updateWrongCountUI();
 
             const modeBadge = document.getElementById('mode-badge');
             if (currentMode === 'ticket') {
                 modeBadge.innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
                 modeBadge.className = 'mode-badge';
+            } else if (currentMode === 'wrong') {
+                modeBadge.innerText = t('modeWrong');
+                modeBadge.className = 'mode-badge real';
             } else {
-                modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+                modeBadge.innerText = isRealExam ? t('modeReal') : `${t('modePractice')} (${questionsData.length || currentExamLimit})`;
                 modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
             }
 
@@ -806,7 +931,6 @@
             localStorage.setItem('avtotest_theme', theme);
             document.getElementById('theme-icon').innerText = theme === 'light' ? '🌙' : '☀️';
 
-            // Telegram tepasidagi header va fon rangini ham moslashtirish
             const headerColor = theme === 'light' ? '#f8fafc' : '#021526';
             if (tg.setHeaderColor) tg.setHeaderColor(headerColor);
             if (tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
@@ -820,29 +944,51 @@
         function renderTickets() {
             const container = document.getElementById('tickets-container');
             container.innerHTML = '';
+            const allStats = getTicketStats();
+
             for (let i = 1; i <= 65; i++) {
                 const card = document.createElement('div');
                 card.className = 'ticket-card';
                 card.onclick = () => openTicketDetail(i);
-                const badgeHtml = i >= 51 ? `<div class="ticket-badge">${t('newBadge')}</div>` : '';
-                card.innerHTML = `<div class="ticket-title">${i} - ${t('ticketSuffix')}</div>${badgeHtml}`;
+
+                const st = allStats[String(i)];
+                let bottomHtml = '';
+                if (st) {
+                    if (st.wrong === 0 && st.correct === st.total) {
+                        bottomHtml = `<div class="ticket-stats perfect">✅ ${st.correct}/${st.total}</div>`;
+                    } else {
+                        bottomHtml = `<div class="ticket-stats has-wrong"><span class="ok">✓ ${st.correct}</span> | <span class="bad">✕ ${st.wrong}</span></div>`;
+                    }
+                } else if (i >= 51) {
+                    bottomHtml = `<div class="ticket-badge">${t('newBadge')}</div>`;
+                }
+
+                card.innerHTML = `<div class="ticket-title">${i} - ${t('ticketSuffix')}</div>${bottomHtml}`;
                 container.appendChild(card);
             }
         }
 
         function hideAll() {
-            ['menu-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
+            ['menu-screen', 'marathon-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
                 .forEach(id => document.getElementById(id).style.display = 'none');
         }
 
         function goHome() {
             stopTimer();
+            updateWrongCountUI();
             hideAll();
             document.getElementById('menu-screen').style.display = 'block';
         }
 
+        function openMarathon() {
+            stopTimer();
+            hideAll();
+            document.getElementById('marathon-screen').style.display = 'block';
+        }
+
         function openTickets() {
             stopTimer();
+            renderTickets();
             hideAll();
             document.getElementById('tickets-screen').style.display = 'block';
         }
@@ -865,7 +1011,7 @@
                 modeBadge.className = 'mode-badge';
 
                 document.getElementById('quiz-screen').style.display = 'block';
-                startTimer();
+                startTimer(25 * 60);
                 showQuestion();
             } else {
                 hideAll();
@@ -874,7 +1020,7 @@
             }
         }
 
-        function startQuiz(realMode = false) {
+        function startQuiz(realMode = false, limit = 20) {
             if (allQuestions.length === 0) {
                 alert(t('emptyMsg'));
                 return;
@@ -884,7 +1030,8 @@
                 const j = Math.floor(Math.random() * (i + 1));
                 [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
             }
-            questionsData = shuffled.slice(0, 20);
+            currentExamLimit = limit;
+            questionsData = shuffled.slice(0, Math.min(limit, shuffled.length));
             isRealExam = realMode;
             currentMode = "exam";
             currentIndex = 0;
@@ -892,19 +1039,50 @@
 
             hideAll();
             const modeBadge = document.getElementById('mode-badge');
-            modeBadge.innerText = isRealExam ? t('modeReal') : t('modePractice');
+            modeBadge.innerText = isRealExam ? t('modeReal') : `${t('modePractice')} (${questionsData.length})`;
             modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
 
             document.getElementById('quiz-screen').style.display = 'block';
-            startTimer();
+            // 20 ta = 25 min, 50 ta = 60 min, 100 ta = 120 min, 200 ta = 240 min
+            const mins = limit === 20 ? 25 : Math.round(limit * 1.2);
+            startTimer(mins * 60);
+            showQuestion();
+        }
+
+        function startWrongQuestions() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) {
+                alert(t('noWrongMsg'));
+                return;
+            }
+            const list = allQuestions.filter(q => wrongIds.includes(q.id));
+            if (list.length === 0) {
+                alert(t('noWrongMsg'));
+                return;
+            }
+            isRealExam = false;
+            currentMode = "wrong";
+            questionsData = list;
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+
+            hideAll();
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = t('modeWrong');
+            modeBadge.className = 'mode-badge real';
+
+            document.getElementById('quiz-screen').style.display = 'block';
+            startTimer(Math.max(15, Math.round(list.length * 1.5)) * 60);
             showQuestion();
         }
 
         function retryCurrent() {
             if (currentMode === 'ticket') {
                 openTicketDetail(currentTicketNum);
+            } else if (currentMode === 'wrong') {
+                startWrongQuestions();
             } else {
-                startQuiz(isRealExam);
+                startQuiz(isRealExam, currentExamLimit);
             }
         }
 
@@ -976,6 +1154,13 @@
             const isCorrect = selectedIndex === correctIdx;
             userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
 
+            // Xato savollarni saqlash yoki to'g'ri topilsa ro'yxatdan o'chirish
+            if (!isCorrect && item.id !== undefined) {
+                addWrongId(item.id);
+            } else if (isCorrect && currentMode === 'wrong' && item.id !== undefined) {
+                removeWrongId(item.id);
+            }
+
             if (tg.HapticFeedback) {
                 tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
             }
@@ -995,6 +1180,7 @@
 
         function updateResultTexts() {
             const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const minPass = Math.ceil(questionsData.length * 0.9);
             const titleEl = document.getElementById('ui-result-title');
             const msgEl = document.getElementById('result-msg');
             if (endReason === "fail3") {
@@ -1002,16 +1188,23 @@
                 msgEl.innerText = t('fail3Msg');
             } else if (endReason === "time") {
                 titleEl.innerText = t('timeUpTitle');
-                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+                msgEl.innerText = correctCount >= minPass ? t('passMsg') : t('failMsg');
             } else {
                 titleEl.innerText = t('resultTitle');
-                msgEl.innerText = correctCount >= 18 ? t('passMsg') : t('failMsg');
+                msgEl.innerText = correctCount >= minPass ? t('passMsg') : t('failMsg');
             }
         }
 
         function finishQuiz() {
             stopTimer();
             const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+            const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
+
+            // Agar bilet rejimida bo'lsa — natijani saqlaymiz
+            if (currentMode === 'ticket') {
+                saveTicketStats(currentTicketNum, correctCount, wrongCount, questionsData.length);
+            }
+
             hideAll();
             document.getElementById('result-screen').style.display = 'block';
             document.getElementById('final-score').innerText = `${correctCount} / ${questionsData.length}`;
@@ -1061,4 +1254,4 @@
         loadQuestions();
     </script>
 </body>
-</html>
+</html>]
