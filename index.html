@@ -8,6 +8,7 @@
     <style>
         /* Kungi rejim (Toza oq + yumshoq ko'k urg'u) */
         :root, [data-theme="light"] {
+            color-scheme: light;
             --bg: #f8fafc;
             --bg-gradient: none;
             --card: #ffffff;
@@ -34,6 +35,7 @@
 
         /* Tungi rejim (Chuqur to'q ko'k gradient) */
         [data-theme="dark"] {
+            color-scheme: dark;
             --bg: #021526;
             --bg-gradient: linear-gradient(145deg, #021526 0%, #052c52 55%, #034687 100%);
             --card: rgba(255, 255, 255, 0.08);
@@ -128,12 +130,10 @@
             cursor: pointer;
             outline: none;
         }
-
         .lang-select option {
             background-color: #ffffff;
             color: #0f172a;
         }
-
         [data-theme="dark"] .lang-select option {
             background-color: #052c52;
             color: #f8fafc;
@@ -362,7 +362,7 @@
             object-fit: contain;
         }
 
-        /* Javob variantlari (F1, F2, F3, F4) */
+        /* Javob variantlari (F1–F5) */
         .option-btn {
             display: flex;
             align-items: center;
@@ -586,7 +586,7 @@
                 <button class="option-btn" id="prev-btn" onclick="prevQuestion()" style="justify-content:center; margin:0; flex:1;">← Oldingi</button>
                 <button class="action-btn" id="next-btn" onclick="nextQuestion()" style="margin:0; flex:1;">Keyingi →</button>
             </div>
-            <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin.</div>
+            <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F5 tugmalarini bosishingiz mumkin.</div>
         </div>
 
         <!-- 6. Natija oynasi -->
@@ -602,17 +602,19 @@
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
         function updateSafeArea() {
-            const topInset = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
+            const topInset = tg ? ((tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0)) : 0;
             const finalTop = topInset > 0 ? topInset + 12 : 20;
             document.body.style.paddingTop = `${finalTop}px`;
         }
         updateSafeArea();
-        if (tg.onEvent) {
+        if (tg && tg.onEvent) {
             tg.onEvent('safeAreaChanged', updateSafeArea);
             tg.onEvent('contentSafeAreaChanged', updateSafeArea);
             tg.onEvent('viewportChanged', updateSafeArea);
@@ -696,7 +698,7 @@
                 failMsg: "Afsus, kamida 18 ta to‘g‘ri javob kerak. Yana mashq qiling!",
                 retry: "Qaytadan ishlash",
                 menuBtn: "Bosh menyu",
-                fkeyHint: "PC'da javob belgilash uchun F1–F4 tugmalarini bosishingiz mumkin."
+                fkeyHint: "PC'da javob belgilash uchun F1–F5 tugmalarini bosishingiz mumkin."
             },
             uz_cyr: {
                 subtitle: "ЙҲҚ имтиҳонига тайёрлов",
@@ -732,7 +734,7 @@
                 failMsg: "Афсус, камида 18 та тўғри жавоб керак. Яна машқ қилинг!",
                 retry: "Қайтадан ишлаш",
                 menuBtn: "Бош меню",
-                fkeyHint: "PC'да жавоб белгилаш учун F1–F4 тугмаларини босишингиз мумкин."
+                fkeyHint: "PC'да жавоб белгилаш учун F1–F5 тугмаларини босишингиз мумкин."
             },
             ru: {
                 subtitle: "Подготовка к экзамену ПДД",
@@ -768,7 +770,7 @@
                 failMsg: "Нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
                 retry: "Пройти заново",
                 menuBtn: "Главное меню",
-                fkeyHint: "На ПК можно выбирать ответы клавишами F1–F4."
+                fkeyHint: "На ПК можно выбирать ответы клавишами F1–F5."
             }
         };
 
@@ -819,7 +821,8 @@
                         item.answer_1_cyrillic || item.answer_1,
                         item.answer_2_cyrillic || item.answer_2,
                         item.answer_3_cyrillic || item.answer_3,
-                        item.answer_4_cyrillic || item.answer_4
+                        item.answer_4_cyrillic || item.answer_4,
+                        item.answer_5_cyrillic || item.answer_5
                     ].filter(Boolean),
                     correct: (item.correct_answer_number || 1) - 1,
                     image: imgUrl
@@ -832,7 +835,8 @@
                         item.answer_1_russian || item.answer_1,
                         item.answer_2_russian || item.answer_2,
                         item.answer_3_russian || item.answer_3,
-                        item.answer_4_russian || item.answer_4
+                        item.answer_4_russian || item.answer_4,
+                        item.answer_5_russian || item.answer_5
                     ].filter(Boolean),
                     correct: (item.correct_answer_number || 1) - 1,
                     image: imgUrl
@@ -840,7 +844,13 @@
             }
             return {
                 q: item.question,
-                options: [item.answer_1, item.answer_2, item.answer_3, item.answer_4].filter(Boolean),
+                options: [
+                    item.answer_1,
+                    item.answer_2,
+                    item.answer_3,
+                    item.answer_4,
+                    item.answer_5
+                ].filter(Boolean),
                 correct: (item.correct_answer_number || 1) - 1,
                 image: imgUrl
             };
@@ -932,8 +942,8 @@
             document.getElementById('theme-icon').innerText = theme === 'light' ? '🌙' : '☀️';
 
             const headerColor = theme === 'light' ? '#f8fafc' : '#021526';
-            if (tg.setHeaderColor) tg.setHeaderColor(headerColor);
-            if (tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
+            if (tg && tg.setHeaderColor) tg.setHeaderColor(headerColor);
+            if (tg && tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
         }
 
         function toggleTheme() {
@@ -1043,7 +1053,6 @@
             modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
 
             document.getElementById('quiz-screen').style.display = 'block';
-            // 20 ta = 25 min, 50 ta = 60 min, 100 ta = 120 min, 200 ta = 240 min
             const mins = limit === 20 ? 25 : Math.round(limit * 1.2);
             startTimer(mins * 60);
             showQuestion();
@@ -1150,18 +1159,20 @@
         function selectOption(selectedIndex) {
             if (userAnswers[currentIndex] !== null) return;
             const item = questionsData[currentIndex];
-            const correctIdx = (item.correct_answer_number || 1) - 1;
+            const localized = getLocalizedQuestion(item);
+            if (selectedIndex >= localized.options.length) return;
+
+            const correctIdx = localized.correct;
             const isCorrect = selectedIndex === correctIdx;
             userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
 
-            // Xato savollarni saqlash yoki to'g'ri topilsa ro'yxatdan o'chirish
             if (!isCorrect && item.id !== undefined) {
                 addWrongId(item.id);
             } else if (isCorrect && currentMode === 'wrong' && item.id !== undefined) {
                 removeWrongId(item.id);
             }
 
-            if (tg.HapticFeedback) {
+            if (tg && tg.HapticFeedback) {
                 tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
             }
 
@@ -1200,7 +1211,6 @@
             const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
             const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
 
-            // Agar bilet rejimida bo'lsa — natijani saqlaymiz
             if (currentMode === 'ticket') {
                 saveTicketStats(currentTicketNum, correctCount, wrongCount, questionsData.length);
             }
@@ -1236,7 +1246,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (document.getElementById('quiz-screen').style.display !== 'block') return;
-            if (['F1', 'F2', 'F3', 'F4'].includes(e.key)) {
+            if (['F1', 'F2', 'F3', 'F4', 'F5'].includes(e.key)) {
                 e.preventDefault();
                 const idx = parseInt(e.key.replace('F', ''), 10) - 1;
                 selectOption(idx);
@@ -1254,4 +1264,4 @@
         loadQuestions();
     </script>
 </body>
-</html>]
+</html>
