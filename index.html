@@ -1,55 +1,61 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AvtoTest Pro</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        /* Tungi rejim (to'q ko'k + oq) */
-        :root, [data-theme="dark"] {
-            --bg: #0b192c;
-            --card: #132a4a;
-            --card-hover: #1b3a63;
-            --question-bg: #17345b;
-            --question-border: #38bdf8;
-            --text: #ffffff;
-            --text-muted: #b0c4de;
-            --border: #23456e;
-            --accent: #38bdf8;
-            --accent-text: #0b192c;
-            --badge-bg: #0284c7;
-            --badge-text: #ffffff;
-            --fkey-bg: #0b192c;
-            --fkey-border: #38bdf8;
-            --fkey-text: #38bdf8;
-            --correct-bg: #15803d;
-            --correct-border: #22c55e;
-            --wrong-bg: #b91c1c;
-            --wrong-border: #ef4444;
-        }
-
-        /* Tongi rejim (oq + to'q ko'k) */
-        [data-theme="light"] {
-            --bg: #f1f5f9;
+        /* Kungi rejim (Toza oq + yumshoq ko'k urg'u) */
+        :root, [data-theme="light"] {
+            --bg: #f8fafc;
+            --bg-gradient: none;
             --card: #ffffff;
-            --card-hover: #e2e8f0;
-            --question-bg: #0f294a;
-            --question-border: #0f294a;
-            --text: #0f294a;
-            --text-muted: #475569;
-            --border: #cbd5e1;
-            --accent: #0f294a;
+            --card-hover: #f1f5f9;
+            --question-bg: #ffffff;
+            --question-border: #cbd5e1;
+            --question-text: #0f172a;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #2563eb;
             --accent-text: #ffffff;
-            --badge-bg: #0f294a;
-            --badge-text: #ffffff;
-            --fkey-bg: #e8f0fa;
-            --fkey-border: #0f294a;
-            --fkey-text: #0f294a;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+            --fkey-bg: #f1f5f9;
+            --fkey-border: #cbd5e1;
+            --fkey-text: #334155;
             --correct-bg: #16a34a;
             --correct-border: #15803d;
             --wrong-bg: #dc2626;
             --wrong-border: #b91c1c;
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Tungi rejim (Chuqur to'q ko'k gradient) */
+        [data-theme="dark"] {
+            --bg: #021526;
+            --bg-gradient: linear-gradient(145deg, #021526 0%, #052c52 55%, #034687 100%);
+            --card: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.14);
+            --question-bg: rgba(4, 30, 56, 0.85);
+            --question-border: rgba(56, 189, 248, 0.45);
+            --question-text: #ffffff;
+            --text: #f8fafc;
+            --text-muted: #9ec0e0;
+            --border: rgba(255, 255, 255, 0.14);
+            --accent: #38bdf8;
+            --accent-text: #021526;
+            --badge-bg: rgba(56, 189, 248, 0.2);
+            --badge-text: #7dd3fc;
+            --fkey-bg: rgba(2, 21, 38, 0.75);
+            --fkey-border: rgba(56, 189, 248, 0.5);
+            --fkey-text: #7dd3fc;
+            --correct-bg: #15803d;
+            --correct-border: #22c55e;
+            --wrong-bg: #b91c1c;
+            --wrong-border: #ef4444;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
         }
 
         * {
@@ -60,17 +66,24 @@
             transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text);
+        }
+
         body {
-            body {
-    background-color: var(--bg);
-    background-image: var(--bg-gradient, none);
-    background-attachment: fixed;
-    ...
-}
+            padding: 20px;
+            padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 16px));
+            padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px));
         }
 
         .app-container {
-            max-width: 820px;
+            width: 100%;
+            max-width: 780px;
             margin: 0 auto;
         }
 
@@ -79,19 +92,22 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--border);
+        }
+        .header-title {
+            min-width: 0;
         }
         .header-title h1 {
             font-size: 20px;
             color: var(--text);
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.3px;
         }
         .header-title p {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-muted);
             margin-top: 2px;
         }
@@ -99,13 +115,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
         .lang-select {
             background-color: var(--card);
             color: var(--text);
             border: 1.5px solid var(--border);
             border-radius: 999px;
-            padding: 6px 12px;
+            padding: 7px 12px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -116,13 +133,13 @@
             color: var(--text);
             border: 1.5px solid var(--border);
             border-radius: 999px;
-            padding: 6px 12px;
-            font-size: 13px;
-            font-weight: 600;
+            width: 36px;
+            height: 36px;
+            font-size: 15px;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 4px;
+            justify-content: center;
         }
 
         /* Asosiy menyu */
@@ -135,10 +152,10 @@
             background-color: var(--card);
             border: 1.5px solid var(--border);
             border-radius: 16px;
-            padding: 24px 12px;
+            padding: 22px 14px;
             text-align: center;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow);
         }
         .menu-card:active {
             transform: scale(0.97);
@@ -146,14 +163,14 @@
         }
         .menu-card.real-exam {
             grid-column: 1 / -1;
-            border-color: var(--wrong-border);
+            border: 1.5px solid rgba(220, 38, 38, 0.45);
         }
         .menu-card .icon {
             font-size: 32px;
             margin-bottom: 8px;
         }
         .menu-card .title {
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 700;
             color: var(--text);
         }
@@ -204,7 +221,7 @@
             border: 1.5px solid var(--border);
             border-radius: 999px;
             padding: 5px 12px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: var(--text);
             font-variant-numeric: tabular-nums;
@@ -218,7 +235,7 @@
         /* 65 ta bilet ro'yxati */
         .tickets-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
             gap: 10px;
         }
         .ticket-card {
@@ -230,17 +247,19 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 76px;
+            min-height: 74px;
+            box-shadow: var(--shadow);
         }
         .ticket-card:active {
             transform: scale(0.96);
             background-color: var(--card-hover);
         }
         .ticket-title {
-            padding: 14px 12px;
+            padding: 14px 10px;
             font-size: 14px;
             font-weight: 600;
             color: var(--text);
+            text-align: center;
         }
         .ticket-badge {
             background-color: var(--badge-bg);
@@ -264,20 +283,20 @@
         /* Savol kartasi */
         .question-card {
             background-color: var(--question-bg);
-            color: #ffffff;
-            border: 2px solid var(--question-border);
+            color: var(--question-text);
+            border: 1.5px solid var(--question-border);
             border-radius: 16px;
             padding: 18px;
             margin-bottom: 16px;
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 600;
             line-height: 1.5;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            box-shadow: var(--shadow);
         }
         .question-img-wrap {
             margin-bottom: 14px;
             text-align: center;
-            background-color: rgba(0, 0, 0, 0.25);
+            background-color: rgba(15, 23, 42, 0.06);
             border-radius: 12px;
             overflow: hidden;
         }
@@ -305,6 +324,7 @@
             font-size: 15px;
             font-weight: 500;
             cursor: pointer;
+            box-shadow: var(--shadow);
         }
         .option-btn:hover {
             background-color: var(--card-hover);
@@ -315,7 +335,7 @@
         }
         .f-key {
             flex-shrink: 0;
-            min-width: 38px;
+            min-width: 36px;
             height: 28px;
             display: inline-flex;
             align-items: center;
@@ -325,7 +345,7 @@
             color: var(--fkey-text);
             border-radius: 7px;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
         }
         .option-btn.correct {
             background-color: var(--correct-bg);
@@ -333,7 +353,7 @@
             color: #ffffff;
         }
         .option-btn.correct .f-key {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.22);
             border-color: #ffffff;
             color: #ffffff;
         }
@@ -343,7 +363,7 @@
             color: #ffffff;
         }
         .option-btn.wrong .f-key {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.22);
             border-color: #ffffff;
             color: #ffffff;
         }
@@ -359,7 +379,7 @@
             font-size: 12px;
             color: var(--text-muted);
             text-align: center;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         /* Bo'sh / natija oynasi */
@@ -370,6 +390,7 @@
             padding: 36px 20px;
             text-align: center;
             margin-top: 10px;
+            box-shadow: var(--shadow);
         }
         .empty-box .emoji {
             font-size: 46px;
@@ -413,8 +434,8 @@
                     <option value="uz_cyr">Ўзбек (Кирилл)</option>
                     <option value="ru">Русский</option>
                 </select>
-                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">
-                    <span id="theme-icon">☀️</span>
+                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Rejim">
+                    <span id="theme-icon">🌙</span>
                 </button>
             </div>
         </div>
@@ -508,7 +529,7 @@
 
         function updateSafeArea() {
             const topInset = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
-            const fallbackTop = window.innerWidth <= 640 ? 64 : 16;
+            const fallbackTop = window.innerWidth <= 640 ? 20 : 20;
             const finalTop = topInset > 0 ? topInset + 12 : fallbackTop;
             document.body.style.paddingTop = `${finalTop}px`;
         }
@@ -526,9 +547,9 @@
         let isRealExam = false;
         let currentMode = "exam"; // "exam" | "ticket"
 
-        let allQuestions = [];   // questions.json dan barcha savollar
-        let ticketsData = {};    // ticket_id bo'yicha guruhlangan savollar
-        let questionsData = [];  // joriy test savollari
+        let allQuestions = [];
+        let ticketsData = {};
+        let questionsData = [];
 
         const I18N = {
             uz_lat: {
@@ -647,7 +668,6 @@
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz_lat[key];
         }
 
-        // questions.json faylini yuklash va ticket_id bo'yicha guruhlash
         async function loadQuestions() {
             try {
                 const res = await fetch(`questions.json?v=${Date.now()}`);
@@ -785,6 +805,11 @@
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem('avtotest_theme', theme);
             document.getElementById('theme-icon').innerText = theme === 'light' ? '🌙' : '☀️';
+
+            // Telegram tepasidagi header va fon rangini ham moslashtirish
+            const headerColor = theme === 'light' ? '#f8fafc' : '#021526';
+            if (tg.setHeaderColor) tg.setHeaderColor(headerColor);
+            if (tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
         }
 
         function toggleTheme() {
@@ -899,6 +924,7 @@
             const imgWrap = document.getElementById('question-img-wrap');
             const imgEl = document.getElementById('question-img');
             if (localized.image) {
+                imgEl.src = '';
                 imgEl.src = localized.image;
                 imgWrap.style.display = 'block';
                 imgEl.onerror = () => { imgWrap.style.display = 'none'; };
@@ -932,6 +958,15 @@
 
             const allDone = userAnswers.every(a => a !== null);
             nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
+
+            // Keyingi 3 ta savolning rasmini oldindan yuklab qo'yish (keshga)
+            for (let step = 1; step <= 3; step++) {
+                const nextItem = questionsData[currentIndex + step];
+                if (nextItem && nextItem.image) {
+                    const preImg = new Image();
+                    preImg.src = `https://raw.githubusercontent.com/shoyim/avtotest/main/${nextItem.image.replace(/^\/+/, '')}`;
+                }
+            }
         }
 
         function selectOption(selectedIndex) {
@@ -1021,7 +1056,7 @@
             }
         });
 
-        applyTheme(localStorage.getItem('avtotest_theme') || 'dark');
+        applyTheme(localStorage.getItem('avtotest_theme') || 'light');
         applyLangUI();
         loadQuestions();
     </script>
