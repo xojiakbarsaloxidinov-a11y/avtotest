@@ -508,7 +508,10 @@
     "answer_2_russian": "только \"А\"",
     "answer_3_russian": "«А» и «Б»",
     "answer_4_russian": "«А», «Б», «В» и «Г».",
-    "correct_answer_russian": "«А» и «Б»"
+    "correct_answer_russian": "«А» и «Б»",
+    "answer_5": "« А », « Б » va « В »",
+    "answer_5_cyrillic": "« А », « Б » ва « В »",
+    "answer_5_russian": "« А », « Б » и « В »"
   },
   {
     "id": 23,
@@ -729,7 +732,7 @@
     "answer_2": "Faqat yuk avtomobiliga",
     "answer_3": "Faqat engil avtomobilga",
     "answer_4": "Engil avtomobil va motosiklga",
-    "correct_answer_number": 4,
+    "correct_answer_number": 3,
     "correct_answer": "Engil avtomobil va motosiklga",
     "answer_1_cyrillic": "Фақат мотосиклга",
     "answer_2_cyrillic": "Фақат юк автомобилига",
@@ -740,7 +743,10 @@
     "answer_2_russian": "Только для грузовых автомобилей",
     "answer_3_russian": "Только для легковых автомобилей",
     "answer_4_russian": "Для автомобилей и мотоциклов",
-    "correct_answer_russian": "Для автомобилей и мотоциклов"
+    "correct_answer_russian": "Для автомобилей и мотоциклов",
+    "answer_5": "Barcha transport vositalariga",
+    "answer_5_cyrillic": "Барча транспорт воситаларига",
+    "answer_5_russian": "Всем транспортным средствам"
   },
   {
     "id": 33,
@@ -1236,7 +1242,7 @@
     "answer_2": "Taqiqlanadi.",
     "answer_3": "Faqat qisman ortish usuli bilan yoki qattiq tirkagich bilan ruxsat beriladi.",
     "answer_4": "Egiluvchan tirkagich bilan ruxsat beriladi.",
-    "correct_answer_number": 5,
+    "correct_answer_number": 2,
     "correct_answer": "Istalgan usulda ruxsat etilgan",
     "answer_1_cyrillic": "50 км/с тэзлик билан рухсат этилган.",
     "answer_2_cyrillic": "Тақиқланади.",
@@ -1247,7 +1253,10 @@
     "answer_2_russian": "Это запрещено.",
     "answer_3_russian": "Допускается только при методе частичного увеличения или при жесткой навеске.",
     "answer_4_russian": "Разрешено с гибким прицепом.",
-    "correct_answer_russian": "Разрешен любой способ"
+    "correct_answer_russian": "Разрешен любой способ",
+    "answer_5": "Faqat qisman ortish usuli bilan yoki qattiq tirkagich bilan ruxsat beriladi.",
+    "answer_5_cyrillic": "Фақат қисман ортиш усули билан ёки қаттиқ тиркагич билан рухсат берилади.",
+    "answer_5_russian": "Разрешена только путем частичной погрузки или на жесткой сцепке"
   },
   {
     "id": 64,
@@ -2523,7 +2532,7 @@
     "answer_2": "21 m",
     "answer_3": "22 m",
     "answer_4": "23 m",
-    "correct_answer_number": 1,
+    "correct_answer_number": 3,
     "correct_answer": "20 m",
     "answer_1_cyrillic": "20 м",
     "answer_2_cyrillic": "21 м",
@@ -2534,7 +2543,10 @@
     "answer_2_russian": "21 м",
     "answer_3_russian": "22 м",
     "answer_4_russian": "23 м",
-    "correct_answer_russian": "20 м"
+    "correct_answer_russian": "20 м",
+    "answer_5": "24 m",
+    "answer_5_cyrillic": "24 м",
+    "answer_5_russian": "24 м"
   },
   {
     "id": 120,
@@ -2830,7 +2842,7 @@
     "answer_2": "Faqat «Б»",
     "answer_3": "Faqat «В»",
     "answer_4": "«Б» va «В»",
-    "correct_answer_number": 5,
+    "correct_answer_number": 2,
     "correct_answer": "«А» va «Б»",
     "answer_1_cyrillic": "Фақат «А»",
     "answer_2_cyrillic": "Фақат «Б»",
@@ -2841,7 +2853,10 @@
     "answer_2_russian": "только \"Б\"",
     "answer_3_russian": "только \"В\"",
     "answer_4_russian": "«Б» и «В».",
-    "correct_answer_russian": "«А» и «Б»"
+    "correct_answer_russian": "«А» и «Б»",
+    "answer_5": "«Б» va «В»",
+    "answer_5_cyrillic": "«Б» ва «В»",
+    "answer_5_russian": "«Б» и «В»"
   },
   {
     "id": 133,
@@ -4029,7 +4044,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 184,
@@ -4261,7 +4279,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 194,
@@ -4342,7 +4363,7 @@
     "answer_2": "Tartibga solinmaydigan chorrahalarda, agar kesib o'tilayotgan yo'lda bir tomonlama harakatlanish tashkil etilgan bo'lsa",
     "answer_3": "Piyodalar o'tish joylarida",
     "answer_4": "Hamma sanab o'tilgan hollarda",
-    "correct_answer_number": 3,
+    "correct_answer_number": 1,
     "correct_answer": "Piyodalar o'tish joylarida",
     "answer_1_cyrillic": "Чорраҳага 15 мэтрдан яқинроқда",
     "answer_2_cyrillic": "Тартибга солинмайдиган чорраҳаларда, агар кэсиб ўтилайотган йўлда бир томонлама ҳаракатланиш ташкил этилган бўлса",
@@ -4353,7 +4374,10 @@
     "answer_2_russian": "На нерегулируемых перекрестках, если на пересекаемой дороге установлено одностороннее движение",
     "answer_3_russian": "На пешеходных переходах",
     "answer_4_russian": "Во всех перечисленных случаях",
-    "correct_answer_russian": "На пешеходных переходах"
+    "correct_answer_russian": "На пешеходных переходах",
+    "answer_5": "Loaqal bir yo'nalishda yo'l 100 m. dan kamroq ko'ringanda",
+    "answer_5_cyrillic": "Лоақал бир йўналишда йўл 100 м. дан камроқ кўринганда",
+    "answer_5_russian": "При видимости дороги менее 100 м хотя бы в одном направлении"
   },
   {
     "id": 198,
@@ -4412,7 +4436,7 @@
     "answer_2": "0,8 mm",
     "answer_3": "1,0 mm",
     "answer_4": "1,6 mm",
-    "correct_answer_number": 2,
+    "correct_answer_number": 3,
     "correct_answer": "0,8 mm",
     "answer_1_cyrillic": "0,5 мм",
     "answer_2_cyrillic": "0,8 мм",
@@ -4423,7 +4447,10 @@
     "answer_2_russian": "0,8 мм",
     "answer_3_russian": "1,0 мм",
     "answer_4_russian": "1,6 мм",
-    "correct_answer_russian": "0,8 мм"
+    "correct_answer_russian": "0,8 мм",
+    "answer_5": "1,0 mm",
+    "answer_5_cyrillic": "1,0 мм",
+    "answer_5_russian": "1,0 мм"
   },
   {
     "id": 201,
@@ -4481,7 +4508,7 @@
     "answer_2": "« Б » yo'nalishida",
     "answer_3": "« В » yo'nalishida",
     "answer_4": "« А », « Б » va « В » yo'nalishlarida",
-    "correct_answer_number": 4,
+    "correct_answer_number": 2,
     "correct_answer": "« А », « Б » va « В » yo'nalishlarida",
     "answer_1_cyrillic": "« А » йўналишида",
     "answer_2_cyrillic": "« Б » йўналишида",
@@ -4492,7 +4519,10 @@
     "answer_2_russian": "в направлении «Б».",
     "answer_3_russian": "в направлении «В»",
     "answer_4_russian": "По направлениям «А», «Б» и «В».",
-    "correct_answer_russian": "По направлениям «А», «Б» и «В»."
+    "correct_answer_russian": "По направлениям «А», «Б» и «В».",
+    "answer_5": "« В » yo'nalishida",
+    "answer_5_cyrillic": "« В » йўналишида",
+    "answer_5_russian": "По направлению « В »"
   },
   {
     "id": 204,
@@ -4954,7 +4984,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 224,
@@ -5152,7 +5185,7 @@
     "answer_2": "Faqat to'g'riga",
     "answer_3": "Faqat o'ngga",
     "answer_4": "Chapga va o'ngga",
-    "correct_answer_number": 5,
+    "correct_answer_number": 1,
     "correct_answer": "Barcha yo'nalishlarga",
     "answer_1_cyrillic": "Фақат чапга",
     "answer_2_cyrillic": "Фақат тўғрига",
@@ -5163,7 +5196,10 @@
     "answer_2_russian": "В самый раз",
     "answer_3_russian": "Только направо",
     "answer_4_russian": "Слева и справа",
-    "correct_answer_russian": "Во все направления"
+    "correct_answer_russian": "Во все направления",
+    "answer_5": "Faqat to'g'riga",
+    "answer_5_cyrillic": "Фақат тўғрига",
+    "answer_5_russian": "Только прямо"
   },
   {
     "id": 233,
@@ -5638,7 +5674,7 @@
     "answer_2": "«Б»",
     "answer_3": "«В»",
     "answer_4": "«А» va «Б»",
-    "correct_answer_number": 2,
+    "correct_answer_number": 4,
     "correct_answer": "«Б»",
     "answer_1_cyrillic": "«А»",
     "answer_2_cyrillic": "«Б»",
@@ -5649,7 +5685,10 @@
     "answer_2_russian": "«Б»",
     "answer_3_russian": "«В»",
     "answer_4_russian": "«А» и «Б»",
-    "correct_answer_russian": "«Б»"
+    "correct_answer_russian": "«Б»",
+    "answer_5": "«А» va «В»",
+    "answer_5_cyrillic": "«А» ва «В»",
+    "answer_5_russian": "«А» и «В»"
   },
   {
     "id": 254,
@@ -6321,7 +6360,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 283,
@@ -7165,7 +7207,7 @@
     "answer_2": "1 mm",
     "answer_3": "1,6 mm",
     "answer_4": "2 mm",
-    "correct_answer_number": 2,
+    "correct_answer_number": 5,
     "correct_answer": "1 mm",
     "answer_1_cyrillic": "0,5 мм",
     "answer_2_cyrillic": "1 мм",
@@ -7176,7 +7218,10 @@
     "answer_2_russian": "1 мм",
     "answer_3_russian": "1,6 мм",
     "answer_4_russian": "2 мм",
-    "correct_answer_russian": "1 мм"
+    "correct_answer_russian": "1 мм",
+    "answer_5": "1 mm",
+    "answer_5_cyrillic": "1 мм",
+    "answer_5_russian": "1 мм"
   },
   {
     "id": 320,
@@ -7466,7 +7511,7 @@
     "answer_2": "Taksometri ishlab turgan taksilarga",
     "answer_3": "«Ногирон» taniqlik belgisi o'rnatilgan nogiron boshqarayotgan avtomobilga",
     "answer_4": "Belgilangan yo'nalishdagi transport vositalariga",
-    "correct_answer_number": 5,
+    "correct_answer_number": 2,
     "correct_answer": "Ikkinchi va uchunchi javoblarda ko'rsatilgan transport vositalariga",
     "answer_1_cyrillic": "Йўналишли таксиларга",
     "answer_2_cyrillic": "Таксомэтри ишлаб турган таксиларга",
@@ -7477,7 +7522,10 @@
     "answer_2_russian": "На такси с работающими таксометрами",
     "answer_3_russian": "Автомобиль под управлением инвалида со знаком «Инвалид»",
     "answer_4_russian": "Транспортным средствам в указанном направлении",
-    "correct_answer_russian": "К транспортным средствам, упомянутым во втором и третьем ответах"
+    "correct_answer_russian": "К транспортным средствам, упомянутым во втором и третьем ответах",
+    "answer_5": "Taksometri ishlab turgan taksilarga",
+    "answer_5_cyrillic": "Таксометри ишлаб турган таксиларга",
+    "answer_5_russian": "Такси с включенным таксометром"
   },
   {
     "id": 333,
@@ -8072,7 +8120,7 @@
     "answer_2": "Motosikl va engil avtomobilning haydovchilari",
     "answer_3": "Hamma haydovchilar",
     "answer_4": "Motosikl haydovchisi",
-    "correct_answer_number": 5,
+    "correct_answer_number": 4,
     "correct_answer": "Hech kim buzmaydi",
     "answer_1_cyrillic": "Мотосикл ва юк автомобилининг ҳайдовчилари",
     "answer_2_cyrillic": "Мотосикл ва энгил автомобилнинг ҳайдовчилари",
@@ -8083,7 +8131,10 @@
     "answer_2_russian": "Водители мотоциклов и автомобилей",
     "answer_3_russian": "Все драйверы",
     "answer_4_russian": "Водитель мотоцикла",
-    "correct_answer_russian": "Никто не ломается"
+    "correct_answer_russian": "Никто не ломается",
+    "answer_5": "Motosikl va yengil avtomobilning haydovchilari",
+    "answer_5_cyrillic": "Мотоцикл ва енгил автомобилнинг ҳайдовчилари",
+    "answer_5_russian": "Водители мотоцикла и легкового автомобиля"
   },
   {
     "id": 359,
@@ -8129,7 +8180,10 @@
     "answer_2_russian": "4,5 м",
     "answer_3_russian": "4,0 м",
     "answer_4_russian": "2,5 м",
-    "correct_answer_russian": "4,0 м"
+    "correct_answer_russian": "4,0 м",
+    "answer_5": "3,8 m",
+    "answer_5_cyrillic": "3,8 м",
+    "answer_5_russian": "3,8 м"
   },
   {
     "id": 361,
@@ -8176,7 +8230,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 363,
@@ -8510,7 +8567,7 @@
     "answer_2": "70 km/s",
     "answer_3": "80 km/s",
     "answer_4": "90 km/s",
-    "correct_answer_number": 3,
+    "correct_answer_number": 2,
     "correct_answer": "80 km/s",
     "answer_1_cyrillic": "60 км/с",
     "answer_2_cyrillic": "70 км/с",
@@ -8521,7 +8578,10 @@
     "answer_2_russian": "70 км/ч",
     "answer_3_russian": "80 км/ч",
     "answer_4_russian": "90 км/ч",
-    "correct_answer_russian": "80 км/ч"
+    "correct_answer_russian": "80 км/ч",
+    "answer_5": "90 km/s",
+    "answer_5_cyrillic": "90 км/с",
+    "answer_5_russian": "90 км/ч"
   },
   {
     "id": 378,
@@ -9337,7 +9397,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 413,
@@ -10897,7 +10960,7 @@
     "answer_2": "2,55 m",
     "answer_3": "3,8 m",
     "answer_4": "4,0 m",
-    "correct_answer_number": 2,
+    "correct_answer_number": 4,
     "correct_answer": "2,55 m",
     "answer_1_cyrillic": "2,0 м",
     "answer_2_cyrillic": "2,55 м",
@@ -10908,7 +10971,10 @@
     "answer_2_russian": "2,55 м",
     "answer_3_russian": "3,8 м",
     "answer_4_russian": "4,0 м",
-    "correct_answer_russian": "2,55 м"
+    "correct_answer_russian": "2,55 м",
+    "answer_5": "3,8 m",
+    "answer_5_cyrillic": "3,8 м",
+    "answer_5_russian": "3,8 м"
   },
   {
     "id": 481,
@@ -10955,7 +11021,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 483,
@@ -11304,7 +11373,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 498,
@@ -11398,7 +11470,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 502,
@@ -11655,7 +11730,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 513,
@@ -11714,7 +11792,7 @@
     "answer_2": "Yashil, qizil va oq avtomobilgatosiklga",
     "answer_3": "Oq va yashil avtomobilga",
     "answer_4": "",
-    "correct_answer_number": 1,
+    "correct_answer_number": 4,
     "correct_answer": "Sariq va qizil avtomobilga",
     "answer_1_cyrillic": "Сариқ ва қизил автомобилга",
     "answer_2_cyrillic": "Яшил, қизил ва оқ автомобилгатосиклга",
@@ -11724,7 +11802,10 @@
     "answer_2_russian": "Зеленый, красный и белый автомобиль и велосипед",
     "answer_3_russian": "К бело-зеленой машине",
     "answer_4_russian": "",
-    "correct_answer_russian": "К желто-красной машине"
+    "correct_answer_russian": "К желто-красной машине",
+    "answer_5": "Motosiklga",
+    "answer_5_cyrillic": "Мотоциклга",
+    "answer_5_russian": "Мотоциклу"
   },
   {
     "id": 516,
@@ -11761,7 +11842,7 @@
     "answer_2": "90 km/s",
     "answer_3": "80 km/s",
     "answer_4": "70 km/s",
-    "correct_answer_number": 3,
+    "correct_answer_number": 2,
     "correct_answer": "80 km/s",
     "answer_1_cyrillic": "60 км/с",
     "answer_2_cyrillic": "90 км/с",
@@ -11772,7 +11853,10 @@
     "answer_2_russian": "90 км/ч",
     "answer_3_russian": "80 км/ч",
     "answer_4_russian": "70 км/ч",
-    "correct_answer_russian": "80 км/ч"
+    "correct_answer_russian": "80 км/ч",
+    "answer_5": "70 km/s",
+    "answer_5_cyrillic": "70 км/с",
+    "answer_5_russian": "70 км/ч"
   },
   {
     "id": 518,
@@ -11842,7 +11926,10 @@
     "answer_2_russian": "0,035",
     "answer_3_russian": "0,05",
     "answer_4_russian": "0,055",
-    "correct_answer_russian": "0,05"
+    "correct_answer_russian": "0,05",
+    "answer_5": "0,025",
+    "answer_5_cyrillic": "0,025",
+    "answer_5_russian": "0,025"
   },
   {
     "id": 521,
@@ -11889,7 +11976,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 523,
@@ -11993,7 +12083,7 @@
     "answer_2": "Chorrahalar oldiga 15 metrdan yaqinroqda",
     "answer_3": "Yo'lning loaqal bir yo'nalishida 100 metrdan kamroq qismi ko'rinadigan aholi punktlaridan tashqarida",
     "answer_4": "Loaqal bir yo'nalishda yo'lning 100 metrdan kamroq qismi ko'ringanda",
-    "correct_answer_number": 4,
+    "correct_answer_number": 1,
     "correct_answer": "Loaqal bir yo'nalishda yo'lning 100 metrdan kamroq qismi ko'ringanda",
     "answer_1_cyrillic": "Чорраҳаларда ва уларга 15 мэтрдан дан яқинроқда",
     "answer_2_cyrillic": "Чорраҳалар олдига 15 мэтрдан яқинроқда",
@@ -12004,7 +12094,10 @@
     "answer_2_russian": "Ближе 15 метров к перекресткам",
     "answer_3_russian": "Менее 100 метров дороги в одну сторону находится за пределами видимых населенных пунктов.",
     "answer_4_russian": "Когда в одном направлении видно менее 100 метров дороги",
-    "correct_answer_russian": "Когда в одном направлении видно менее 100 метров дороги"
+    "correct_answer_russian": "Когда в одном направлении видно менее 100 метров дороги",
+    "answer_5": "Loaqal bir yo'nalishda yo'l 100 m. dan kamroq ko'ringanda",
+    "answer_5_cyrillic": "Лоақал бир йўналишда йўл 100 м. дан камроқ кўринганда",
+    "answer_5_russian": "При видимости дороги менее 100 м хотя бы в одном направлении"
   },
   {
     "id": 528,
@@ -12746,7 +12839,10 @@
     "answer_2_russian": "2-4 м",
     "answer_3_russian": "3-6 м",
     "answer_4_russian": "4-6 м",
-    "correct_answer_russian": "4-6 м"
+    "correct_answer_russian": "4-6 м",
+    "answer_5": "4-8 m",
+    "answer_5_cyrillic": "4-8 м",
+    "answer_5_russian": "4-8 м"
   },
   {
     "id": 560,
@@ -12814,7 +12910,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 563,
@@ -13916,7 +14015,7 @@
     "answer_2": "1,0 mm",
     "answer_3": "1,6 mm",
     "answer_4": "2,0 mm",
-    "correct_answer_number": 4,
+    "correct_answer_number": 1,
     "correct_answer": "2,0 mm",
     "answer_1_cyrillic": "0,8 мм",
     "answer_2_cyrillic": "1,0 мм",
@@ -13927,7 +14026,10 @@
     "answer_2_russian": "1,0 мм",
     "answer_3_russian": "1,6 мм",
     "answer_4_russian": "2,0 мм",
-    "correct_answer_russian": "2,0 мм"
+    "correct_answer_russian": "2,0 мм",
+    "answer_5": "1,0 mm",
+    "answer_5_cyrillic": "1,0 мм",
+    "answer_5_russian": "1,0 мм"
   },
   {
     "id": 611,
@@ -14208,7 +14310,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 623,
@@ -15383,7 +15488,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 674,
@@ -15614,7 +15722,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "1"
+    "correct_answer_russian": "1",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 684,
@@ -15801,7 +15912,10 @@
     "answer_2_russian": "На пешеходных переходах и на расстоянии менее 10 м от них.",
     "answer_3_russian": "В местах, где транспортные средства мешают движению пешеходов",
     "answer_4_russian": "В местах, выходящих во двор",
-    "correct_answer_russian": "Во всех перечисленных местах"
+    "correct_answer_russian": "Во всех перечисленных местах",
+    "answer_5": "Barcha sanab o'tilgan joylarda",
+    "answer_5_cyrillic": "Барча санаб ўтилган жойларда",
+    "answer_5_russian": "Во всех перечисленных случаях"
   },
   {
     "id": 692,
@@ -15907,7 +16021,7 @@
     "answer_2": "60 km/s",
     "answer_3": "50 km/s",
     "answer_4": "40 km/s",
-    "correct_answer_number": 3,
+    "correct_answer_number": 2,
     "correct_answer": "50 km/s",
     "answer_1_cyrillic": "70 км/с",
     "answer_2_cyrillic": "60 км/с",
@@ -15918,7 +16032,10 @@
     "answer_2_russian": "60 км/ч",
     "answer_3_russian": "50 км/ч",
     "answer_4_russian": "40 км/ч",
-    "correct_answer_russian": "50 км/ч"
+    "correct_answer_russian": "50 км/ч",
+    "answer_5": "70 km/soat",
+    "answer_5_cyrillic": "70 км/соат",
+    "answer_5_russian": "70 км/ч"
   },
   {
     "id": 697,
@@ -15954,7 +16071,7 @@
     "answer_2": "Ko'priklarda, osma yo'llarda, estakadalarda va ularning ostida",
     "answer_3": "Temir yo'l kesishmalarida",
     "answer_4": "Loaqal bir yo'nalishda yo'l 100 m. dan kamroq ko'ringanda",
-    "correct_answer_number": 5,
+    "correct_answer_number": 1,
     "correct_answer": "Barcha sanab o'tilgan hollarda",
     "answer_1_cyrillic": "Пийодалар ўтиш жойларида ва туннэлларда",
     "answer_2_cyrillic": "Кўприкларда, осма йўлларда, эстакадаларда ва уларнинг остида",
@@ -15965,7 +16082,10 @@
     "answer_2_russian": "На мостах, путепроводах, путепроводах и под ними",
     "answer_3_russian": "На железнодорожных переездах",
     "answer_4_russian": "Дорога в одну сторону 100 м. когда видел меньше",
-    "correct_answer_russian": "Во всех перечисленных случаях"
+    "correct_answer_russian": "Во всех перечисленных случаях",
+    "answer_5": "Loaqal bir yo'nalishda yo'l 100 m. dan kamroq ko'ringanda",
+    "answer_5_cyrillic": "Лоақал бир йўналишда йўл 100 м. дан камроқ кўринганда",
+    "answer_5_russian": "При видимости дороги менее 100 м хотя бы в одном направлении"
   },
   {
     "id": 699,
@@ -18901,7 +19021,7 @@
     "answer_2": "B",
     "answer_3": "B va V",
     "answer_4": "A va G",
-    "correct_answer_number": 1,
+    "correct_answer_number": 3,
     "correct_answer": "A",
     "answer_1_cyrillic": "А",
     "answer_2_cyrillic": "Б",
@@ -18912,7 +19032,10 @@
     "answer_2_russian": "Б",
     "answer_3_russian": "Б и В",
     "answer_4_russian": "А и Г",
-    "correct_answer_russian": "А"
+    "correct_answer_russian": "А",
+    "answer_5": "A va G",
+    "answer_5_cyrillic": "А ва Г",
+    "answer_5_russian": "А и Г"
   },
   {
     "id": 824,
@@ -20885,7 +21008,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 911,
@@ -21090,7 +21216,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "1"
+    "correct_answer_russian": "1",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 920,
@@ -21184,7 +21313,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "4"
+    "correct_answer_russian": "4",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 924,
@@ -21439,7 +21571,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 935,
@@ -21695,7 +21830,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "5"
+    "correct_answer_russian": "5",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 946,
@@ -24108,7 +24246,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "5",
+    "answer_5_cyrillic": "5",
+    "answer_5_russian": "5"
   },
   {
     "id": 1054,
@@ -24342,7 +24483,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "2"
+    "correct_answer_russian": "2",
+    "answer_5": "2 va 4",
+    "answer_5_cyrillic": "3",
+    "answer_5_russian": "2 и 4"
   },
   {
     "id": 1064,
@@ -24366,7 +24510,10 @@
     "answer_2_russian": "2",
     "answer_3_russian": "3",
     "answer_4_russian": "4",
-    "correct_answer_russian": "3"
+    "correct_answer_russian": "3",
+    "answer_5": "1 va 3",
+    "answer_5_cyrillic": "1",
+    "answer_5_russian": "1 и 3"
   },
   {
     "id": 1065,
@@ -25891,7 +26038,7 @@
     "answer_2": "Faqat o‘ngga",
     "answer_3": "Faqat chapga",
     "answer_4": "Faqat to‘g‘riga va chapga",
-    "correct_answer_number": 4,
+    "correct_answer_number": 2,
     "correct_answer": "Faqat to‘g‘riga va chapga",
     "answer_1_cyrillic": "Фақат тўғрига",
     "answer_2_cyrillic": "Фақат ўнгга",
@@ -25902,7 +26049,10 @@
     "answer_2_russian": "Только направо",
     "answer_3_russian": "Только слева",
     "answer_4_russian": "Только направо и налево",
-    "correct_answer_russian": "Только направо и налево"
+    "correct_answer_russian": "Только направо и налево",
+    "answer_5": "Faqat o‘ngga",
+    "answer_5_cyrillic": "Фақат ўнгга",
+    "answer_5_russian": "Только направо"
   },
   {
     "id": 1131,
@@ -26517,7 +26667,7 @@
     "answer_2": "Yashil avtomobil",
     "answer_3": "Qizil va yashil avtomobil",
     "answer_4": "Barcha avtomobillar to‘xtab turish qoidasini buzdi",
-    "correct_answer_number": 1,
+    "correct_answer_number": 3,
     "correct_answer": "Qizil avtomobil",
     "answer_1_cyrillic": "Қизил автомобил",
     "answer_2_cyrillic": "Яшил автомобил",
@@ -26528,7 +26678,10 @@
     "answer_2_russian": "Зеленый автомобиль",
     "answer_3_russian": "Красно-зеленая машина",
     "answer_4_russian": "Все автомобили нарушили правила парковки",
-    "correct_answer_russian": "Красная машина"
+    "correct_answer_russian": "Красная машина",
+    "answer_5": "Qizil va yashil avtomobil",
+    "answer_5_cyrillic": "Қизил ва яшил автомобиль",
+    "answer_5_russian": "Красный и зелёный автомобиль"
   },
   {
     "id": 1158,
@@ -26575,7 +26728,10 @@
     "answer_2_russian": "Идите туда и обратно",
     "answer_3_russian": "Слева",
     "answer_4_russian": "Справа и слева",
-    "correct_answer_russian": "Слева"
+    "correct_answer_russian": "Слева",
+    "answer_5": "Chapga va orqaga qaytish (qayrilib olish)",
+    "answer_5_cyrillic": "Чапга ва орқага қайтиш (қайрилиб олиш)",
+    "answer_5_russian": "Налево и разворот"
   },
   {
     "id": 1160,
@@ -28028,7 +28184,7 @@
     "answer_2": "Faqat pastdagi rasmda",
     "answer_3": "Faqat o'ngdagi rasmda",
     "answer_4": "Faqat chapdagi va o'ngdagi rasmlarda",
-    "correct_answer_number": 4,
+    "correct_answer_number": 3,
     "correct_answer": "Faqat chapdagi va o'ngdagi rasmlarda",
     "answer_1_cyrillic": "Барча расмларда",
     "answer_2_cyrillic": "Фақат пастдаги расмда",
@@ -28039,7 +28195,10 @@
     "answer_2_russian": "Только на картинке ниже",
     "answer_3_russian": "Только на картинке справа",
     "answer_4_russian": "Только на левой и правой картинках",
-    "correct_answer_russian": "Только на левой и правой картинках"
+    "correct_answer_russian": "Только на левой и правой картинках",
+    "answer_5": "Faqat o'ngdagi rasmda",
+    "answer_5_cyrillic": "Фақат ўнгдаги расмда",
+    "answer_5_russian": "Только на рисунке справа"
   },
   {
     "id": 1224,
