@@ -260,6 +260,38 @@
             color: #ffffff;
         }
 
+        /* Barcha savollar uchun raqam bo'yicha qidiruv */
+        .all-search-wrap {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .all-search-input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background-color: var(--card);
+            color: var(--text);
+            font-size: 14.5px;
+            outline: none;
+        }
+        .all-search-input:focus {
+            border-color: var(--accent);
+        }
+        .all-search-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         /* 65 ta bilet ro'yxati */
         .tickets-grid {
             display: grid;
@@ -314,12 +346,8 @@
             background-color: rgba(220, 38, 38, 0.10);
             color: var(--text);
         }
-        .ticket-stats .ok {
-            color: #16a34a;
-        }
-        .ticket-stats .bad {
-            color: #dc2626;
-        }
+        .ticket-stats .ok { color: #16a34a; }
+        .ticket-stats .bad { color: #dc2626; }
         [data-theme="dark"] .ticket-stats .ok { color: #4ade80; }
         [data-theme="dark"] .ticket-stats .bad { color: #f87171; }
         [data-theme="dark"] .ticket-stats.perfect { color: #4ade80; }
@@ -512,6 +540,11 @@
                     <div class="title" id="ui-tickets">Biletlar (65)</div>
                     <div class="desc" id="ui-tickets-desc">Natijalar saqlanadi</div>
                 </div>
+                <div class="menu-card full-width" onclick="startAllQuestions()">
+                    <div class="icon">📖</div>
+                    <div class="title" id="ui-all-menu">Barcha savollar</div>
+                    <div class="desc" id="ui-all-count">0 ta savol</div>
+                </div>
                 <div class="menu-card full-width" onclick="startWrongQuestions()">
                     <div class="icon">❌</div>
                     <div class="title" id="ui-wrong-menu">Xato ishlagan savollarim</div>
@@ -564,13 +597,27 @@
             </div>
         </div>
 
-        <!-- 5. Imtihon / Bilet oynasi -->
+        <!-- 5. Imtihon / Bilet / Barcha savollar oynasi -->
         <div id="quiz-screen">
             <div class="quiz-top-bar">
                 <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
                 <div class="mode-badge" id="mode-badge">Mashq</div>
                 <div class="timer-badge" id="timer-display">⏱ 25:00</div>
             </div>
+
+            <!-- Faqat "Barcha savollar" rejimida ko'rinadigan raqam bilan qidiruv -->
+            <div class="all-search-wrap" id="all-search-wrap" style="display:none;">
+                <input
+                    type="number"
+                    min="1"
+                    id="jump-input"
+                    class="all-search-input"
+                    placeholder="Savol raqamini yozing..."
+                    onkeydown="if(event.key==='Enter'){jumpToQuestion();}"
+                >
+                <button class="all-search-btn" id="ui-jump-btn" onclick="jumpToQuestion()">O‘tish</button>
+            </div>
+
             <div class="progress-bar">
                 <span id="q-counter">Savol 1/20</span>
                 <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
@@ -624,7 +671,7 @@
         let timerInterval = null;
         let endReason = "done";
         let isRealExam = false;
-        let currentMode = "exam"; // "exam" | "ticket" | "wrong"
+        let currentMode = "exam"; // "exam" | "ticket" | "wrong" | "all"
         let currentExamLimit = 20;
 
         let allQuestions = [];
@@ -670,6 +717,11 @@
                 realExamDesc: "25 minut • kamida 18 ta to‘g‘ri javob kerak",
                 marathon: "Marafon",
                 marathonDesc: "20 • 50 • 100 • 200 ta savol",
+                allMenu: "Barcha savollar",
+                allCountSuffix: "ta savol",
+                searchPlaceholder: "Savol raqamini yozing...",
+                jumpBtn: "O‘tish",
+                invalidNumber: "Iltimos, 1 dan {max} gacha bo‘lgan raqam kiriting!",
                 modeReal: "Real Imtihon",
                 modePractice: "Marafon",
                 modeWrong: "Xatolar",
@@ -706,6 +758,11 @@
                 realExamDesc: "25 минут • камида 18 та тўғри жавоб керак",
                 marathon: "Марафон",
                 marathonDesc: "20 • 50 • 100 • 200 та савол",
+                allMenu: "Барча саволлар",
+                allCountSuffix: "та савол",
+                searchPlaceholder: "Савол рақамини ёзинг...",
+                jumpBtn: "Ўтиш",
+                invalidNumber: "Илтимос, 1 дан {max} гача бўлган рақам киритинг!",
                 modeReal: "Реал Имтиҳон",
                 modePractice: "Марафон",
                 modeWrong: "Хатолар",
@@ -742,6 +799,11 @@
                 realExamDesc: "25 минут • нужно минимум 18 правильных ответов",
                 marathon: "Марафон",
                 marathonDesc: "20 • 50 • 100 • 200 вопросов",
+                allMenu: "Все вопросы",
+                allCountSuffix: "вопросов",
+                searchPlaceholder: "Введите номер вопроса...",
+                jumpBtn: "Перейти",
+                invalidNumber: "Пожалуйста, введите число от 1 до {max}!",
                 modeReal: "Реальный экзамен",
                 modePractice: "Марафон",
                 modeWrong: "Ошибки",
@@ -789,6 +851,11 @@
             if (el) el.innerText = `${count} ${t('wrongCountSuffix')}`;
         }
 
+        function updateAllCountUI() {
+            const el = document.getElementById('ui-all-count');
+            if (el) el.innerText = `${allQuestions.length} ${t('allCountSuffix')}`;
+        }
+
         async function loadQuestions() {
             try {
                 const res = await fetch(`questions.json?v=${Date.now()}`);
@@ -802,6 +869,7 @@
                     ticketsData[tid].push(item);
                 }
                 updateWrongCountUI();
+                updateAllCountUI();
             } catch (err) {
                 console.error("Xatolik:", err);
                 allQuestions = [];
@@ -810,8 +878,9 @@
         }
 
         function getLocalizedQuestion(item) {
+            // Lokal images papkasidan o'qiydi
             const imgUrl = item.image
-                ? `https://raw.githubusercontent.com/shoyim/avtotest/main/${item.image.replace(/^\/+/, '')}`
+                ? `./${item.image.replace(/^\/+/, '')}`
                 : '';
 
             if (currentLang === 'uz_cyr') {
@@ -894,6 +963,7 @@
             document.getElementById('ui-real-exam-desc').innerText = t('realExamDesc');
             document.getElementById('ui-marathon').innerText = t('marathon');
             document.getElementById('ui-marathon-desc').innerText = t('marathonDesc');
+            document.getElementById('ui-all-menu').innerText = t('allMenu');
             document.getElementById('ui-tickets').innerText = t('tickets');
             document.getElementById('ui-tickets-desc').innerText = t('ticketsDesc');
             document.getElementById('ui-wrong-menu').innerText = t('wrongMenu');
@@ -907,7 +977,10 @@
             document.getElementById('ui-retry-btn').innerText = t('retry');
             document.getElementById('ui-menu-btn').innerText = t('menuBtn');
             document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
+            document.getElementById('jump-input').placeholder = t('searchPlaceholder');
+            document.getElementById('ui-jump-btn').innerText = t('jumpBtn');
             updateWrongCountUI();
+            updateAllCountUI();
 
             const modeBadge = document.getElementById('mode-badge');
             if (currentMode === 'ticket') {
@@ -916,6 +989,9 @@
             } else if (currentMode === 'wrong') {
                 modeBadge.innerText = t('modeWrong');
                 modeBadge.className = 'mode-badge real';
+            } else if (currentMode === 'all') {
+                modeBadge.innerText = t('allMenu');
+                modeBadge.className = 'mode-badge';
             } else {
                 modeBadge.innerText = isRealExam ? t('modeReal') : `${t('modePractice')} (${questionsData.length || currentExamLimit})`;
                 modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
@@ -981,11 +1057,13 @@
         function hideAll() {
             ['menu-screen', 'marathon-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
                 .forEach(id => document.getElementById(id).style.display = 'none');
+            document.getElementById('all-search-wrap').style.display = 'none';
         }
 
         function goHome() {
             stopTimer();
             updateWrongCountUI();
+            updateAllCountUI();
             hideAll();
             document.getElementById('menu-screen').style.display = 'block';
         }
@@ -1028,6 +1106,45 @@
                 document.getElementById('selected-ticket-title').innerText = `${number} - ${t('ticketSuffix')}`;
                 document.getElementById('ticket-detail-screen').style.display = 'block';
             }
+        }
+
+        function startAllQuestions() {
+            if (allQuestions.length === 0) {
+                alert(t('emptyMsg'));
+                return;
+            }
+            isRealExam = false;
+            currentMode = "all";
+            questionsData = [...allQuestions];
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+
+            hideAll();
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.innerText = t('allMenu');
+            modeBadge.className = 'mode-badge';
+
+            const jumpInput = document.getElementById('jump-input');
+            jumpInput.value = '';
+            jumpInput.max = questionsData.length;
+            document.getElementById('all-search-wrap').style.display = 'flex';
+            document.getElementById('quiz-screen').style.display = 'block';
+            startTimer(questionsData.length * 60);
+            showQuestion();
+        }
+
+        function jumpToQuestion() {
+            if (currentMode !== 'all') return;
+            const input = document.getElementById('jump-input');
+            const num = parseInt(input.value, 10);
+            if (!num || num < 1 || num > questionsData.length) {
+                alert(t('invalidNumber').replace('{max}', questionsData.length));
+                return;
+            }
+            currentIndex = num - 1;
+            input.value = '';
+            input.blur();
+            showQuestion();
         }
 
         function startQuiz(realMode = false, limit = 20) {
@@ -1090,6 +1207,8 @@
                 openTicketDetail(currentTicketNum);
             } else if (currentMode === 'wrong') {
                 startWrongQuestions();
+            } else if (currentMode === 'all') {
+                startAllQuestions();
             } else {
                 startQuiz(isRealExam, currentExamLimit);
             }
@@ -1119,7 +1238,8 @@
                 imgWrap.style.display = 'none';
             }
 
-            document.getElementById('question-text').innerText = localized.q;
+            const qPrefix = currentMode === 'all' ? `${currentIndex + 1}. ` : '';
+            document.getElementById('question-text').innerText = qPrefix + localized.q;
 
             const container = document.getElementById('options-container');
             container.innerHTML = '';
@@ -1146,12 +1266,12 @@
             const allDone = userAnswers.every(a => a !== null);
             nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
 
-            // Keyingi 3 ta savolning rasmini oldindan yuklab qo'yish (keshga)
+            // Keyingi 3 ta savolning rasmini lokal images papkasidan oldindan yuklash
             for (let step = 1; step <= 3; step++) {
                 const nextItem = questionsData[currentIndex + step];
                 if (nextItem && nextItem.image) {
                     const preImg = new Image();
-                    preImg.src = `https://raw.githubusercontent.com/shoyim/avtotest/main/${nextItem.image.replace(/^\/+/, '')}`;
+                    preImg.src = `./${nextItem.image.replace(/^\/+/, '')}`;
                 }
             }
         }
@@ -1245,6 +1365,7 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.id === 'jump-input') return;
             if (document.getElementById('quiz-screen').style.display !== 'block') return;
             if (['F1', 'F2', 'F3', 'F4', 'F5'].includes(e.key)) {
                 e.preventDefault();
