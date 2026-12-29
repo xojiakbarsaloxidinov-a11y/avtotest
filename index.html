@@ -470,6 +470,9 @@
       overflow: hidden;
       margin-bottom: 12px;
       display: none;
+      min-height: 120px;
+      align-items: center;
+      justify-content: center;
     }
     .q-image-wrap img { width: 100%; max-height: 240px; object-fit: contain; display: block; cursor: zoom-in; }
 
@@ -848,7 +851,7 @@
 
       <div class="card">
         <div class="q-image-wrap" id="qImageWrap">
-          <img id="qImage" src="" alt="Savol rasmi" decoding="async">
+          <img id="qImage" alt="Savol rasmi" decoding="async">
         </div>
         <div class="q-text" id="qText"></div>
         <div class="options" id="optionsWrap"></div>
@@ -937,8 +940,8 @@
     let listLimit = 40;
     let autoNextTimer = null;
 
-    // Rasmlar keshi (bir marta yuklangandan keyin qayta kutmaslik uchun)
-    const imageCache = new Set();
+    // Rasmlarni xotirada (RAM) saqlab turuvchi kesh
+    const imageCache = new Map();
 
     function cleanImgPath(path) {
       if (!path) return "";
@@ -948,20 +951,15 @@
     function preloadSingleImage(path) {
       const src = cleanImgPath(path);
       if (!src || imageCache.has(src)) return;
-      imageCache.add(src);
       const img = new Image();
       img.decoding = "async";
       img.src = src;
+      imageCache.set(src, img);
     }
 
-    function preloadQuizImages(questions) {
-      questions.forEach(q => {
-        if (q && q.image) preloadSingleImage(q.image);
-      });
-    }
-
-    function preloadAround(idx) {
-      for (let i = idx - 2; i <= idx + 5; i++) {
+    // Turgan savoldan keyingi 7 ta savolni rasmini oldindan yuklash
+    function preloadNext7(idx) {
+      for (let i = idx + 1; i <= idx + 7; i++) {
         if (i >= 0 && i < quiz.questions.length) {
           const q = quiz.questions[i];
           if (q && q.image) preloadSingleImage(q.image);
@@ -1234,13 +1232,6 @@
         secondsLeft: durationSec
       };
 
-      // Joriy testdagi rasmlarni birdaniga oldindan yuklab qo‘yish
-      if (questions.length <= 200) {
-        preloadQuizImages(questions);
-      } else {
-        preloadAround(startIndex);
-      }
-
       document.getElementById("jumpBar").classList.toggle("show", mode === "marathon_all");
       document.getElementById("jumpInput").value = "";
 
@@ -1279,16 +1270,40 @@
 
       const imgWrap = document.getElementById("qImageWrap");
       const imgEl = document.getElementById("qImage");
+      const currentQId = q.id;
+
       if (q.image) {
         const cleanPath = cleanImgPath(q.image);
-        imgEl.src = cleanPath;
-        imgWrap.style.display = "block";
+        const cached = imageCache.get(cleanPath);
+
+        if (cached && cached.complete && cached.naturalWidth > 0) {
+          imgEl.src = cached.src;
+          imgWrap.style.display = "flex";
+        } else {
+          // Eski rasm qolib ketmasligi uchun darhol tozalash
+          imgEl.removeAttribute("src");
+          imgWrap.style.display = "flex";
+
+          const loader = cached || new Image();
+          loader.decoding = "async";
+          loader.onload = () => {
+            imageCache.set(cleanPath, loader);
+            if (quiz.questions[quiz.index]?.id === currentQId) {
+              imgEl.src = loader.src;
+            }
+          };
+          if (!cached) {
+            loader.src = cleanPath;
+            imageCache.set(cleanPath, loader);
+          }
+        }
       } else {
+        imgEl.removeAttribute("src");
         imgWrap.style.display = "none";
       }
 
-      // Qo‘shni savollarning rasmlarini ham darhol keshga yuklash
-      preloadAround(quiz.index);
+      // Turgan savoldan keyingi 7 ta savolning rasmini oldindan yuklab turish
+      preloadNext7(quiz.index);
 
       const optsWrap = document.getElementById("optionsWrap");
       optsWrap.innerHTML = "";
@@ -1603,6 +1618,7 @@
     });
 
     document.getElementById("qImage").addEventListener("click", e => {
+      if (!e.target.src) return;
       document.getElementById("lightboxImg").src = e.target.src;
       document.getElementById("lightbox").classList.add("open");
     });
@@ -1622,9 +1638,6 @@
         renderTickets();
         renderStats();
         renderAllQuestionsList();
-
-        // Ilova ochilganda birinchi savollarning rasmlarini fonda keshga yuklash
-        preloadQuizImages(allQuestions.slice(0, 60));
       } catch (e) {
         document.getElementById("totalQuestionsLabel").textContent = "questions.json topilmadi";
       }
