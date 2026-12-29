@@ -84,7 +84,7 @@
       max-width: 560px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: calc(var(--tg-safe-top) + var(--tg-content-safe-top) + env(safe-area-inset-top, 0px) + 16px) 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px));
+      padding: calc(var(--tg-safe-top) + var(--tg-content-safe-top) + 6px) 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px));
     }
 
     .app.quiz-active { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
@@ -1399,6 +1399,39 @@
         }
       }
     });
+
+    // Telefonda savollarni chapga/o‘ngga surib (swipe) o‘tkazish
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const quizView = document.getElementById("viewQuiz");
+
+    quizView.addEventListener("touchstart", e => {
+      if (!quizView.classList.contains("active")) return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    quizView.addEventListener("touchend", e => {
+      if (!quizView.classList.contains("active")) return;
+      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
+
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0 && quiz.index < quiz.questions.length - 1) {
+          clearTimeout(autoNextTimer);
+          quiz.index++;
+          renderQuestion();
+          haptic("light");
+        } else if (dx > 0 && quiz.index > 0) {
+          clearTimeout(autoNextTimer);
+          quiz.index--;
+          renderQuestion();
+          haptic("light");
+        }
+      }
+    }, { passive: true });
 
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.addEventListener("click", () => {
