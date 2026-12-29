@@ -1,1388 +1,1545 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="light">
+<html lang="uz" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>AvtoTest Pro</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        /* Kungi rejim (Toza oq + yumshoq ko'k urg'u) */
-        :root, [data-theme="light"] {
-            color-scheme: light;
-            --bg: #f8fafc;
-            --bg-gradient: none;
-            --card: #ffffff;
-            --card-hover: #f1f5f9;
-            --question-bg: #ffffff;
-            --question-border: #cbd5e1;
-            --question-text: #0f172a;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --accent: #2563eb;
-            --accent-text: #ffffff;
-            --badge-bg: #eff6ff;
-            --badge-text: #1d4ed8;
-            --fkey-bg: #f1f5f9;
-            --fkey-border: #cbd5e1;
-            --fkey-text: #334155;
-            --correct-bg: #16a34a;
-            --correct-border: #15803d;
-            --wrong-bg: #dc2626;
-            --wrong-border: #b91c1c;
-            --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>100Prava</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f4f7fc;
+      --border: rgba(37, 99, 235, 0.28);
+      --border-strong: rgba(37, 99, 235, 0.48);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
+    }
 
-        /* Tungi rejim (Chuqur to'q ko'k gradient) */
-        [data-theme="dark"] {
-            color-scheme: dark;
-            --bg: #021526;
-            --bg-gradient: linear-gradient(145deg, #021526 0%, #052c52 55%, #034687 100%);
-            --card: rgba(255, 255, 255, 0.08);
-            --card-hover: rgba(255, 255, 255, 0.14);
-            --question-bg: rgba(4, 30, 56, 0.85);
-            --question-border: rgba(56, 189, 248, 0.45);
-            --question-text: #ffffff;
-            --text: #f8fafc;
-            --text-muted: #9ec0e0;
-            --border: rgba(255, 255, 255, 0.14);
-            --accent: #38bdf8;
-            --accent-text: #021526;
-            --badge-bg: rgba(56, 189, 248, 0.2);
-            --badge-text: #7dd3fc;
-            --fkey-bg: rgba(2, 21, 38, 0.75);
-            --fkey-border: rgba(56, 189, 248, 0.5);
-            --fkey-text: #7dd3fc;
-            --correct-bg: #15803d;
-            --correct-border: #22c55e;
-            --wrong-bg: #b91c1c;
-            --wrong-border: #ef4444;
-            --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-        }
+    html.dark {
+      --bg: #0c0f14;
+      --surface: #141922;
+      --surface-2: #1b222e;
+      --border: rgba(56, 189, 248, 0.24);
+      --border-strong: rgba(56, 189, 248, 0.46);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            background-color: var(--bg);
-            background-image: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text);
-        }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-        body {
-            padding: 20px;
-            padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 16px));
-            padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px));
-        }
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: inherit;
+      font-size: 16px;
+    }
 
-        .app-container {
-            width: 100%;
-            max-width: 780px;
-            margin: 0 auto;
-        }
+    button, a, .card, .option-btn, .ticket-btn, .nav-item, .seg-btn, .chip, .q-row, .switch-row {
+      touch-action: manipulation;
+      font-family: inherit;
+      color: inherit;
+    }
 
-        /* Yuqori panel */
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border);
-        }
-        .header-title {
-            min-width: 0;
-        }
-        .header-title h1 {
-            font-size: 20px;
-            color: var(--text);
-            font-weight: 800;
-            letter-spacing: -0.3px;
-        }
-        .header-title p {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-        .lang-select {
-            background-color: var(--card);
-            color: var(--text);
-            border: 1.5px solid var(--border);
-            border-radius: 999px;
-            padding: 7px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            outline: none;
-        }
-        .lang-select option {
-            background-color: #ffffff;
-            color: #0f172a;
-        }
-        [data-theme="dark"] .lang-select option {
-            background-color: #052c52;
-            color: #f8fafc;
-        }
-        .theme-toggle {
-            background-color: var(--card);
-            color: var(--text);
-            border: 1.5px solid var(--border);
-            border-radius: 999px;
-            width: 36px;
-            height: 36px;
-            font-size: 15px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 16px 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));
+    }
 
-        /* Asosiy menyu */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-        .menu-card {
-            background-color: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 16px;
-            padding: 20px 14px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-        .menu-card:active {
-            transform: scale(0.97);
-            background-color: var(--card-hover);
-        }
-        .menu-card.real-exam {
-            grid-column: 1 / -1;
-            border: 1.5px solid rgba(220, 38, 38, 0.45);
-        }
-        .menu-card.full-width {
-            grid-column: 1 / -1;
-        }
-        .menu-card .icon {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-        .menu-card .title {
-            font-size: 15.5px;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .menu-card .desc {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-        .count-pill {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 700;
-            background-color: rgba(220, 38, 38, 0.14);
-            color: #dc2626;
-        }
-        [data-theme="dark"] .count-pill {
-            background-color: rgba(239, 68, 68, 0.25);
-            color: #fca5a5;
-        }
+    .app.quiz-active { padding-bottom: 28px; }
 
-        /* Ekranlar */
-        #marathon-screen, #tickets-screen, #ticket-detail-screen, #quiz-screen, #result-screen {
-            display: none;
-        }
-        .quiz-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 10px;
-        }
-        .back-btn {
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .mode-badge {
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-        }
-        .mode-badge.real {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #ffffff;
-        }
-        .timer-badge {
-            background-color: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 999px;
-            padding: 5px 12px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text);
-            font-variant-numeric: tabular-nums;
-        }
-        .timer-badge.warning {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #ffffff;
-        }
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
 
-        /* Barcha savollar uchun raqam bo'yicha qidiruv */
-        .all-search-wrap {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .all-search-input {
-            flex: 1;
-            min-width: 0;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border);
-            background-color: var(--card);
-            color: var(--text);
-            font-size: 14.5px;
-            outline: none;
-        }
-        .all-search-input:focus {
-            border-color: var(--accent);
-        }
-        .all-search-btn {
-            padding: 11px 18px;
-            border: none;
-            border-radius: 12px;
-            background-color: var(--accent);
-            color: var(--accent-text);
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
-        /* 65 ta bilet ro'yxati */
-        .tickets-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 10px;
-        }
-        .ticket-card {
-            background-color: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 76px;
-            box-shadow: var(--shadow);
-        }
-        .ticket-card:active {
-            transform: scale(0.96);
-            background-color: var(--card-hover);
-        }
-        .ticket-title {
-            padding: 12px 8px 8px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text);
-            text-align: center;
-        }
-        .ticket-badge {
-            background-color: var(--badge-bg);
-            color: var(--badge-text);
-            font-size: 11px;
-            font-weight: 700;
-            text-align: center;
-            padding: 4px 4px;
-        }
-        .ticket-stats {
-            font-size: 11px;
-            font-weight: 700;
-            text-align: center;
-            padding: 5px 4px;
-            background-color: var(--card-hover);
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-        }
-        .ticket-stats.perfect {
-            background-color: rgba(22, 163, 74, 0.14);
-            color: #16a34a;
-        }
-        .ticket-stats.has-wrong {
-            background-color: rgba(220, 38, 38, 0.10);
-            color: var(--text);
-        }
-        .ticket-stats .ok { color: #16a34a; }
-        .ticket-stats .bad { color: #dc2626; }
-        [data-theme="dark"] .ticket-stats .ok { color: #4ade80; }
-        [data-theme="dark"] .ticket-stats .bad { color: #f87171; }
-        [data-theme="dark"] .ticket-stats.perfect { color: #4ade80; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
 
-        /* Statistika qatori */
-        .progress-bar {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-        /* Savol kartasi */
-        .question-card {
-            background-color: var(--question-bg);
-            color: var(--question-text);
-            border: 1.5px solid var(--question-border);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 16px;
-            font-size: 16.5px;
-            font-weight: 600;
-            line-height: 1.5;
-            box-shadow: var(--shadow);
-        }
-        .question-img-wrap {
-            margin-bottom: 14px;
-            text-align: center;
-            background-color: rgba(15, 23, 42, 0.06);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-        .question-img {
-            max-width: 100%;
-            max-height: 280px;
-            display: block;
-            margin: 0 auto;
-            object-fit: contain;
-        }
+    .brand-logo-fallback {
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.3px;
+    }
 
-        /* Javob variantlari (F1–F5) */
-        .option-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            background-color: var(--card);
-            color: var(--text);
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            padding: 13px 14px;
-            margin-bottom: 10px;
-            text-align: left;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-        }
-        .option-btn:hover {
-            background-color: var(--card-hover);
-        }
-        .option-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-        .f-key {
-            flex-shrink: 0;
-            min-width: 36px;
-            height: 28px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--fkey-bg);
-            border: 1.5px solid var(--fkey-border);
-            color: var(--fkey-text);
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .option-btn.correct {
-            background-color: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: #ffffff;
-        }
-        .option-btn.correct .f-key {
-            background-color: rgba(255, 255, 255, 0.22);
-            border-color: #ffffff;
-            color: #ffffff;
-        }
-        .option-btn.wrong {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #ffffff;
-        }
-        .option-btn.wrong .f-key {
-            background-color: rgba(255, 255, 255, 0.22);
-            border-color: #ffffff;
-            color: #ffffff;
-        }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
 
-        /* Oldingi / Keyingi tugmalar qatori */
-        .nav-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-        }
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
 
-        .hint-text {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: 12px;
-        }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.18s ease; }
 
-        /* Bo'sh / natija oynasi */
-        .empty-box {
-            background-color: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 16px;
-            padding: 36px 20px;
-            text-align: center;
-            margin-top: 10px;
-            box-shadow: var(--shadow);
-        }
-        .empty-box .emoji {
-            font-size: 46px;
-            margin-bottom: 14px;
-        }
-        .empty-box h2 {
-            font-size: 21px;
-            color: var(--text);
-            margin-bottom: 10px;
-        }
-        .empty-box p {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .action-btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background-color: var(--accent);
-            color: var(--accent-text);
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-    </style>
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(56, 189, 248, 0.08)), var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .hero-sticker { font-size: 26px; }
+    .hero-title { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    .hero-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .primary-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .primary-btn:active { transform: scale(0.99); opacity: 0.92; }
+
+    .secondary-btn {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secondary-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
+
+    .danger-btn {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Stats */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-emoji { font-size: 18px; margin-bottom: 2px; }
+    .stat-val { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); }
+
+    /* Profile Savollar Summary */
+    .prof-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .prof-summary-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ps-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .ps-item.ok { border-color: rgba(34, 197, 94, 0.35); background: var(--success-soft); }
+    .ps-item.bad { border-color: rgba(239, 68, 68, 0.35); background: var(--danger-soft); }
+
+    .ps-num { font-size: 20px; font-weight: 800; }
+    .ps-item.ok .ps-num { color: var(--success); }
+    .ps-item.bad .ps-num { color: var(--danger); }
+    .ps-lbl { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+
+    .split-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+    .split-ok { height: 100%; background: var(--success); width: 0%; transition: width 0.25s ease; }
+    .split-bad { height: 100%; background: var(--danger); width: 0%; transition: width 0.25s ease; }
+
+    /* Menu Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .menu-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .menu-tile:active { background: var(--surface-2); border-color: var(--border-strong); transform: scale(0.99); }
+
+    .tile-icon { font-size: 22px; margin-bottom: 2px; }
+    .tile-title { font-size: 15px; font-weight: 700; }
+    .tile-sub { font-size: 12px; color: var(--text-muted); }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Marathon */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:active { border-color: var(--accent); color: var(--accent); }
+    .chip.wide {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Search & All Questions */
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .q-list { display: flex; flex-direction: column; gap: 8px; }
+    .q-row {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .q-row:active { background: var(--surface-2); border-color: var(--border-strong); }
+    .q-row-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .q-row-text { font-size: 14px; font-weight: 500; line-height: 1.35; }
+
+    /* Tickets */
+    .tickets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ticket-btn {
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ticket-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
+    .ticket-btn.done { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .quiz-meta { font-size: 14px; font-weight: 800; }
+
+    .quiz-right { display: flex; align-items: center; gap: 6px; }
+    .err-pill {
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+    }
+    .err-pill.show { display: inline-block; }
+
+    .timer-pill {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .jump-bar { display: none; gap: 8px; margin-bottom: 12px; }
+    .jump-bar.show { display: flex; }
+    .jump-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .jump-input:focus { border-color: var(--accent); }
+    .jump-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); width: 0%; transition: width 0.2s ease; }
+
+    .q-image-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .q-image-wrap img { width: 100%; max-height: 240px; object-fit: contain; display: block; cursor: zoom-in; }
+
+    .q-text { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 14px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .option-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
+
+    .option-key {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-btn.correct .option-key { border-color: var(--success); background: var(--success); color: #fff; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-btn.wrong .option-key { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+    .quiz-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+    /* Profile */
+    .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { font-size: 16px; font-weight: 800; }
+    .profile-user { font-size: 13px; color: var(--text-muted); }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .switch-label { font-size: 13px; font-weight: 600; }
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .switch-track.on { background: var(--success); }
+    .switch-track.on::after { transform: translateX(20px); }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      height: 36px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    .badge { padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .badge.pass { background: var(--success-soft); color: var(--success); }
+    .badge.fail { background: var(--danger-soft); color: var(--danger); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+    .bottom-nav.hidden { display: none; }
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-item svg { width: 20px; height: 20px; }
+
+    .result-emoji { font-size: 46px; margin-bottom: 6px; }
+    .result-score { font-size: 38px; font-weight: 800; margin: 6px 0 4px; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; object-fit: contain; }
+
+    .empty-msg { padding: 18px; text-align: center; color: var(--text-muted); font-size: 13px; }
+  </style>
 </head>
 <body>
-    <div class="app-container">
-        <div class="header">
-            <div class="header-title">
-                <h1>AvtoTest Pro</h1>
-                <p id="ui-subtitle">YHQ imtihoniga tayyorlov</p>
-            </div>
-            <div class="header-controls">
-                <select class="lang-select" id="lang-select" onchange="changeLang(this.value)">
-                    <option value="uz_lat">O‘zbek (Lotin)</option>
-                    <option value="uz_cyr">Ўзбек (Кирилл)</option>
-                    <option value="ru">Русский</option>
-                </select>
-                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Rejim">
-                    <span id="theme-icon">🌙</span>
-                </button>
-            </div>
+  <div class="app" id="appRoot">
+    <!-- Top Header -->
+    <div class="topbar" id="mainHeader">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="images/logo.jpeg" alt="100Prava" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="brand-logo-fallback" style="display:none;">100</span>
         </div>
-
-        <!-- 1. Asosiy menyu -->
-        <div id="menu-screen">
-            <div class="menu-grid">
-                <div class="menu-card real-exam" onclick="startQuiz(true, 20)">
-                    <div class="icon">🚨</div>
-                    <div class="title" id="ui-real-exam">Real Imtihon (20)</div>
-                    <div class="desc" id="ui-real-exam-desc">25 minut • kamida 18 ta to‘g‘ri javob kerak</div>
-                </div>
-                <div class="menu-card" onclick="openMarathon()">
-                    <div class="icon">🏃</div>
-                    <div class="title" id="ui-marathon">Marafon</div>
-                    <div class="desc" id="ui-marathon-desc">20 • 50 • 100 • 200 ta savol</div>
-                </div>
-                <div class="menu-card" onclick="openTickets()">
-                    <div class="icon">📚</div>
-                    <div class="title" id="ui-tickets">Biletlar (65)</div>
-                    <div class="desc" id="ui-tickets-desc">Natijalar saqlanadi</div>
-                </div>
-                <div class="menu-card full-width" onclick="startAllQuestions()">
-                    <div class="icon">📖</div>
-                    <div class="title" id="ui-all-menu">Barcha savollar</div>
-                    <div class="desc" id="ui-all-count">0 ta savol</div>
-                </div>
-                <div class="menu-card full-width" onclick="startWrongQuestions()">
-                    <div class="icon">❌</div>
-                    <div class="title" id="ui-wrong-menu">Xato ishlagan savollarim</div>
-                    <div class="count-pill" id="ui-wrong-count">0 ta</div>
-                </div>
-            </div>
+        <div>
+          <div class="brand-title">100Prava</div>
+          <div class="brand-sub" id="totalQuestionsLabel">Yuklanmoqda...</div>
         </div>
-
-        <!-- 2. Marafon (20 / 50 / 100 / 200) -->
-        <div id="marathon-screen">
-            <button class="back-btn" id="ui-back-menu-m" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
-            <div class="menu-grid">
-                <div class="menu-card" onclick="startQuiz(false, 20)">
-                    <div class="icon">📝</div>
-                    <div class="title">20 ta savol</div>
-                    <div class="desc">25 minut</div>
-                </div>
-                <div class="menu-card" onclick="startQuiz(false, 50)">
-                    <div class="icon">📘</div>
-                    <div class="title">50 ta savol</div>
-                    <div class="desc">60 minut</div>
-                </div>
-                <div class="menu-card" onclick="startQuiz(false, 100)">
-                    <div class="icon">🔥</div>
-                    <div class="title">100 ta savol</div>
-                    <div class="desc">120 minut</div>
-                </div>
-                <div class="menu-card" onclick="startQuiz(false, 200)">
-                    <div class="icon">🏆</div>
-                    <div class="title">200 ta savol</div>
-                    <div class="desc">240 minut</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. 65 ta bilet ro'yxati -->
-        <div id="tickets-screen">
-            <button class="back-btn" id="ui-back-menu-1" onclick="goHome()" style="margin-bottom:14px;">← Bosh menyu</button>
-            <div class="tickets-grid" id="tickets-container"></div>
-        </div>
-
-        <!-- 4. Bilet bo'sh bo'lsa -->
-        <div id="ticket-detail-screen">
-            <button class="back-btn" id="ui-back-tickets" onclick="openTickets()" style="margin-bottom:14px;">← Biletlarga qaytish</button>
-            <div class="empty-box">
-                <div class="emoji">⏳</div>
-                <h2 id="selected-ticket-title">1 - bilet</h2>
-                <p id="ui-empty-msg">Savollar yuklanmoqda yoki bu biletda hozircha savol yo‘q.</p>
-                <button class="action-btn" id="ui-go-back-btn" onclick="openTickets()" style="margin-top: 24px;">Orqaga qaytish</button>
-            </div>
-        </div>
-
-        <!-- 5. Imtihon / Bilet / Barcha savollar oynasi -->
-        <div id="quiz-screen">
-            <div class="quiz-top-bar">
-                <button class="back-btn" id="ui-back-menu-2" onclick="goHome()">← Bosh menyu</button>
-                <div class="mode-badge" id="mode-badge">Mashq</div>
-                <div class="timer-badge" id="timer-display">⏱ 25:00</div>
-            </div>
-
-            <!-- Faqat "Barcha savollar" rejimida ko'rinadigan raqam bilan qidiruv -->
-            <div class="all-search-wrap" id="all-search-wrap" style="display:none;">
-                <input
-                    type="number"
-                    min="1"
-                    id="jump-input"
-                    class="all-search-input"
-                    placeholder="Savol raqamini yozing..."
-                    onkeydown="if(event.key==='Enter'){jumpToQuestion();}"
-                >
-                <button class="all-search-btn" id="ui-jump-btn" onclick="jumpToQuestion()">O‘tish</button>
-            </div>
-
-            <div class="progress-bar">
-                <span id="q-counter">Savol 1/20</span>
-                <span id="q-stats">To‘g‘ri: 0 | Xato: 0</span>
-            </div>
-            <div class="question-card">
-                <div class="question-img-wrap" id="question-img-wrap" style="display:none;">
-                    <img id="question-img" class="question-img" src="" alt="Savol rasmi">
-                </div>
-                <div id="question-text">Savol matni...</div>
-            </div>
-            <div id="options-container"></div>
-            <div class="nav-buttons">
-                <button class="option-btn" id="prev-btn" onclick="prevQuestion()" style="justify-content:center; margin:0; flex:1;">← Oldingi</button>
-                <button class="action-btn" id="next-btn" onclick="nextQuestion()" style="margin:0; flex:1;">Keyingi →</button>
-            </div>
-            <div class="hint-text" id="ui-fkey-hint">PC'da javob belgilash uchun F1–F5 tugmalarini bosishingiz mumkin.</div>
-        </div>
-
-        <!-- 6. Natija oynasi -->
-        <div id="result-screen">
-            <div class="empty-box">
-                <h2 id="ui-result-title">Imtihon yakunlandi!</h2>
-                <div style="font-size: 38px; font-weight: bold; margin: 14px 0;" id="final-score">0 / 20</div>
-                <p id="result-msg"></p>
-                <button class="action-btn" id="ui-retry-btn" onclick="retryCurrent()" style="margin-top: 20px;">Qaytadan ishlash</button>
-                <button class="option-btn" id="ui-menu-btn" onclick="goHome()" style="justify-content:center; margin-top:10px;">Bosh menyu</button>
-            </div>
-        </div>
+      </div>
+      <button class="icon-btn" id="themeQuickBtn" type="button">☀️ Yorug‘</button>
     </div>
 
-    <script>
-        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-        if (tg) {
-            tg.ready();
-            tg.expand();
-        }
-
-        function updateSafeArea() {
-            const topInset = tg ? ((tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0)) : 0;
-            const finalTop = topInset > 0 ? topInset + 12 : 20;
-            document.body.style.paddingTop = `${finalTop}px`;
-        }
-        updateSafeArea();
-        if (tg && tg.onEvent) {
-            tg.onEvent('safeAreaChanged', updateSafeArea);
-            tg.onEvent('contentSafeAreaChanged', updateSafeArea);
-            tg.onEvent('viewportChanged', updateSafeArea);
-        }
-
-        let timeLeft = 25 * 60;
-        let timerInterval = null;
-        let endReason = "done";
-        let isRealExam = false;
-        let currentMode = "exam"; // "exam" | "ticket" | "wrong" | "all"
-        let currentExamLimit = 20;
-
-        let allQuestions = [];
-        let ticketsData = {};
-        let questionsData = [];
-
-        // Saqlangan natijalar (localStorage)
-        const STORAGE_TICKETS = 'avtotest_ticket_stats';
-        const STORAGE_WRONG = 'avtotest_wrong_ids';
-
-        function getTicketStats() {
-            try { return JSON.parse(localStorage.getItem(STORAGE_TICKETS)) || {}; }
-            catch { return {}; }
-        }
-        function saveTicketStats(ticketNum, correct, wrong, total) {
-            const stats = getTicketStats();
-            stats[String(ticketNum)] = { correct, wrong, total };
-            localStorage.setItem(STORAGE_TICKETS, JSON.stringify(stats));
-        }
-
-        function getWrongIds() {
-            try { return JSON.parse(localStorage.getItem(STORAGE_WRONG)) || []; }
-            catch { return []; }
-        }
-        function addWrongId(id) {
-            const ids = getWrongIds();
-            if (!ids.includes(id)) {
-                ids.push(id);
-                localStorage.setItem(STORAGE_WRONG, JSON.stringify(ids));
-            }
-            updateWrongCountUI();
-        }
-        function removeWrongId(id) {
-            const ids = getWrongIds().filter(x => x !== id);
-            localStorage.setItem(STORAGE_WRONG, JSON.stringify(ids));
-            updateWrongCountUI();
-        }
-
-        const I18N = {
-            uz_lat: {
-                subtitle: "YHQ imtihoniga tayyorlov",
-                realExam: "Real Imtihon (20)",
-                realExamDesc: "25 minut • kamida 18 ta to‘g‘ri javob kerak",
-                marathon: "Marafon",
-                marathonDesc: "20 • 50 • 100 • 200 ta savol",
-                allMenu: "Barcha savollar",
-                allCountSuffix: "ta savol",
-                searchPlaceholder: "Savol raqamini yozing...",
-                jumpBtn: "O‘tish",
-                invalidNumber: "Iltimos, 1 dan {max} gacha bo‘lgan raqam kiriting!",
-                modeReal: "Real Imtihon",
-                modePractice: "Marafon",
-                modeWrong: "Xatolar",
-                tickets: "Biletlar (65)",
-                ticketsDesc: "Natijalar saqlanadi",
-                wrongMenu: "Xato ishlagan savollarim",
-                wrongCountSuffix: "ta",
-                noWrongMsg: "Sizda hozircha xato ishlagan savollar yo‘q!",
-                backMenu: "← Bosh menyu",
-                backTickets: "← Biletlarga qaytish",
-                ticketSuffix: "bilet",
-                newBadge: "Yangi",
-                emptyMsg: "Savollar yuklanmoqda yoki bu biletda hozircha savol yo‘q.",
-                goBack: "Orqaga qaytish",
-                questionWord: "Savol",
-                correctWord: "To‘g‘ri",
-                wrongWord: "Xato",
-                prevQ: "← Oldingi",
-                nextQ: "Keyingi →",
-                seeResult: "Natijani ko‘rish",
-                resultTitle: "Imtihon yakunlandi!",
-                timeUpTitle: "Vaqt tugadi!",
-                fail3Title: "Test yakunlandi!",
-                fail3Msg: "Imtihondan o‘tish uchun kamida 18 ta to‘g‘ri javob kerak edi. Yana urinib ko‘ring!",
-                passMsg: "Tabriklaymiz! Testdan muvaffaqiyatli o‘tdingiz!",
-                failMsg: "Afsus, kamida 18 ta to‘g‘ri javob kerak. Yana mashq qiling!",
-                retry: "Qaytadan ishlash",
-                menuBtn: "Bosh menyu",
-                fkeyHint: "PC'da javob belgilash uchun F1–F5 tugmalarini bosishingiz mumkin."
-            },
-            uz_cyr: {
-                subtitle: "ЙҲҚ имтиҳонига тайёрлов",
-                realExam: "Реал Имтиҳон (20)",
-                realExamDesc: "25 минут • камида 18 та тўғри жавоб керак",
-                marathon: "Марафон",
-                marathonDesc: "20 • 50 • 100 • 200 та савол",
-                allMenu: "Барча саволлар",
-                allCountSuffix: "та савол",
-                searchPlaceholder: "Савол рақамини ёзинг...",
-                jumpBtn: "Ўтиш",
-                invalidNumber: "Илтимос, 1 дан {max} гача бўлган рақам киритинг!",
-                modeReal: "Реал Имтиҳон",
-                modePractice: "Марафон",
-                modeWrong: "Хатолар",
-                tickets: "Билетлар (65)",
-                ticketsDesc: "Натижалар сақланади",
-                wrongMenu: "Хато ишлаган саволларим",
-                wrongCountSuffix: "та",
-                noWrongMsg: "Сизда ҳозирча хато ишлаган саволлар йўқ!",
-                backMenu: "← Бош меню",
-                backTickets: "← Билетларга қайтиш",
-                ticketSuffix: "билет",
-                newBadge: "Янги",
-                emptyMsg: "Саволлар юкланмоқда ёки бу билетда ҳозирча савол йўқ.",
-                goBack: "Орқага қайтиш",
-                questionWord: "Савол",
-                correctWord: "Тўғри",
-                wrongWord: "Хато",
-                prevQ: "← Олдинги",
-                nextQ: "Кейинги →",
-                seeResult: "Натижани кўриш",
-                resultTitle: "Имтиҳон якунланди!",
-                timeUpTitle: "Вақт тугади!",
-                fail3Title: "Тест якунланди!",
-                fail3Msg: "Имтиҳондан ўтиш учун камида 18 та тўғри жавоб керак эди. Яна уриниб кўринг!",
-                passMsg: "Табриклаймиз! Тестдан муваффақиятли ўтдингиз!",
-                failMsg: "Афсус, камида 18 та тўғри жавоб керак. Яна машқ қилинг!",
-                retry: "Қайтадан ишлаш",
-                menuBtn: "Бош меню",
-                fkeyHint: "PC'да жавоб белгилаш учун F1–F5 тугмаларини босишингиз мумкин."
-            },
-            ru: {
-                subtitle: "Подготовка к экзамену ПДД",
-                realExam: "Реальный экзамен (20)",
-                realExamDesc: "25 минут • нужно минимум 18 правильных ответов",
-                marathon: "Марафон",
-                marathonDesc: "20 • 50 • 100 • 200 вопросов",
-                allMenu: "Все вопросы",
-                allCountSuffix: "вопросов",
-                searchPlaceholder: "Введите номер вопроса...",
-                jumpBtn: "Перейти",
-                invalidNumber: "Пожалуйста, введите число от 1 до {max}!",
-                modeReal: "Реальный экзамен",
-                modePractice: "Марафон",
-                modeWrong: "Ошибки",
-                tickets: "Билеты (65)",
-                ticketsDesc: "Результаты сохраняются",
-                wrongMenu: "Мои ошибочные вопросы",
-                wrongCountSuffix: "шт.",
-                noWrongMsg: "У вас пока нет ошибочных вопросов!",
-                backMenu: "← Главное меню",
-                backTickets: "← К билетам",
-                ticketSuffix: "билет",
-                newBadge: "Новый",
-                emptyMsg: "Вопросы загружаются или в этом билете пока нет вопросов.",
-                goBack: "Назад",
-                questionWord: "Вопрос",
-                correctWord: "Верно",
-                wrongWord: "Ошибки",
-                prevQ: "← Назад",
-                nextQ: "Далее →",
-                seeResult: "Посмотреть результат",
-                resultTitle: "Экзамен завершён!",
-                timeUpTitle: "Время вышло!",
-                fail3Title: "Тест завершён!",
-                fail3Msg: "Для сдачи экзамена нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
-                passMsg: "Поздравляем! Вы успешно сдали тест!",
-                failMsg: "Нужно минимум 18 правильных ответов. Попробуйте ещё раз!",
-                retry: "Пройти заново",
-                menuBtn: "Главное меню",
-                fkeyHint: "На ПК можно выбирать ответы клавишами F1–F5."
-            }
-        };
-
-        let currentLang = localStorage.getItem('avtotest_lang') || 'uz_lat';
-        let currentTicketNum = 1;
-        let currentIndex = 0;
-        let userAnswers = [];
-
-        function t(key) {
-            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.uz_lat[key];
-        }
-
-        function updateWrongCountUI() {
-            const count = getWrongIds().length;
-            const el = document.getElementById('ui-wrong-count');
-            if (el) el.innerText = `${count} ${t('wrongCountSuffix')}`;
-        }
-
-        function updateAllCountUI() {
-            const el = document.getElementById('ui-all-count');
-            if (el) el.innerText = `${allQuestions.length} ${t('allCountSuffix')}`;
-        }
-
-        async function loadQuestions() {
-            try {
-                const res = await fetch(`questions.json?v=${Date.now()}`);
-                if (!res.ok) throw new Error("questions.json yuklanmadi");
-                const data = await res.json();
-                allQuestions = Array.isArray(data) ? data : [];
-                ticketsData = {};
-                for (const item of allQuestions) {
-                    const tid = String(item.ticket_id);
-                    if (!ticketsData[tid]) ticketsData[tid] = [];
-                    ticketsData[tid].push(item);
-                }
-                updateWrongCountUI();
-                updateAllCountUI();
-            } catch (err) {
-                console.error("Xatolik:", err);
-                allQuestions = [];
-                ticketsData = {};
-            }
-        }
-
-        function getLocalizedQuestion(item) {
-            // Lokal images papkasidan o'qiydi
-            const imgUrl = item.image
-                ? `./${item.image.replace(/^\/+/, '')}`
-                : '';
-
-            if (currentLang === 'uz_cyr') {
-                return {
-                    q: item.question_cyrillic || item.question,
-                    options: [
-                        item.answer_1_cyrillic || item.answer_1,
-                        item.answer_2_cyrillic || item.answer_2,
-                        item.answer_3_cyrillic || item.answer_3,
-                        item.answer_4_cyrillic || item.answer_4,
-                        item.answer_5_cyrillic || item.answer_5
-                    ].filter(Boolean),
-                    correct: (item.correct_answer_number || 1) - 1,
-                    image: imgUrl
-                };
-            }
-            if (currentLang === 'ru') {
-                return {
-                    q: item.question_russian || item.question,
-                    options: [
-                        item.answer_1_russian || item.answer_1,
-                        item.answer_2_russian || item.answer_2,
-                        item.answer_3_russian || item.answer_3,
-                        item.answer_4_russian || item.answer_4,
-                        item.answer_5_russian || item.answer_5
-                    ].filter(Boolean),
-                    correct: (item.correct_answer_number || 1) - 1,
-                    image: imgUrl
-                };
-            }
-            return {
-                q: item.question,
-                options: [
-                    item.answer_1,
-                    item.answer_2,
-                    item.answer_3,
-                    item.answer_4,
-                    item.answer_5
-                ].filter(Boolean),
-                correct: (item.correct_answer_number || 1) - 1,
-                image: imgUrl
-            };
-        }
-
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-        }
-
-        function updateTimerDisplay() {
-            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-            const secs = String(timeLeft % 60).padStart(2, '0');
-            const el = document.getElementById('timer-display');
-            el.innerText = `⏱ ${mins}:${secs}`;
-            el.classList.toggle('warning', timeLeft <= 180);
-        }
-
-        function startTimer(totalSeconds = 25 * 60) {
-            stopTimer();
-            timeLeft = totalSeconds;
-            endReason = "done";
-            updateTimerDisplay();
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                updateTimerDisplay();
-                if (timeLeft <= 0) {
-                    stopTimer();
-                    endReason = "time";
-                    finishQuiz();
-                }
-            }, 1000);
-        }
-
-        function applyLangUI() {
-            document.getElementById('lang-select').value = currentLang;
-            document.getElementById('ui-subtitle').innerText = t('subtitle');
-            document.getElementById('ui-real-exam').innerText = t('realExam');
-            document.getElementById('ui-real-exam-desc').innerText = t('realExamDesc');
-            document.getElementById('ui-marathon').innerText = t('marathon');
-            document.getElementById('ui-marathon-desc').innerText = t('marathonDesc');
-            document.getElementById('ui-all-menu').innerText = t('allMenu');
-            document.getElementById('ui-tickets').innerText = t('tickets');
-            document.getElementById('ui-tickets-desc').innerText = t('ticketsDesc');
-            document.getElementById('ui-wrong-menu').innerText = t('wrongMenu');
-            document.getElementById('ui-back-menu-1').innerText = t('backMenu');
-            document.getElementById('ui-back-menu-2').innerText = t('backMenu');
-            document.getElementById('ui-back-menu-m').innerText = t('backMenu');
-            document.getElementById('ui-back-tickets').innerText = t('backTickets');
-            document.getElementById('selected-ticket-title').innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
-            document.getElementById('ui-empty-msg').innerText = t('emptyMsg');
-            document.getElementById('ui-go-back-btn').innerText = t('goBack');
-            document.getElementById('ui-retry-btn').innerText = t('retry');
-            document.getElementById('ui-menu-btn').innerText = t('menuBtn');
-            document.getElementById('ui-fkey-hint').innerText = t('fkeyHint');
-            document.getElementById('jump-input').placeholder = t('searchPlaceholder');
-            document.getElementById('ui-jump-btn').innerText = t('jumpBtn');
-            updateWrongCountUI();
-            updateAllCountUI();
-
-            const modeBadge = document.getElementById('mode-badge');
-            if (currentMode === 'ticket') {
-                modeBadge.innerText = `${currentTicketNum} - ${t('ticketSuffix')}`;
-                modeBadge.className = 'mode-badge';
-            } else if (currentMode === 'wrong') {
-                modeBadge.innerText = t('modeWrong');
-                modeBadge.className = 'mode-badge real';
-            } else if (currentMode === 'all') {
-                modeBadge.innerText = t('allMenu');
-                modeBadge.className = 'mode-badge';
-            } else {
-                modeBadge.innerText = isRealExam ? t('modeReal') : `${t('modePractice')} (${questionsData.length || currentExamLimit})`;
-                modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
-            }
-
-            renderTickets();
-            if (document.getElementById('quiz-screen').style.display === 'block') {
-                showQuestion();
-            }
-            if (document.getElementById('result-screen').style.display === 'block') {
-                updateResultTexts();
-            }
-        }
-
-        function changeLang(lang) {
-            currentLang = lang;
-            localStorage.setItem('avtotest_lang', lang);
-            applyLangUI();
-        }
-
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('avtotest_theme', theme);
-            document.getElementById('theme-icon').innerText = theme === 'light' ? '🌙' : '☀️';
-
-            const headerColor = theme === 'light' ? '#f8fafc' : '#021526';
-            if (tg && tg.setHeaderColor) tg.setHeaderColor(headerColor);
-            if (tg && tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
-        }
-
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            applyTheme(current === 'dark' ? 'light' : 'dark');
-        }
-
-        function renderTickets() {
-            const container = document.getElementById('tickets-container');
-            container.innerHTML = '';
-            const allStats = getTicketStats();
-
-            for (let i = 1; i <= 65; i++) {
-                const card = document.createElement('div');
-                card.className = 'ticket-card';
-                card.onclick = () => openTicketDetail(i);
-
-                const st = allStats[String(i)];
-                let bottomHtml = '';
-                if (st) {
-                    if (st.wrong === 0 && st.correct === st.total) {
-                        bottomHtml = `<div class="ticket-stats perfect">✅ ${st.correct}/${st.total}</div>`;
-                    } else {
-                        bottomHtml = `<div class="ticket-stats has-wrong"><span class="ok">✓ ${st.correct}</span> | <span class="bad">✕ ${st.wrong}</span></div>`;
-                    }
-                } else if (i >= 51) {
-                    bottomHtml = `<div class="ticket-badge">${t('newBadge')}</div>`;
-                }
-
-                card.innerHTML = `<div class="ticket-title">${i} - ${t('ticketSuffix')}</div>${bottomHtml}`;
-                container.appendChild(card);
-            }
-        }
-
-        function hideAll() {
-            ['menu-screen', 'marathon-screen', 'tickets-screen', 'ticket-detail-screen', 'quiz-screen', 'result-screen']
-                .forEach(id => document.getElementById(id).style.display = 'none');
-            document.getElementById('all-search-wrap').style.display = 'none';
-        }
-
-        function goHome() {
-            stopTimer();
-            updateWrongCountUI();
-            updateAllCountUI();
-            hideAll();
-            document.getElementById('menu-screen').style.display = 'block';
-        }
-
-        function openMarathon() {
-            stopTimer();
-            hideAll();
-            document.getElementById('marathon-screen').style.display = 'block';
-        }
-
-        function openTickets() {
-            stopTimer();
-            renderTickets();
-            hideAll();
-            document.getElementById('tickets-screen').style.display = 'block';
-        }
-
-        function openTicketDetail(number) {
-            stopTimer();
-            currentTicketNum = number;
-            const list = ticketsData[String(number)] || [];
-
-            if (list.length > 0) {
-                isRealExam = false;
-                currentMode = "ticket";
-                questionsData = list;
-                currentIndex = 0;
-                userAnswers = new Array(questionsData.length).fill(null);
-
-                hideAll();
-                const modeBadge = document.getElementById('mode-badge');
-                modeBadge.innerText = `${number} - ${t('ticketSuffix')}`;
-                modeBadge.className = 'mode-badge';
-
-                document.getElementById('quiz-screen').style.display = 'block';
-                startTimer(25 * 60);
-                showQuestion();
-            } else {
-                hideAll();
-                document.getElementById('selected-ticket-title').innerText = `${number} - ${t('ticketSuffix')}`;
-                document.getElementById('ticket-detail-screen').style.display = 'block';
-            }
-        }
-
-        function startAllQuestions() {
-            if (allQuestions.length === 0) {
-                alert(t('emptyMsg'));
-                return;
-            }
-            isRealExam = false;
-            currentMode = "all";
-            questionsData = [...allQuestions];
-            currentIndex = 0;
-            userAnswers = new Array(questionsData.length).fill(null);
-
-            hideAll();
-            const modeBadge = document.getElementById('mode-badge');
-            modeBadge.innerText = t('allMenu');
-            modeBadge.className = 'mode-badge';
-
-            const jumpInput = document.getElementById('jump-input');
-            jumpInput.value = '';
-            jumpInput.max = questionsData.length;
-            document.getElementById('all-search-wrap').style.display = 'flex';
-            document.getElementById('quiz-screen').style.display = 'block';
-            startTimer(questionsData.length * 60);
-            showQuestion();
-        }
-
-        function jumpToQuestion() {
-            if (currentMode !== 'all') return;
-            const input = document.getElementById('jump-input');
-            const num = parseInt(input.value, 10);
-            if (!num || num < 1 || num > questionsData.length) {
-                alert(t('invalidNumber').replace('{max}', questionsData.length));
-                return;
-            }
-            currentIndex = num - 1;
-            input.value = '';
-            input.blur();
-            showQuestion();
-        }
-
-        function startQuiz(realMode = false, limit = 20) {
-            if (allQuestions.length === 0) {
-                alert(t('emptyMsg'));
-                return;
-            }
-            const shuffled = [...allQuestions];
-            for (let i = shuffled.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-            }
-            currentExamLimit = limit;
-            questionsData = shuffled.slice(0, Math.min(limit, shuffled.length));
-            isRealExam = realMode;
-            currentMode = "exam";
-            currentIndex = 0;
-            userAnswers = new Array(questionsData.length).fill(null);
-
-            hideAll();
-            const modeBadge = document.getElementById('mode-badge');
-            modeBadge.innerText = isRealExam ? t('modeReal') : `${t('modePractice')} (${questionsData.length})`;
-            modeBadge.className = isRealExam ? 'mode-badge real' : 'mode-badge';
-
-            document.getElementById('quiz-screen').style.display = 'block';
-            const mins = limit === 20 ? 25 : Math.round(limit * 1.2);
-            startTimer(mins * 60);
-            showQuestion();
-        }
-
-        function startWrongQuestions() {
-            const wrongIds = getWrongIds();
-            if (wrongIds.length === 0) {
-                alert(t('noWrongMsg'));
-                return;
-            }
-            const list = allQuestions.filter(q => wrongIds.includes(q.id));
-            if (list.length === 0) {
-                alert(t('noWrongMsg'));
-                return;
-            }
-            isRealExam = false;
-            currentMode = "wrong";
-            questionsData = list;
-            currentIndex = 0;
-            userAnswers = new Array(questionsData.length).fill(null);
-
-            hideAll();
-            const modeBadge = document.getElementById('mode-badge');
-            modeBadge.innerText = t('modeWrong');
-            modeBadge.className = 'mode-badge real';
-
-            document.getElementById('quiz-screen').style.display = 'block';
-            startTimer(Math.max(15, Math.round(list.length * 1.5)) * 60);
-            showQuestion();
-        }
-
-        function retryCurrent() {
-            if (currentMode === 'ticket') {
-                openTicketDetail(currentTicketNum);
-            } else if (currentMode === 'wrong') {
-                startWrongQuestions();
-            } else if (currentMode === 'all') {
-                startAllQuestions();
-            } else {
-                startQuiz(isRealExam, currentExamLimit);
-            }
-        }
-
-        function updateStats() {
-            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
-            const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
-            document.getElementById('q-counter').innerText = `${t('questionWord')} ${currentIndex + 1}/${questionsData.length}`;
-            document.getElementById('q-stats').innerText = `${t('correctWord')}: ${correctCount} | ${t('wrongWord')}: ${wrongCount}`;
-        }
-
-        function showQuestion() {
-            const item = questionsData[currentIndex];
-            const localized = getLocalizedQuestion(item);
-            const ans = userAnswers[currentIndex];
-            updateStats();
-
-            const imgWrap = document.getElementById('question-img-wrap');
-            const imgEl = document.getElementById('question-img');
-            if (localized.image) {
-                imgEl.src = '';
-                imgEl.src = localized.image;
-                imgWrap.style.display = 'block';
-                imgEl.onerror = () => { imgWrap.style.display = 'none'; };
-            } else {
-                imgWrap.style.display = 'none';
-            }
-
-            const qPrefix = currentMode === 'all' ? `${currentIndex + 1}. ` : '';
-            document.getElementById('question-text').innerText = qPrefix + localized.q;
-
-            const container = document.getElementById('options-container');
-            container.innerHTML = '';
-
-            localized.options.forEach((opt, i) => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.innerHTML = `<span class="f-key">F${i + 1}</span><span>${opt}</span>`;
-
-                if (ans !== null) {
-                    if (i === localized.correct) btn.classList.add('correct');
-                    else if (i === ans.selected && !ans.isCorrect) btn.classList.add('wrong');
-                }
-
-                btn.onclick = () => selectOption(i);
-                container.appendChild(btn);
-            });
-
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
-            prevBtn.innerText = t('prevQ');
-            prevBtn.disabled = currentIndex === 0;
-
-            const allDone = userAnswers.every(a => a !== null);
-            nextBtn.innerText = allDone ? t('seeResult') : t('nextQ');
-
-            // Keyingi 3 ta savolning rasmini lokal images papkasidan oldindan yuklash
-            for (let step = 1; step <= 3; step++) {
-                const nextItem = questionsData[currentIndex + step];
-                if (nextItem && nextItem.image) {
-                    const preImg = new Image();
-                    preImg.src = `./${nextItem.image.replace(/^\/+/, '')}`;
-                }
-            }
-        }
-
-        function selectOption(selectedIndex) {
-            if (userAnswers[currentIndex] !== null) return;
-            const item = questionsData[currentIndex];
-            const localized = getLocalizedQuestion(item);
-            if (selectedIndex >= localized.options.length) return;
-
-            const correctIdx = localized.correct;
-            const isCorrect = selectedIndex === correctIdx;
-            userAnswers[currentIndex] = { selected: selectedIndex, isCorrect };
-
-            if (!isCorrect && item.id !== undefined) {
-                addWrongId(item.id);
-            } else if (isCorrect && currentMode === 'wrong' && item.id !== undefined) {
-                removeWrongId(item.id);
-            }
-
-            if (tg && tg.HapticFeedback) {
-                tg.HapticFeedback.notificationOccurred(isCorrect ? 'success' : 'error');
-            }
-
-            showQuestion();
-
-            if (isRealExam) {
-                const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
-                if (wrongCount >= 3) {
-                    setTimeout(() => {
-                        endReason = "fail3";
-                        finishQuiz();
-                    }, 450);
-                }
-            }
-        }
-
-        function updateResultTexts() {
-            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
-            const minPass = Math.ceil(questionsData.length * 0.9);
-            const titleEl = document.getElementById('ui-result-title');
-            const msgEl = document.getElementById('result-msg');
-            if (endReason === "fail3") {
-                titleEl.innerText = t('fail3Title');
-                msgEl.innerText = t('fail3Msg');
-            } else if (endReason === "time") {
-                titleEl.innerText = t('timeUpTitle');
-                msgEl.innerText = correctCount >= minPass ? t('passMsg') : t('failMsg');
-            } else {
-                titleEl.innerText = t('resultTitle');
-                msgEl.innerText = correctCount >= minPass ? t('passMsg') : t('failMsg');
-            }
-        }
-
-        function finishQuiz() {
-            stopTimer();
-            const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
-            const wrongCount = userAnswers.filter(a => a && !a.isCorrect).length;
-
-            if (currentMode === 'ticket') {
-                saveTicketStats(currentTicketNum, correctCount, wrongCount, questionsData.length);
-            }
-
-            hideAll();
-            document.getElementById('result-screen').style.display = 'block';
-            document.getElementById('final-score').innerText = `${correctCount} / ${questionsData.length}`;
-            updateResultTexts();
-        }
-
-        function prevQuestion() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                showQuestion();
-            }
-        }
-
-        function nextQuestion() {
-            const allDone = userAnswers.every(a => a !== null);
-            if (allDone) {
-                endReason = "done";
-                finishQuiz();
-                return;
-            }
-            if (currentIndex < questionsData.length - 1) {
-                currentIndex++;
-            } else {
-                const firstEmpty = userAnswers.findIndex(a => a === null);
-                if (firstEmpty !== -1) currentIndex = firstEmpty;
-            }
-            showQuestion();
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (document.activeElement && document.activeElement.id === 'jump-input') return;
-            if (document.getElementById('quiz-screen').style.display !== 'block') return;
-            if (['F1', 'F2', 'F3', 'F4', 'F5'].includes(e.key)) {
-                e.preventDefault();
-                const idx = parseInt(e.key.replace('F', ''), 10) - 1;
-                selectOption(idx);
-            } else if (e.key === 'ArrowRight') {
-                nextQuestion();
-            } else if (e.key === 'ArrowLeft') {
-                prevQuestion();
-            } else if (e.key === 'Enter' && userAnswers[currentIndex] !== null) {
-                nextQuestion();
-            }
+    <!-- HOME VIEW -->
+    <section class="view active" id="viewHome">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-tag" id="lblExamTag">🏁 Rasmiy format</span>
+          <span class="hero-sticker">🏆</span>
+        </div>
+        <div class="hero-title" id="lblExamTitle">Real Imtihon</div>
+        <div class="hero-desc" id="lblExamDesc">20 ta tasodifiy savol • 25 daqiqa • Maksimal 2 ta xato</div>
+        <button class="primary-btn" id="btnStartExam" type="button">Imtihonni boshlash 🚀</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-emoji">✅</div>
+          <div class="stat-val" id="homeSolved">0</div>
+          <div class="stat-lbl" id="lblHomeSolved">Yechilgan</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-emoji">🎯</div>
+          <div class="stat-val" id="homeAccuracy">0%</div>
+          <div class="stat-lbl" id="lblHomeAcc">Aniqlik</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-emoji">⚠️</div>
+          <div class="stat-val" id="homeMistakes">0</div>
+          <div class="stat-lbl" id="lblHomeErr">Xatolar</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button class="menu-tile" id="btnOpenTickets" type="button">
+          <span class="tile-icon">🎫</span>
+          <span class="tile-title" id="lblTicketsTitle">Biletlar</span>
+          <span class="tile-sub" id="lblTicketsSub">Bilet bo‘yicha yechish</span>
+        </button>
+        <button class="menu-tile" id="btnOpenAll" type="button">
+          <span class="tile-icon">📚</span>
+          <span class="tile-title" id="lblAllTitle">Barcha savollar</span>
+          <span class="tile-sub" id="allCountSub">Yuklanmoqda...</span>
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <button class="menu-tile" id="btnStartMistakes" type="button" style="grid-column: span 2; flex-direction: row; align-items: center; gap: 12px;">
+          <span class="tile-icon" style="margin:0;">🛠️</span>
+          <div>
+            <div class="tile-title" id="lblMistakesTitle">Xatolarim</div>
+            <div class="tile-sub" id="mistakesCountSub">0 ta savol</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:20px;">⚡</span>
+          <div>
+            <div class="tile-title" id="lblMarathonTitle">Marafon</div>
+            <div class="tile-sub" id="lblMarathonSub">Tasodifiy savollar sonini tanlang</div>
+          </div>
+        </div>
+        <div class="chip-grid">
+          <button class="chip" data-marathon="20" type="button">20 ta</button>
+          <button class="chip" data-marathon="50" type="button">50 ta</button>
+          <button class="chip" data-marathon="100" type="button">100 ta</button>
+          <button class="chip" data-marathon="150" type="button">150 ta</button>
+          <button class="chip" data-marathon="200" type="button">200 ta</button>
+          <button class="chip wide" id="btnMarathonAll" type="button">Hammasi 🔥</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL QUESTIONS VIEW -->
+    <section class="view" id="viewAll">
+      <div class="search-bar">
+        <input type="search" class="search-input" id="searchInput" placeholder="Savol matni yoki raqami...">
+        <button class="icon-btn" id="clearSearchBtn" type="button" style="height:44px;">Tozalash</button>
+      </div>
+      <div class="tile-sub" id="searchCountInfo" style="margin-bottom:10px;"></div>
+      <div class="q-list" id="allQuestionsList"></div>
+      <button class="secondary-btn" id="btnLoadMore" type="button" style="margin-top:12px; display:none;">Yana ko‘rsatish</button>
+    </section>
+
+    <!-- TICKETS VIEW -->
+    <section class="view" id="viewTickets">
+      <div class="section-title" id="lblAllTickets">🎫 Biletlar ro‘yxati</div>
+      <div class="tickets-grid" id="ticketsContainer"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section class="view" id="viewProfile">
+      <div class="card profile-head">
+        <div class="avatar" id="profileAvatar">100</div>
+        <div>
+          <div class="profile-name" id="profileName">Foydalanuvchi</div>
+          <div class="profile-user" id="profileUser">100Prava Mini App</div>
+        </div>
+      </div>
+
+      <div class="prof-summary-card">
+        <div class="prof-summary-row">
+          <div class="ps-item">
+            <span class="ps-num" id="profSolved">0</span>
+            <span class="ps-lbl" id="lblProfSolved">Savollar</span>
+          </div>
+          <div class="ps-item ok">
+            <span class="ps-num" id="profCorrect">0</span>
+            <span class="ps-lbl" id="lblProfCorrect">To‘g‘ri</span>
+          </div>
+          <div class="ps-item bad">
+            <span class="ps-num" id="profWrong">0</span>
+            <span class="ps-lbl" id="lblProfWrong">Xato</span>
+          </div>
+        </div>
+        <div class="split-bar">
+          <div class="split-ok" id="splitOkBar"></div>
+          <div class="split-bad" id="splitBadBar"></div>
+        </div>
+      </div>
+
+      <div class="section-title" id="lblSettingsTitle">⚙️ Sozlamalar</div>
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="switch-row" id="autoNextToggle">
+          <span class="switch-label" id="lblAutoNext">To‘g‘ri javobdan keyin avtomatik o‘tish</span>
+          <div class="switch-track" id="autoNextSwitch"></div>
+        </div>
+
+        <div>
+          <div class="tile-sub" style="margin-bottom:6px;" id="lblLangSetting">Til</div>
+          <div class="seg" id="langSeg">
+            <button class="seg-btn" data-lang="uz" type="button">Lotin</button>
+            <button class="seg-btn" data-lang="cyr" type="button">Кирилл</button>
+            <button class="seg-btn" data-lang="ru" type="button">Русский</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="tile-sub" style="margin-bottom:6px;" id="lblThemeSetting">Mavzu</div>
+          <div class="seg two" id="themeSeg">
+            <button class="seg-btn" data-theme="light" type="button">☀️ Yorug‘</button>
+            <button class="seg-btn" data-theme="dark" type="button">🌙 Qorong‘u</button>
+          </div>
+        </div>
+
+        <button class="danger-btn" id="btnResetStats" type="button">🗑️ Natijalarni tozalash</button>
+      </div>
+
+      <div class="section-title" id="lblHistoryTitle">📜 Oxirgi natijalar</div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section class="view" id="viewQuiz">
+      <div class="quiz-head">
+        <button class="icon-btn" id="btnExitQuiz" type="button">← Chiqish</button>
+        <div class="quiz-meta"><span id="quizCounter">1 / 20</span></div>
+        <div class="quiz-right">
+          <span class="err-pill" id="examErrPill">0/3</span>
+          <div class="timer-pill" id="quizTimer">--:--</div>
+        </div>
+      </div>
+
+      <div class="jump-bar" id="jumpBar">
+        <input type="number" inputmode="numeric" class="jump-input" id="jumpInput" placeholder="Savol raqami...">
+        <button class="jump-btn" id="jumpBtn" type="button">O‘tish</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quizProgress"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-image-wrap" id="qImageWrap">
+          <img id="qImage" src="" alt="Savol rasmi">
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsWrap"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="secondary-btn" id="btnPrevQ" type="button">Oldingi</button>
+        <button class="primary-btn" id="btnNextQ" type="button">Keyingi</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section class="view" id="viewResult">
+      <div class="card" style="text-align:center; padding:26px 18px;">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <span class="badge" id="resultBadge">Natija</span>
+        <div class="result-score" id="resultScore">0 / 0</div>
+        <div class="tile-sub" id="resultSub" style="margin-bottom:18px; font-size:14px;"></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="primary-btn" id="btnResultMistakes" type="button">🛠️ Xatolarni ko‘rish</button>
+          <button class="secondary-btn" id="btnResultHome" type="button">🏠 Bosh menyuga qaytish</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-tab="viewHome" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span id="navHome">Asosiy</span>
+    </button>
+    <button class="nav-item" data-tab="viewTickets" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span id="navTickets">Biletlar</span>
+    </button>
+    <button class="nav-item" data-tab="viewAll" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span id="navAll">Savollar</span>
+    </button>
+    <button class="nav-item" data-tab="viewProfile" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg>
+      <span id="navProfile">Profil</span>
+    </button>
+  </nav>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="Katta rasm">
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORAGE_KEY = "prava100_state_v1";
+    const defaultState = {
+      lang: "uz",
+      theme: tg?.colorScheme === "light" ? "light" : "dark",
+      autoNext: true,
+      solved: 0,
+      correct: 0,
+      passedExams: 0,
+      mistakes: [],
+      doneTickets: [],
+      history: []
+    };
+
+    let state = loadState();
+    let allQuestions = [];
+    let filteredQuestions = [];
+    let listLimit = 40;
+    let autoNextTimer = null;
+
+    let quiz = {
+      mode: "exam",
+      ticketId: null,
+      questions: [],
+      answers: {},
+      wrongCount: 0,
+      index: 0,
+      timerId: null,
+      secondsLeft: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function haptic(type) {
+      try {
+        if (!tg?.HapticFeedback) return;
+        if (type === "ok") tg.HapticFeedback.notificationOccurred("success");
+        else if (type === "err") tg.HapticFeedback.notificationOccurred("error");
+        else tg.HapticFeedback.impactOccurred("light");
+      } catch {}
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+      document.querySelectorAll("#themeSeg .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === state.theme);
+      });
+    }
+
+    function applyAutoNextUI() {
+      document.getElementById("autoNextSwitch").classList.toggle("on", !!state.autoNext);
+    }
+
+    function applyLang() {
+      const isRu = state.lang === "ru";
+      const isCyr = state.lang === "cyr";
+      const T = (uz, cyr, ru) => (isRu ? ru : isCyr ? cyr : uz);
+
+      document.getElementById("lblExamTag").textContent = T("🏁 Rasmiy format", "🏁 Расмий формат", "🏁 Официальный формат");
+      document.getElementById("lblExamTitle").textContent = T("Real Imtihon", "Реал Имтиҳон", "Реальный экзамен");
+      document.getElementById("lblExamDesc").textContent = T(
+        "20 ta tasodifiy savol • 25 daqiqa • Maksimal 2 ta xato",
+        "20 та тасодифий савол • 25 дақиқа • Максимал 2 та хато",
+        "20 случайных вопросов • 25 минут • Максимум 2 ошибки"
+      );
+      document.getElementById("btnStartExam").textContent = T("Imtihonni boshlash 🚀", "Имтиҳонни бошлаш 🚀", "Начать экзамен 🚀");
+      document.getElementById("lblHomeSolved").textContent = T("Yechilgan", "Ечилган", "Решено");
+      document.getElementById("lblHomeAcc").textContent = T("Aniqlik", "Аниқлик", "Точность");
+      document.getElementById("lblHomeErr").textContent = T("Xatolar", "Хатолар", "Ошибки");
+      document.getElementById("lblTicketsTitle").textContent = T("Biletlar", "Билетлар", "Билеты");
+      document.getElementById("lblTicketsSub").textContent = T("Bilet bo‘yicha yechish", "Билет бўйича ечиш", "Решать по билетам");
+      document.getElementById("lblAllTitle").textContent = T("Barcha savollar", "Барча саволлар", "Все вопросы");
+      document.getElementById("lblMistakesTitle").textContent = T("Xatolarim", "Хатоларим", "Мои ошибки");
+      document.getElementById("lblMarathonTitle").textContent = T("Marafon", "Марафон", "Марафон");
+      document.getElementById("lblMarathonSub").textContent = T("Tasodifiy savollar sonini tanlang", "Тасодифий саволлар сонини танланг", "Выберите количество вопросов");
+      document.getElementById("btnMarathonAll").textContent = T("Hammasi 🔥", "Ҳаммаси 🔥", "Все 🔥");
+      document.getElementById("lblAllTickets").textContent = T("🎫 Biletlar ro‘yxati", "🎫 Билетлар рўйхати", "🎫 Список билетов");
+      document.getElementById("lblProfSolved").textContent = T("Savollar", "Саволлар", "Вопросы");
+      document.getElementById("lblProfCorrect").textContent = T("To‘g‘ri", "Тўғри", "Верно");
+      document.getElementById("lblProfWrong").textContent = T("Xato", "Хато", "Ошибки");
+      document.getElementById("lblSettingsTitle").textContent = T("⚙️ Sozlamalar", "⚙️ Созламалар", "⚙️ Настройки");
+      document.getElementById("lblAutoNext").textContent = T(
+        "To‘g‘ri javobdan keyin avtomatik o‘tish",
+        "Тўғри жавобдан кейин автоматик ўтиш",
+        "Автопереход после верного ответа"
+      );
+      document.getElementById("lblLangSetting").textContent = T("Til", "Тил", "Язык");
+      document.getElementById("lblThemeSetting").textContent = T("Mavzu", "Мавзу", "Тема");
+      document.getElementById("btnResetStats").textContent = T("🗑️ Natijalarni tozalash", "🗑️ Натижаларни тозалаш", "🗑️ Сбросить статистику");
+      document.getElementById("lblHistoryTitle").textContent = T("📜 Oxirgi natijalar", "📜 Охирги натижалар", "📜 История");
+      document.getElementById("navHome").textContent = T("Asosiy", "Асосий", "Главная");
+      document.getElementById("navTickets").textContent = T("Biletlar", "Билетлар", "Билеты");
+      document.getElementById("navAll").textContent = T("Savollar", "Саволлар", "Вопросы");
+      document.getElementById("navProfile").textContent = T("Profil", "Профиль", "Профиль");
+      document.getElementById("btnExitQuiz").textContent = T("← Chiqish", "← Чиқиш", "← Выйти");
+      document.getElementById("btnPrevQ").textContent = T("Oldingi", "Олдинги", "Назад");
+      document.getElementById("btnNextQ").textContent = T("Keyingi", "Кейинги", "Далее");
+      document.getElementById("btnResultHome").textContent = T("🏠 Bosh menyuga qaytish", "🏠 Бош менюга қайтиш", "🏠 На главную");
+      document.getElementById("btnResultMistakes").textContent = T("🛠️ Xatolarni ko‘rish", "🛠️ Хатоларни кўриш", "🛠️ Посмотреть ошибки");
+      document.getElementById("searchInput").placeholder = T("Savol matni yoki raqami...", "Савол матни ёки рақами...", "Текст или номер вопроса...");
+      document.getElementById("clearSearchBtn").textContent = T("Tozalash", "Тозалаш", "Сброс");
+      document.getElementById("btnLoadMore").textContent = T("Yana ko‘rsatish", "Яна кўрсатиш", "Показать ещё");
+      document.getElementById("jumpInput").placeholder = T("Savol raqami (1–" + (allQuestions.length || 1208) + ")", "Савол рақами (1–" + (allQuestions.length || 1208) + ")", "Номер вопроса");
+      document.getElementById("jumpBtn").textContent = T("O‘tish", "Ўтиш", "Перейти");
+      document.getElementById("themeQuickBtn").textContent = state.theme === "dark" ? T("☀️ Yorug‘", "☀️ Ёруғ", "☀️ Светлая") : T("🌙 Qorong‘u", "🌙 Қоронғу", "🌙 Тёмная");
+
+      document.querySelectorAll("#langSeg .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+
+      if (allQuestions.length) {
+        document.getElementById("totalQuestionsLabel").textContent = `${allQuestions.length} ` + T("ta savol", "та савол", "вопросов");
+        document.getElementById("allCountSub").textContent = `${allQuestions.length} ` + T("ta savol", "та савол", "вопросов");
+      }
+      renderStats();
+      renderTickets();
+      renderAllQuestionsList();
+      if (document.getElementById("viewQuiz").classList.contains("active")) {
+        renderQuestion();
+      }
+    }
+
+    function loadProfileUser() {
+      const user = tg?.initDataUnsafe?.user;
+      if (!user) return;
+      const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Foydalanuvchi";
+      document.getElementById("profileName").textContent = fullName;
+      document.getElementById("profileUser").textContent = user.username ? `@${user.username}` : `100Prava • ID: ${user.id}`;
+      const avatar = document.getElementById("profileAvatar");
+      if (user.photo_url) avatar.innerHTML = `<img src="${user.photo_url}" alt="">`;
+      else avatar.textContent = fullName.charAt(0).toUpperCase();
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+
+      const isQuiz = viewId === "viewQuiz" || viewId === "viewResult";
+      document.getElementById("bottomNav").classList.toggle("hidden", isQuiz);
+      document.getElementById("mainHeader").style.display = isQuiz ? "none" : "flex";
+      document.getElementById("appRoot").classList.toggle("quiz-active", isQuiz);
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === viewId);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function getField(q, base) {
+      if (state.lang === "ru" && q[base + "_russian"]) return q[base + "_russian"];
+      if (state.lang === "cyr" && q[base + "_cyrillic"]) return q[base + "_cyrillic"];
+      return q[base] || "";
+    }
+
+    function renderAllQuestionsList() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      filteredQuestions = query
+        ? allQuestions.filter(q => {
+            const txt = (
+              (q.question || "") + " " +
+              (q.question_cyrillic || "") + " " +
+              (q.question_russian || "") + " " +
+              String(q.id || "") + " " +
+              String(q.ticket_id || "")
+            ).toLowerCase();
+            return txt.includes(query);
+          })
+        : allQuestions;
+
+      document.getElementById("searchCountInfo").textContent = state.lang === "ru"
+        ? `Найдено: ${filteredQuestions.length}`
+        : `Topildi: ${filteredQuestions.length} ta savol`;
+
+      const container = document.getElementById("allQuestionsList");
+      const slice = filteredQuestions.slice(0, listLimit);
+
+      if (!slice.length) {
+        container.innerHTML = `<div class="card empty-msg">${state.lang === "ru" ? "Ничего не найдено" : "Savol topilmadi"}</div>`;
+      } else {
+        container.innerHTML = slice.map((q, idx) => `
+          <button class="q-row" data-idx="${idx}" type="button">
+            <div class="q-row-top">
+              <span>#${q.id}</span>
+              <span>Bilet ${q.ticket_id || "-"}</span>
+            </div>
+            <div class="q-row-text">${getField(q, "question")}</div>
+          </button>
+        `).join("");
+
+        container.querySelectorAll(".q-row").forEach(btn => {
+          btn.addEventListener("click", () => {
+            startQuiz("all", filteredQuestions, 0, null, Number(btn.dataset.idx));
+          });
         });
+      }
 
-        applyTheme(localStorage.getItem('avtotest_theme') || 'light');
-        applyLangUI();
-        loadQuestions();
-    </script>
+      document.getElementById("btnLoadMore").style.display = filteredQuestions.length > listLimit ? "block" : "none";
+    }
+
+    function renderStats() {
+      const solved = state.solved || 0;
+      const correct = state.correct || 0;
+      const wrong = Math.max(0, solved - correct);
+      const acc = solved ? Math.round((correct / solved) * 100) : 0;
+
+      document.getElementById("homeSolved").textContent = solved;
+      document.getElementById("homeAccuracy").textContent = acc + "%";
+      document.getElementById("homeMistakes").textContent = state.mistakes.length;
+      document.getElementById("mistakesCountSub").textContent = `${state.mistakes.length} ` + (state.lang === "ru" ? "вопр." : "ta savol");
+
+      document.getElementById("profSolved").textContent = solved;
+      document.getElementById("profCorrect").textContent = correct;
+      document.getElementById("profWrong").textContent = wrong;
+
+      document.getElementById("splitOkBar").style.width = (solved ? (correct / solved) * 100 : 0) + "%";
+      document.getElementById("splitBadBar").style.width = (solved ? (wrong / solved) * 100 : 0) + "%";
+
+      const histEl = document.getElementById("historyList");
+      if (!state.history.length) {
+        histEl.innerHTML = `<div class="card empty-msg">${state.lang === "ru" ? "Пока нет результатов" : "Hozircha natijalar yo‘q"}</div>`;
+      } else {
+        histEl.innerHTML = state.history.slice(0, 5).map(item => `
+          <div class="history-item">
+            <div>
+              <div style="font-weight:700;">${item.title}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${item.date}</div>
+            </div>
+            <span class="badge ${item.passed ? "pass" : "fail"}">${item.score}/${item.total}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderTickets() {
+      const container = document.getElementById("ticketsContainer");
+      const ids = [...new Set(allQuestions.map(q => q.ticket_id).filter(Boolean))].sort((a, b) => a - b);
+      container.innerHTML = ids.map(id => {
+        const done = state.doneTickets.includes(id);
+        return `<button class="ticket-btn ${done ? "done" : ""}" data-ticket="${id}" type="button">${id}</button>`;
+      }).join("");
+
+      container.querySelectorAll(".ticket-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.ticket);
+          startQuiz("ticket", allQuestions.filter(q => q.ticket_id === id), 0, id, 0);
+        });
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(mode, questions, durationSec = 0, ticketId = null, startIndex = 0) {
+      if (!questions.length) return;
+      clearInterval(quiz.timerId);
+      clearTimeout(autoNextTimer);
+      quiz = {
+        mode,
+        ticketId,
+        questions,
+        answers: {},
+        wrongCount: 0,
+        index: startIndex,
+        timerId: null,
+        secondsLeft: durationSec
+      };
+
+      document.getElementById("jumpBar").classList.toggle("show", mode === "marathon_all");
+      document.getElementById("jumpInput").value = "";
+
+      const errPill = document.getElementById("examErrPill");
+      errPill.classList.toggle("show", mode === "exam");
+      errPill.textContent = "0/3";
+
+      const timerEl = document.getElementById("quizTimer");
+      if (durationSec > 0) {
+        updateTimerText();
+        quiz.timerId = setInterval(() => {
+          quiz.secondsLeft--;
+          updateTimerText();
+          if (quiz.secondsLeft <= 0) finishQuiz(false);
+        }, 1000);
+      } else {
+        timerEl.textContent = mode === "ticket" ? `Bilet #${ticketId}` : `${questions.length}`;
+      }
+
+      switchView("viewQuiz");
+      renderQuestion();
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(quiz.secondsLeft / 60)).padStart(2, "0");
+      const s = String(quiz.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("quizTimer").textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const q = quiz.questions[quiz.index];
+      const total = quiz.questions.length;
+      document.getElementById("quizCounter").textContent = `${quiz.index + 1} / ${total}`;
+      document.getElementById("quizProgress").style.width = `${((quiz.index + 1) / total) * 100}%`;
+      document.getElementById("qText").textContent = getField(q, "question");
+
+      const imgWrap = document.getElementById("qImageWrap");
+      const imgEl = document.getElementById("qImage");
+      if (q.image) {
+        const cleanPath = q.image.startsWith("/") ? q.image.slice(1) : q.image;
+        imgEl.src = cleanPath;
+        imgWrap.style.display = "block";
+      } else {
+        imgWrap.style.display = "none";
+      }
+
+      const optsWrap = document.getElementById("optionsWrap");
+      optsWrap.innerHTML = "";
+      const chosen = quiz.answers[q.id];
+
+      [1, 2, 3, 4].forEach(num => {
+        const text = getField(q, `answer_${num}`);
+        if (!text) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (chosen !== undefined) {
+          if (num === q.correct_answer_number) btn.classList.add("correct");
+          else if (num === chosen) btn.classList.add("wrong");
+        }
+
+        btn.innerHTML = `<span class="option-key">${num}</span><span>${text}</span>`;
+        btn.addEventListener("click", () => selectAnswer(q, num));
+        optsWrap.appendChild(btn);
+      });
+
+      document.getElementById("btnPrevQ").disabled = quiz.index === 0;
+      const isLast = quiz.index === total - 1;
+      document.getElementById("btnNextQ").textContent = isLast
+        ? (state.lang === "ru" ? "Завершить" : "Yakunlash")
+        : (state.lang === "ru" ? "Далее" : "Keyingi");
+    }
+
+    function selectAnswer(q, num) {
+      if (quiz.answers[q.id] !== undefined) return;
+      clearTimeout(autoNextTimer);
+      quiz.answers[q.id] = num;
+      const isCorrect = num === q.correct_answer_number;
+
+      state.solved++;
+      if (isCorrect) {
+        state.correct++;
+        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        haptic("ok");
+      } else {
+        quiz.wrongCount++;
+        if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+        haptic("err");
+      }
+      saveState();
+      renderQuestion();
+
+      if (quiz.mode === "exam") {
+        document.getElementById("examErrPill").textContent = `${quiz.wrongCount}/3`;
+        if (quiz.wrongCount >= 3) {
+          setTimeout(() => finishQuiz(true), 450);
+          return;
+        }
+      }
+
+      if (isCorrect && state.autoNext) {
+        autoNextTimer = setTimeout(() => {
+          if (!document.getElementById("viewQuiz").classList.contains("active")) return;
+          if (quiz.index < quiz.questions.length - 1) {
+            quiz.index++;
+            renderQuestion();
+          } else {
+            finishQuiz(false);
+          }
+        }, 550);
+      }
+    }
+
+    function finishQuiz(failedByErrors = false) {
+      clearInterval(quiz.timerId);
+      clearTimeout(autoNextTimer);
+      const total = quiz.questions.length;
+      let correctCount = 0;
+      quiz.questions.forEach(q => {
+        if (quiz.answers[q.id] === q.correct_answer_number) correctCount++;
+      });
+
+      const passed = !failedByErrors && (quiz.mode === "exam" ? quiz.wrongCount < 3 && correctCount >= 18 : correctCount / total >= 0.85);
+      if (quiz.mode === "exam" && passed) state.passedExams++;
+      if (quiz.mode === "ticket" && passed && !state.doneTickets.includes(quiz.ticketId)) {
+        state.doneTickets.push(quiz.ticketId);
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("uz-UZ") + " " + now.toTimeString().slice(0, 5);
+      const titleMap = {
+        exam: "Real Imtihon",
+        ticket: `Bilet #${quiz.ticketId}`,
+        marathon: `Marafon (${total})`,
+        marathon_all: "Marafon (Hammasi)",
+        all: "Barcha savollar",
+        mistakes: "Xatolar ustida ishlash"
+      };
+      state.history.unshift({
+        title: titleMap[quiz.mode] || "Test",
+        score: correctCount,
+        total,
+        passed,
+        date: dateStr
+      });
+      state.history = state.history.slice(0, 15);
+      saveState();
+      renderStats();
+      renderTickets();
+
+      const badge = document.getElementById("resultBadge");
+      const emoji = document.getElementById("resultEmoji");
+      badge.className = "badge " + (passed ? "pass" : "fail");
+      badge.textContent = passed ? "O‘tdi" : (failedByErrors ? "Siz yiqildingiz" : "O‘tmadi");
+      emoji.textContent = passed ? "🎉" : "😔";
+      document.getElementById("resultScore").textContent = `${correctCount} / ${total}`;
+      document.getElementById("resultSub").textContent = failedByErrors
+        ? "Siz 3 ta xato qildingiz — siz yiqildingiz."
+        : passed
+          ? "Ajoyib natija! Barakalla!"
+          : "Xatolar ustida ishlab qayta urinib ko‘ring.";
+      document.getElementById("btnResultMistakes").style.display = state.mistakes.length ? "block" : "none";
+
+      switchView("viewResult");
+    }
+
+    function jumpToQuestion() {
+      const val = parseInt(document.getElementById("jumpInput").value, 10);
+      if (isNaN(val) || val < 1 || val > quiz.questions.length) return;
+      quiz.index = val - 1;
+      document.getElementById("jumpInput").value = "";
+      document.getElementById("jumpInput").blur();
+      renderQuestion();
+      haptic("light");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("viewQuiz").classList.contains("active")) return;
+      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (quiz.index > 0) {
+          clearTimeout(autoNextTimer);
+          quiz.index--;
+          renderQuestion();
+        }
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        clearTimeout(autoNextTimer);
+        if (quiz.index < quiz.questions.length - 1) {
+          quiz.index++;
+          renderQuestion();
+        }
+      }
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        switchView(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById("btnStartExam").addEventListener("click", () => {
+      haptic("light");
+      startQuiz("exam", shuffle(allQuestions).slice(0, 20), 25 * 60);
+    });
+
+    document.getElementById("btnOpenTickets").addEventListener("click", () => switchView("viewTickets"));
+    document.getElementById("btnOpenAll").addEventListener("click", () => switchView("viewAll"));
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      listLimit = 40;
+      renderAllQuestionsList();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      listLimit = 40;
+      renderAllQuestionsList();
+    });
+
+    document.getElementById("btnLoadMore").addEventListener("click", () => {
+      listLimit += 40;
+      renderAllQuestionsList();
+    });
+
+    document.getElementById("btnStartMistakes").addEventListener("click", () => {
+      const list = allQuestions.filter(q => state.mistakes.includes(q.id));
+      if (!list.length) return;
+      startQuiz("mistakes", shuffle(list), 0);
+    });
+
+    document.querySelectorAll("[data-marathon]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        startQuiz("marathon", shuffle(allQuestions).slice(0, Number(btn.dataset.marathon)), 0);
+      });
+    });
+
+    document.getElementById("btnMarathonAll").addEventListener("click", () => {
+      startQuiz("marathon_all", allQuestions, 0, null, 0);
+    });
+
+    document.getElementById("jumpBtn").addEventListener("click", jumpToQuestion);
+    document.getElementById("jumpInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") jumpToQuestion();
+    });
+
+    document.getElementById("btnPrevQ").addEventListener("click", () => {
+      clearTimeout(autoNextTimer);
+      if (quiz.index > 0) {
+        quiz.index--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("btnNextQ").addEventListener("click", () => {
+      clearTimeout(autoNextTimer);
+      if (quiz.index < quiz.questions.length - 1) {
+        quiz.index++;
+        renderQuestion();
+      } else {
+        finishQuiz(false);
+      }
+    });
+
+    document.getElementById("btnExitQuiz").addEventListener("click", () => {
+      clearInterval(quiz.timerId);
+      clearTimeout(autoNextTimer);
+      renderStats();
+      switchView(quiz.mode === "all" ? "viewAll" : "viewHome");
+    });
+
+    document.getElementById("btnResultHome").addEventListener("click", () => switchView("viewHome"));
+    document.getElementById("btnResultMistakes").addEventListener("click", () => {
+      const list = allQuestions.filter(q => state.mistakes.includes(q.id));
+      if (list.length) startQuiz("mistakes", shuffle(list), 0);
+    });
+
+    document.getElementById("autoNextToggle").addEventListener("click", () => {
+      state.autoNext = !state.autoNext;
+      saveState();
+      applyAutoNextUI();
+      haptic("light");
+    });
+
+    document.querySelectorAll("#langSeg .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLang();
+      });
+    });
+
+    document.querySelectorAll("#themeSeg .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.dataset.theme;
+        saveState();
+        applyTheme();
+        applyLang();
+      });
+    });
+
+    document.getElementById("themeQuickBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+      applyLang();
+    });
+
+    document.getElementById("btnResetStats").addEventListener("click", () => {
+      if (!confirm("Barcha natijalar o‘chirilsinmi?")) return;
+      state.solved = 0;
+      state.correct = 0;
+      state.passedExams = 0;
+      state.mistakes = [];
+      state.doneTickets = [];
+      state.history = [];
+      saveState();
+      renderStats();
+      renderTickets();
+    });
+
+    document.getElementById("qImage").addEventListener("click", e => {
+      document.getElementById("lightboxImg").src = e.target.src;
+      document.getElementById("lightbox").classList.add("open");
+    });
+    document.getElementById("lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
+    });
+
+    async function init() {
+      applyTheme();
+      applyAutoNextUI();
+      loadProfileUser();
+      applyLang();
+      try {
+        const res = await fetch("questions.json?v=2");
+        allQuestions = await res.json();
+        applyLang();
+        renderTickets();
+        renderStats();
+        renderAllQuestionsList();
+      } catch (e) {
+        document.getElementById("totalQuestionsLabel").textContent = "questions.json topilmadi";
+      }
+    }
+
+    init();
+  </script>
 </body>
 </html>
