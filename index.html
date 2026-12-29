@@ -24,6 +24,8 @@
       --radius-md: 12px;
       --radius-sm: 10px;
       --nav-h: 64px;
+      --tg-safe-top: 0px;
+      --tg-content-safe-top: 0px;
     }
 
     html.dark {
@@ -82,10 +84,10 @@
       max-width: 560px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: 16px 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));
+      padding: calc(var(--tg-safe-top) + var(--tg-content-safe-top) + env(safe-area-inset-top, 0px) + 16px) 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px));
     }
 
-    .app.quiz-active { padding-bottom: 28px; }
+    .app.quiz-active { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
 
     /* Header */
     .topbar {
@@ -612,8 +614,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
@@ -903,6 +905,17 @@
     if (tg) {
       tg.ready();
       tg.expand();
+      if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+
+      function applyTgInsets() {
+        const safeTop = tg.safeAreaInset?.top || 0;
+        const contentTop = tg.contentSafeAreaInset?.top || 0;
+        document.documentElement.style.setProperty("--tg-safe-top", `${safeTop}px`);
+        document.documentElement.style.setProperty("--tg-content-safe-top", `${contentTop}px`);
+      }
+      applyTgInsets();
+      tg.onEvent("safeAreaChanged", applyTgInsets);
+      tg.onEvent("contentSafeAreaChanged", applyTgInsets);
     }
 
     const STORAGE_KEY = "prava100_state_v1";
