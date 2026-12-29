@@ -848,7 +848,7 @@
 
       <div class="card">
         <div class="q-image-wrap" id="qImageWrap">
-          <img id="qImage" src="" alt="Savol rasmi">
+          <img id="qImage" src="" alt="Savol rasmi" decoding="async">
         </div>
         <div class="q-text" id="qText"></div>
         <div class="options" id="optionsWrap"></div>
@@ -936,6 +936,38 @@
     let filteredQuestions = [];
     let listLimit = 40;
     let autoNextTimer = null;
+
+    // Rasmlar keshi (bir marta yuklangandan keyin qayta kutmaslik uchun)
+    const imageCache = new Set();
+
+    function cleanImgPath(path) {
+      if (!path) return "";
+      return path.startsWith("/") ? path.slice(1) : path;
+    }
+
+    function preloadSingleImage(path) {
+      const src = cleanImgPath(path);
+      if (!src || imageCache.has(src)) return;
+      imageCache.add(src);
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+
+    function preloadQuizImages(questions) {
+      questions.forEach(q => {
+        if (q && q.image) preloadSingleImage(q.image);
+      });
+    }
+
+    function preloadAround(idx) {
+      for (let i = idx - 2; i <= idx + 5; i++) {
+        if (i >= 0 && i < quiz.questions.length) {
+          const q = quiz.questions[i];
+          if (q && q.image) preloadSingleImage(q.image);
+        }
+      }
+    }
 
     let quiz = {
       mode: "exam",
@@ -1202,6 +1234,13 @@
         secondsLeft: durationSec
       };
 
+      // Joriy testdagi rasmlarni birdaniga oldindan yuklab qo‘yish
+      if (questions.length <= 200) {
+        preloadQuizImages(questions);
+      } else {
+        preloadAround(startIndex);
+      }
+
       document.getElementById("jumpBar").classList.toggle("show", mode === "marathon_all");
       document.getElementById("jumpInput").value = "";
 
@@ -1241,18 +1280,21 @@
       const imgWrap = document.getElementById("qImageWrap");
       const imgEl = document.getElementById("qImage");
       if (q.image) {
-        const cleanPath = q.image.startsWith("/") ? q.image.slice(1) : q.image;
+        const cleanPath = cleanImgPath(q.image);
         imgEl.src = cleanPath;
         imgWrap.style.display = "block";
       } else {
         imgWrap.style.display = "none";
       }
 
+      // Qo‘shni savollarning rasmlarini ham darhol keshga yuklash
+      preloadAround(quiz.index);
+
       const optsWrap = document.getElementById("optionsWrap");
       optsWrap.innerHTML = "";
       const chosen = quiz.answers[q.id];
 
-      [1, 2, 3, 4].forEach(num => {
+      [1, 2, 3, 4, 5].forEach(num => {
         const text = getField(q, `answer_${num}`);
         if (!text) return;
         const btn = document.createElement("button");
@@ -1580,6 +1622,9 @@
         renderTickets();
         renderStats();
         renderAllQuestionsList();
+
+        // Ilova ochilganda birinchi savollarning rasmlarini fonda keshga yuklash
+        preloadQuizImages(allQuestions.slice(0, 60));
       } catch (e) {
         document.getElementById("totalQuestionsLabel").textContent = "questions.json topilmadi";
       }
