@@ -540,17 +540,19 @@
     .option-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
 
     .option-key {
-      min-width: 24px;
+      min-width: 34px;
       height: 24px;
+      padding: 0 6px;
       border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
@@ -1002,6 +1004,16 @@
 
     const imageCache = new Map();
 
+    function getQKey(q) {
+      if (!q) return "";
+      if (q._key) return q._key;
+      return String(q.id ?? q._idx ?? "");
+    }
+
+    function getQNum(q) {
+      return q?._num ?? q?.id ?? 0;
+    }
+
     function cleanImgPath(path) {
       if (!path) return "";
       return path.startsWith("/") ? path.slice(1) : path;
@@ -1043,8 +1055,8 @@
         return {
           ...defaultState,
           ...parsed,
-          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
-          savedQuestions: Array.isArray(parsed.savedQuestions) ? parsed.savedQuestions : [],
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes.map(String) : [],
+          savedQuestions: Array.isArray(parsed.savedQuestions) ? parsed.savedQuestions.map(String) : [],
           doneTickets: Array.isArray(parsed.doneTickets) ? parsed.doneTickets : [],
           history: Array.isArray(parsed.history) ? parsed.history : []
         };
@@ -1057,16 +1069,17 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function isSaved(qId) {
-      return state.savedQuestions.includes(qId);
+    function isSaved(qKey) {
+      return state.savedQuestions.includes(String(qKey));
     }
 
-    function toggleSaveQuestion(qId) {
-      if (qId === undefined || qId === null) return;
-      if (state.savedQuestions.includes(qId)) {
-        state.savedQuestions = state.savedQuestions.filter(id => id !== qId);
+    function toggleSaveQuestion(qKey) {
+      const key = String(qKey ?? "");
+      if (!key) return;
+      if (state.savedQuestions.includes(key)) {
+        state.savedQuestions = state.savedQuestions.filter(id => id !== key);
       } else {
-        state.savedQuestions.unshift(qId);
+        state.savedQuestions.unshift(key);
       }
       saveState();
       haptic("light");
@@ -1080,7 +1093,7 @@
       const btn = document.getElementById("btnSaveCurrentQ");
       const q = quiz.questions[quiz.index];
       if (!btn || !q) return;
-      const saved = isSaved(q.id);
+      const saved = isSaved(getQKey(q));
       const isRu = state.lang === "ru";
       const isCyr = state.lang === "cyr";
       btn.classList.toggle("saved", saved);
@@ -1161,7 +1174,7 @@
       document.getElementById("searchInput").placeholder = T("Savol matni yoki raqami...", "Савол матни ёки рақами...", "Текст или номер вопроса...");
       document.getElementById("clearSearchBtn").textContent = T("Tozalash", "Тозалаш", "Сброс");
       document.getElementById("btnLoadMore").textContent = T("Yana ko‘rsatish", "Яна кўрсатиш", "Показать ещё");
-      document.getElementById("jumpInput").placeholder = T("Savol raqami (1–" + (allQuestions.length || 1208) + ")", "Савол рақами (1–" + (allQuestions.length || 1208) + ")", "Номер вопроса");
+      document.getElementById("jumpInput").placeholder = T("Savol raqami (1–" + (allQuestions.length || 1210) + ")", "Савол рақами (1–" + (allQuestions.length || 1210) + ")", "Номер вопроса");
       document.getElementById("jumpBtn").textContent = T("O‘tish", "Ўтиш", "Перейти");
       document.getElementById("themeQuickBtn").textContent = state.theme === "dark" ? T("☀️ Yorug‘", "☀️ Ёруғ", "☀️ Светлая") : T("🌙 Qorong‘u", "🌙 Қоронғу", "🌙 Тёмная");
 
@@ -1220,16 +1233,18 @@
       const isRu = state.lang === "ru";
       const isCyr = state.lang === "cyr";
       container.innerHTML = list.map((q, idx) => {
-        const saved = isSaved(q.id);
+        const key = getQKey(q);
+        const num = getQNum(q);
+        const saved = isSaved(key);
         const saveLbl = saved
           ? (isRu ? "✅ Сохранено" : isCyr ? "✅ Сақланган" : "✅ Saqlangan")
           : (isRu ? "🔖 Сохранить" : isCyr ? "🔖 Сақлаш" : "🔖 Saqlash");
         return `
           <div class="q-row" data-idx="${idx}">
             <div class="q-row-top">
-              <span>#${q.id} • Bilet ${q.ticket_id || "-"}</span>
+              <span>#${num} • Bilet ${q.ticket_id || "-"}</span>
               <div class="q-row-actions">
-                <button class="row-bookmark-btn ${saved ? "saved" : ""}" data-save-id="${q.id}" type="button">${saveLbl}</button>
+                <button class="row-bookmark-btn ${saved ? "saved" : ""}" data-save-key="${key}" type="button">${saveLbl}</button>
               </div>
             </div>
             <div class="q-row-text">${getField(q, "question")}</div>
@@ -1240,7 +1255,7 @@
       container.querySelectorAll(".row-bookmark-btn").forEach(btn => {
         btn.addEventListener("click", e => {
           e.stopPropagation();
-          toggleSaveQuestion(Number(btn.dataset.saveId));
+          toggleSaveQuestion(btn.dataset.saveKey);
         });
       });
 
@@ -1255,11 +1270,12 @@
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       filteredQuestions = query
         ? allQuestions.filter(q => {
+            const numStr = String(getQNum(q));
             const txt = (
               (q.question || "") + " " +
               (q.question_cyrillic || "") + " " +
               (q.question_russian || "") + " " +
-              String(q.id || "") + " " +
+              numStr + " #" + numStr + " " +
               String(q.ticket_id || "")
             ).toLowerCase();
             return txt.includes(query);
@@ -1288,8 +1304,8 @@
       const practiceBtn = document.getElementById("btnPracticeSaved");
       if (!container || !info || !practiceBtn) return;
 
-      const byId = new Map(allQuestions.map(q => [q.id, q]));
-      const savedList = state.savedQuestions.map(id => byId.get(id)).filter(Boolean);
+      const byKey = new Map(allQuestions.map(q => [getQKey(q), q]));
+      const savedList = state.savedQuestions.map(k => byKey.get(String(k))).filter(Boolean);
 
       info.textContent = state.lang === "ru"
         ? `Сохранено вопросов: ${savedList.length}`
@@ -1417,13 +1433,13 @@
       const total = quiz.questions.length;
       document.getElementById("quizCounter").textContent = `${quiz.index + 1} / ${total}`;
       document.getElementById("quizProgress").style.width = `${((quiz.index + 1) / total) * 100}%`;
-      document.getElementById("qMetaTag").textContent = `#${q.id} • Bilet ${q.ticket_id || "-"}`;
+      document.getElementById("qMetaTag").textContent = `#${getQNum(q)} • Bilet ${q.ticket_id || "-"}`;
       document.getElementById("qText").textContent = getField(q, "question");
       updateCurrentSaveBtn();
 
       const imgWrap = document.getElementById("qImageWrap");
       const imgEl = document.getElementById("qImage");
-      const currentQId = q.id;
+      const currentQKey = getQKey(q);
 
       if (q.image) {
         const cleanPath = cleanImgPath(q.image);
@@ -1440,7 +1456,7 @@
           loader.decoding = "async";
           loader.onload = () => {
             imageCache.set(cleanPath, loader);
-            if (quiz.questions[quiz.index]?.id === currentQId) {
+            if (getQKey(quiz.questions[quiz.index]) === currentQKey) {
               imgEl.src = loader.src;
             }
           };
@@ -1458,7 +1474,7 @@
 
       const optsWrap = document.getElementById("optionsWrap");
       optsWrap.innerHTML = "";
-      const chosen = quiz.answers[q.id];
+      const chosen = quiz.answers[currentQKey];
 
       [1, 2, 3, 4, 5].forEach(num => {
         const text = getField(q, `answer_${num}`);
@@ -1466,13 +1482,14 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
+        btn.dataset.answerNum = String(num);
 
         if (chosen !== undefined) {
           if (num === q.correct_answer_number) btn.classList.add("correct");
           else if (num === chosen) btn.classList.add("wrong");
         }
 
-        btn.innerHTML = `<span class="option-key">${num}</span><span>${text}</span>`;
+        btn.innerHTML = `<span class="option-key">F${num}</span><span>${text}</span>`;
         btn.addEventListener("click", () => selectAnswer(q, num));
         optsWrap.appendChild(btn);
       });
@@ -1485,19 +1502,23 @@
     }
 
     function selectAnswer(q, num) {
-      if (quiz.answers[q.id] !== undefined) return;
+      const qKey = getQKey(q);
+      if (quiz.answers[qKey] !== undefined) return;
+      const text = getField(q, `answer_${num}`);
+      if (!text) return;
+
       clearTimeout(autoNextTimer);
-      quiz.answers[q.id] = num;
+      quiz.answers[qKey] = num;
       const isCorrect = num === q.correct_answer_number;
 
       state.solved++;
       if (isCorrect) {
         state.correct++;
-        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        state.mistakes = state.mistakes.filter(id => id !== qKey);
         haptic("ok");
       } else {
         quiz.wrongCount++;
-        if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+        if (!state.mistakes.includes(qKey)) state.mistakes.push(qKey);
         haptic("err");
       }
       saveState();
@@ -1530,7 +1551,7 @@
       const total = quiz.questions.length;
       let correctCount = 0;
       quiz.questions.forEach(q => {
-        if (quiz.answers[q.id] === q.correct_answer_number) correctCount++;
+        if (quiz.answers[getQKey(q)] === q.correct_answer_number) correctCount++;
       });
 
       const passed = !failedByErrors && (quiz.mode === "exam" ? quiz.wrongCount < 3 && correctCount >= 18 : correctCount / total >= 0.85);
@@ -1588,9 +1609,26 @@
       haptic("light");
     }
 
+    const fKeyMap = { F1: 1, F2: 2, F3: 3, F4: 4, F5: 5 };
+
     document.addEventListener("keydown", e => {
       if (!document.getElementById("viewQuiz").classList.contains("active")) return;
       if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
+
+      const fNum = fKeyMap[e.key];
+      if (fNum) {
+        e.preventDefault();
+        const q = quiz.questions[quiz.index];
+        if (q) selectAnswer(q, fNum);
+        return;
+      }
+
+      if (e.key >= "1" && e.key <= "5") {
+        e.preventDefault();
+        const q = quiz.questions[quiz.index];
+        if (q) selectAnswer(q, Number(e.key));
+        return;
+      }
 
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -1658,14 +1696,14 @@
     document.getElementById("btnOpenSaved").addEventListener("click", () => switchView("viewSaved"));
 
     document.getElementById("btnPracticeSaved").addEventListener("click", () => {
-      const byId = new Map(allQuestions.map(q => [q.id, q]));
-      const list = state.savedQuestions.map(id => byId.get(id)).filter(Boolean);
+      const byKey = new Map(allQuestions.map(q => [getQKey(q), q]));
+      const list = state.savedQuestions.map(k => byKey.get(String(k))).filter(Boolean);
       if (list.length) startQuiz("saved", list, 0);
     });
 
     document.getElementById("btnSaveCurrentQ").addEventListener("click", () => {
       const q = quiz.questions[quiz.index];
-      if (q) toggleSaveQuestion(q.id);
+      if (q) toggleSaveQuestion(getQKey(q));
     });
 
     document.getElementById("searchInput").addEventListener("input", () => {
@@ -1685,7 +1723,8 @@
     });
 
     document.getElementById("btnStartMistakes").addEventListener("click", () => {
-      const list = allQuestions.filter(q => state.mistakes.includes(q.id));
+      const byKey = new Map(allQuestions.map(q => [getQKey(q), q]));
+      const list = state.mistakes.map(k => byKey.get(String(k))).filter(Boolean);
       if (!list.length) return;
       startQuiz("mistakes", shuffle(list), 0);
     });
@@ -1733,7 +1772,8 @@
 
     document.getElementById("btnResultHome").addEventListener("click", () => switchView("viewHome"));
     document.getElementById("btnResultMistakes").addEventListener("click", () => {
-      const list = allQuestions.filter(q => state.mistakes.includes(q.id));
+      const byKey = new Map(allQuestions.map(q => [getQKey(q), q]));
+      const list = state.mistakes.map(k => byKey.get(String(k))).filter(Boolean);
       if (list.length) startQuiz("mistakes", shuffle(list), 0);
     });
 
@@ -1796,8 +1836,14 @@
       loadProfileUser();
       applyLang();
       try {
-        const res = await fetch("questions.json?v=2");
-        allQuestions = await res.json();
+        const res = await fetch("questions.json?v=3");
+        const rawList = await res.json();
+        allQuestions = rawList.map((q, idx) => ({
+          ...q,
+          _idx: idx,
+          _num: idx + 1,
+          _key: q.id !== undefined && q.id !== null ? `${q.id}__${idx}` : `idx_${idx}`
+        }));
         applyLang();
         renderTickets();
         renderStats();
