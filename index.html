@@ -141,6 +141,11 @@
       cursor: pointer;
     }
     .icon-btn:active { background: var(--surface-2); border-color: var(--border-strong); }
+    .icon-btn.saved {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.18s ease; }
@@ -375,10 +380,34 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
     .q-row:active { background: var(--surface-2); border-color: var(--border-strong); }
-    .q-row-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .q-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .q-row-actions { display: flex; align-items: center; gap: 8px; }
+    .row-bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .row-bookmark-btn.saved {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
     .q-row-text { font-size: 14px; font-weight: 500; line-height: 1.35; }
 
     /* Tickets */
@@ -461,6 +490,19 @@
       margin-bottom: 14px;
     }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); width: 0%; transition: width 0.2s ease; }
+
+    .q-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-id-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
 
     .q-image-wrap {
       width: 100%;
@@ -722,12 +764,15 @@
       </div>
 
       <div class="grid-2">
-        <button class="menu-tile" id="btnStartMistakes" type="button" style="grid-column: span 2; flex-direction: row; align-items: center; gap: 12px;">
-          <span class="tile-icon" style="margin:0;">🛠️</span>
-          <div>
-            <div class="tile-title" id="lblMistakesTitle">Xatolarim</div>
-            <div class="tile-sub" id="mistakesCountSub">0 ta savol</div>
-          </div>
+        <button class="menu-tile" id="btnStartMistakes" type="button">
+          <span class="tile-icon">🛠️</span>
+          <span class="tile-title" id="lblMistakesTitle">Xatolarim</span>
+          <span class="tile-sub" id="mistakesCountSub">0 ta savol</span>
+        </button>
+        <button class="menu-tile" id="btnOpenSaved" type="button">
+          <span class="tile-icon">🔖</span>
+          <span class="tile-title" id="lblSavedTitle">Saqlanganlar</span>
+          <span class="tile-sub" id="savedCountSub">0 ta savol</span>
         </button>
       </div>
 
@@ -748,6 +793,16 @@
           <button class="chip wide" id="btnMarathonAll" type="button">Hammasi 🔥</button>
         </div>
       </div>
+    </section>
+
+    <!-- SAVED QUESTIONS VIEW -->
+    <section class="view" id="viewSaved">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <div class="section-title" id="lblSavedSectionTitle" style="margin:0;">🔖 Saqlangan savollar</div>
+        <button class="icon-btn" id="btnPracticeSaved" type="button">▶ Mashq qilish</button>
+      </div>
+      <div class="tile-sub" id="savedInfoText" style="margin-bottom:10px;"></div>
+      <div class="q-list" id="savedQuestionsList"></div>
     </section>
 
     <!-- ALL QUESTIONS VIEW -->
@@ -850,6 +905,10 @@
       </div>
 
       <div class="card">
+        <div class="q-card-top">
+          <span class="q-id-tag" id="qMetaTag">#1</span>
+          <button class="icon-btn" id="btnSaveCurrentQ" type="button">🔖 Saqlash</button>
+        </div>
         <div class="q-image-wrap" id="qImageWrap">
           <img id="qImage" alt="Savol rasmi" decoding="async">
         </div>
@@ -888,9 +947,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
       <span id="navTickets">Biletlar</span>
     </button>
-    <button class="nav-item" data-tab="viewAll" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      <span id="navAll">Savollar</span>
+    <button class="nav-item" data-tab="viewSaved" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+      <span id="navSaved">Saqlangan</span>
     </button>
     <button class="nav-item" data-tab="viewProfile" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg>
@@ -930,6 +989,7 @@
       correct: 0,
       passedExams: 0,
       mistakes: [],
+      savedQuestions: [],
       doneTickets: [],
       history: []
     };
@@ -940,7 +1000,6 @@
     let listLimit = 40;
     let autoNextTimer = null;
 
-    // Rasmlarni xotirada (RAM) saqlab turuvchi kesh
     const imageCache = new Map();
 
     function cleanImgPath(path) {
@@ -957,7 +1016,6 @@
       imageCache.set(src, img);
     }
 
-    // Turgan savoldan keyingi 7 ta savolni rasmini oldindan yuklash
     function preloadNext7(idx) {
       for (let i = idx + 1; i <= idx + 7; i++) {
         if (i >= 0 && i < quiz.questions.length) {
@@ -981,7 +1039,15 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          ...defaultState,
+          ...parsed,
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          savedQuestions: Array.isArray(parsed.savedQuestions) ? parsed.savedQuestions : [],
+          doneTickets: Array.isArray(parsed.doneTickets) ? parsed.doneTickets : [],
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
       } catch {
         return { ...defaultState };
       }
@@ -989,6 +1055,38 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isSaved(qId) {
+      return state.savedQuestions.includes(qId);
+    }
+
+    function toggleSaveQuestion(qId) {
+      if (qId === undefined || qId === null) return;
+      if (state.savedQuestions.includes(qId)) {
+        state.savedQuestions = state.savedQuestions.filter(id => id !== qId);
+      } else {
+        state.savedQuestions.unshift(qId);
+      }
+      saveState();
+      haptic("light");
+      updateCurrentSaveBtn();
+      renderStats();
+      renderAllQuestionsList();
+      renderSavedQuestionsList();
+    }
+
+    function updateCurrentSaveBtn() {
+      const btn = document.getElementById("btnSaveCurrentQ");
+      const q = quiz.questions[quiz.index];
+      if (!btn || !q) return;
+      const saved = isSaved(q.id);
+      const isRu = state.lang === "ru";
+      const isCyr = state.lang === "cyr";
+      btn.classList.toggle("saved", saved);
+      btn.textContent = saved
+        ? (isRu ? "✅ Сохранено" : isCyr ? "✅ Сақланган" : "✅ Saqlangan")
+        : (isRu ? "🔖 Сохранить" : isCyr ? "🔖 Сақлаш" : "🔖 Saqlash");
     }
 
     function haptic(type) {
@@ -1031,6 +1129,9 @@
       document.getElementById("lblTicketsSub").textContent = T("Bilet bo‘yicha yechish", "Билет бўйича ечиш", "Решать по билетам");
       document.getElementById("lblAllTitle").textContent = T("Barcha savollar", "Барча саволлар", "Все вопросы");
       document.getElementById("lblMistakesTitle").textContent = T("Xatolarim", "Хатоларим", "Мои ошибки");
+      document.getElementById("lblSavedTitle").textContent = T("Saqlanganlar", "Сақланганлар", "Сохранённые");
+      document.getElementById("lblSavedSectionTitle").textContent = T("🔖 Saqlangan savollar", "🔖 Сақланган саволлар", "🔖 Сохранённые вопросы");
+      document.getElementById("btnPracticeSaved").textContent = T("▶ Mashq qilish", "▶ Машқ қилиш", "▶ Тренировать");
       document.getElementById("lblMarathonTitle").textContent = T("Marafon", "Марафон", "Марафон");
       document.getElementById("lblMarathonSub").textContent = T("Tasodifiy savollar sonini tanlang", "Тасодифий саволлар сонини танланг", "Выберите количество вопросов");
       document.getElementById("btnMarathonAll").textContent = T("Hammasi 🔥", "Ҳаммаси 🔥", "Все 🔥");
@@ -1050,7 +1151,7 @@
       document.getElementById("lblHistoryTitle").textContent = T("📜 Oxirgi natijalar", "📜 Охирги натижалар", "📜 История");
       document.getElementById("navHome").textContent = T("Asosiy", "Асосий", "Главная");
       document.getElementById("navTickets").textContent = T("Biletlar", "Билетлар", "Билеты");
-      document.getElementById("navAll").textContent = T("Savollar", "Саволлар", "Вопросы");
+      document.getElementById("navSaved").textContent = T("Saqlangan", "Сақланган", "Избранное");
       document.getElementById("navProfile").textContent = T("Profil", "Профиль", "Профиль");
       document.getElementById("btnExitQuiz").textContent = T("← Chiqish", "← Чиқиш", "← Выйти");
       document.getElementById("btnPrevQ").textContent = T("Oldingi", "Олдинги", "Назад");
@@ -1075,6 +1176,7 @@
       renderStats();
       renderTickets();
       renderAllQuestionsList();
+      renderSavedQuestionsList();
       if (document.getElementById("viewQuiz").classList.contains("active")) {
         renderQuestion();
       }
@@ -1104,6 +1206,7 @@
         btn.classList.toggle("active", btn.dataset.tab === viewId);
       });
 
+      if (viewId === "viewSaved") renderSavedQuestionsList();
       window.scrollTo(0, 0);
     }
 
@@ -1111,6 +1214,41 @@
       if (state.lang === "ru" && q[base + "_russian"]) return q[base + "_russian"];
       if (state.lang === "cyr" && q[base + "_cyrillic"]) return q[base + "_cyrillic"];
       return q[base] || "";
+    }
+
+    function buildQuestionRows(list, container, quizMode) {
+      const isRu = state.lang === "ru";
+      const isCyr = state.lang === "cyr";
+      container.innerHTML = list.map((q, idx) => {
+        const saved = isSaved(q.id);
+        const saveLbl = saved
+          ? (isRu ? "✅ Сохранено" : isCyr ? "✅ Сақланган" : "✅ Saqlangan")
+          : (isRu ? "🔖 Сохранить" : isCyr ? "🔖 Сақлаш" : "🔖 Saqlash");
+        return `
+          <div class="q-row" data-idx="${idx}">
+            <div class="q-row-top">
+              <span>#${q.id} • Bilet ${q.ticket_id || "-"}</span>
+              <div class="q-row-actions">
+                <button class="row-bookmark-btn ${saved ? "saved" : ""}" data-save-id="${q.id}" type="button">${saveLbl}</button>
+              </div>
+            </div>
+            <div class="q-row-text">${getField(q, "question")}</div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".row-bookmark-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          toggleSaveQuestion(Number(btn.dataset.saveId));
+        });
+      });
+
+      container.querySelectorAll(".q-row").forEach(row => {
+        row.addEventListener("click", () => {
+          startQuiz(quizMode, list, 0, null, Number(row.dataset.idx));
+        });
+      });
     }
 
     function renderAllQuestionsList() {
@@ -1138,24 +1276,36 @@
       if (!slice.length) {
         container.innerHTML = `<div class="card empty-msg">${state.lang === "ru" ? "Ничего не найдено" : "Savol topilmadi"}</div>`;
       } else {
-        container.innerHTML = slice.map((q, idx) => `
-          <button class="q-row" data-idx="${idx}" type="button">
-            <div class="q-row-top">
-              <span>#${q.id}</span>
-              <span>Bilet ${q.ticket_id || "-"}</span>
-            </div>
-            <div class="q-row-text">${getField(q, "question")}</div>
-          </button>
-        `).join("");
-
-        container.querySelectorAll(".q-row").forEach(btn => {
-          btn.addEventListener("click", () => {
-            startQuiz("all", filteredQuestions, 0, null, Number(btn.dataset.idx));
-          });
-        });
+        buildQuestionRows(slice, container, "all");
       }
 
       document.getElementById("btnLoadMore").style.display = filteredQuestions.length > listLimit ? "block" : "none";
+    }
+
+    function renderSavedQuestionsList() {
+      const container = document.getElementById("savedQuestionsList");
+      const info = document.getElementById("savedInfoText");
+      const practiceBtn = document.getElementById("btnPracticeSaved");
+      if (!container || !info || !practiceBtn) return;
+
+      const byId = new Map(allQuestions.map(q => [q.id, q]));
+      const savedList = state.savedQuestions.map(id => byId.get(id)).filter(Boolean);
+
+      info.textContent = state.lang === "ru"
+        ? `Сохранено вопросов: ${savedList.length}`
+        : `Saqlangan savollar soni: ${savedList.length} ta`;
+      practiceBtn.style.display = savedList.length ? "inline-flex" : "none";
+
+      if (!savedList.length) {
+        container.innerHTML = `<div class="card empty-msg">${
+          state.lang === "ru"
+            ? "Пока нет сохранённых вопросов. Нажмите «Сохранить» на любом вопросе."
+            : "Hozircha saqlangan savollar yo‘q. Istalgan savoldagi «Saqlash» tugmasini bosing."
+        }</div>`;
+        return;
+      }
+
+      buildQuestionRows(savedList, container, "saved");
     }
 
     function renderStats() {
@@ -1168,6 +1318,7 @@
       document.getElementById("homeAccuracy").textContent = acc + "%";
       document.getElementById("homeMistakes").textContent = state.mistakes.length;
       document.getElementById("mistakesCountSub").textContent = `${state.mistakes.length} ` + (state.lang === "ru" ? "вопр." : "ta savol");
+      document.getElementById("savedCountSub").textContent = `${state.savedQuestions.length} ` + (state.lang === "ru" ? "вопр." : "ta savol");
 
       document.getElementById("profSolved").textContent = solved;
       document.getElementById("profCorrect").textContent = correct;
@@ -1266,7 +1417,9 @@
       const total = quiz.questions.length;
       document.getElementById("quizCounter").textContent = `${quiz.index + 1} / ${total}`;
       document.getElementById("quizProgress").style.width = `${((quiz.index + 1) / total) * 100}%`;
+      document.getElementById("qMetaTag").textContent = `#${q.id} • Bilet ${q.ticket_id || "-"}`;
       document.getElementById("qText").textContent = getField(q, "question");
+      updateCurrentSaveBtn();
 
       const imgWrap = document.getElementById("qImageWrap");
       const imgEl = document.getElementById("qImage");
@@ -1280,7 +1433,6 @@
           imgEl.src = cached.src;
           imgWrap.style.display = "flex";
         } else {
-          // Eski rasm qolib ketmasligi uchun darhol tozalash
           imgEl.removeAttribute("src");
           imgWrap.style.display = "flex";
 
@@ -1302,7 +1454,6 @@
         imgWrap.style.display = "none";
       }
 
-      // Turgan savoldan keyingi 7 ta savolning rasmini oldindan yuklab turish
       preloadNext7(quiz.index);
 
       const optsWrap = document.getElementById("optionsWrap");
@@ -1396,6 +1547,7 @@
         marathon: `Marafon (${total})`,
         marathon_all: "Marafon (Hammasi)",
         all: "Barcha savollar",
+        saved: "Saqlangan savollar",
         mistakes: "Xatolar ustida ishlash"
       };
       state.history.unshift({
@@ -1457,7 +1609,6 @@
       }
     });
 
-    // Telefonda savollarni chapga/o‘ngga surib (swipe) o‘tkazish
     let touchStartX = 0;
     let touchStartY = 0;
     const quizView = document.getElementById("viewQuiz");
@@ -1504,6 +1655,18 @@
 
     document.getElementById("btnOpenTickets").addEventListener("click", () => switchView("viewTickets"));
     document.getElementById("btnOpenAll").addEventListener("click", () => switchView("viewAll"));
+    document.getElementById("btnOpenSaved").addEventListener("click", () => switchView("viewSaved"));
+
+    document.getElementById("btnPracticeSaved").addEventListener("click", () => {
+      const byId = new Map(allQuestions.map(q => [q.id, q]));
+      const list = state.savedQuestions.map(id => byId.get(id)).filter(Boolean);
+      if (list.length) startQuiz("saved", list, 0);
+    });
+
+    document.getElementById("btnSaveCurrentQ").addEventListener("click", () => {
+      const q = quiz.questions[quiz.index];
+      if (q) toggleSaveQuestion(q.id);
+    });
 
     document.getElementById("searchInput").addEventListener("input", () => {
       listLimit = 40;
@@ -1564,7 +1727,8 @@
       clearInterval(quiz.timerId);
       clearTimeout(autoNextTimer);
       renderStats();
-      switchView(quiz.mode === "all" ? "viewAll" : "viewHome");
+      const target = quiz.mode === "all" ? "viewAll" : (quiz.mode === "saved" ? "viewSaved" : "viewHome");
+      switchView(target);
     });
 
     document.getElementById("btnResultHome").addEventListener("click", () => switchView("viewHome"));
@@ -1638,6 +1802,7 @@
         renderTickets();
         renderStats();
         renderAllQuestionsList();
+        renderSavedQuestionsList();
       } catch (e) {
         document.getElementById("totalQuestionsLabel").textContent = "questions.json topilmadi";
       }
